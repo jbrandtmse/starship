@@ -1,0 +1,4 @@
+// Frame cost in each room: how long the chip takes at this window size. _perf="$(cat test/perf.js)"
+const W = __sc, gl = W.renderer.getContext(), out = []; W.pause = true; const px = new Uint8Array(4); const t0 = performance.now();
+for (const R of Object.values(W.rooms)) { if (R.lift || performance.now() - t0 > 40000) continue; W.go(R.id, ...(R.arrive || [0, -1.3, 0])); for (let i = 0; i < 4; i++) { W.t += .016; W.tick(.016); } gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const a = performance.now(); for (let i = 0; i < 12; i++) { W.t += .016; W.tick(.016); } const c = performance.now(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const b = performance.now(), i = W.renderer.info.render; out.push(`${R.id.padEnd(13)} ${((b - a) / 12).toFixed(1)} ms (script ${((c - a) / 12).toFixed(1)})  ${i.calls} calls  ${(i.triangles / 1000).toFixed(0)}k tris`); }
+W.pause = false; return '\n' + out.join('\n');
