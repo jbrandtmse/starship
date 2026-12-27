@@ -154,7 +154,7 @@ export default {
     // charts and the lamps over them
     k.at(W / 2, 0, 0, -PI / 2, () => { for (const [c, w, h, z] of [[[0, 480, 620, 780], .62, .78, .74], [[630, 480, 1000, 620], .98, .608, 1.80], [[0, 1270, 620, 780], .62, .78, 3.62]]) { framed(k, A, c, w, h, -z, 1.62, .012, { slip: 1 }); picLight(k, -z, 2.13 - (w > .7 ? .09 : 0), .012, w * .5); } });
     for (const s of [-1, 1]) k.at(s * 1.17, 1.98, -.08, PI, () => sconce(k));
-    k.at(1.62, 1.72, -.075, PI, () => bell(k)); k.at(-1.72, 0, -.075, PI, () => coatHook(k));
+    k.at(1.62, 1.72, -.075, PI, () => bell(k)); k.post(1.62, -.27, .11, 1.2, 2); k.at(-1.72, 0, -.075, PI, () => coatHook(k));
     // feet
     if (!NODE) { k.h.dust = motes(k, 260, [-2, 2, 1.1, 2.15, 1.9, -D], TURN.L); k.at(0, 0, 0, 0, () => { k.h.steam = [steam(k, .75, .82, -4.83, .16), steam(k, 1.80, .56, -2.50, .13)]; }); }
     k.zone(-2.62, 2.95, -6.72, -.3); k.zone(-.7, .7, -.9, .2);

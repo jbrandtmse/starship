@@ -59,8 +59,8 @@ To run a test on the built page:
 node tools/shoot.mjs --timeout 90 --page 'uss-claude.html?debug' --out .cache/x _w="$(cat test/walk.js)"
 ```
 
-`face.js` checks that everyone turns to you when you talk to them, `seen.js` that everything you can do changes something you can see, and `edges.js` (open the page with `&keep` as well) looks for drops without a rail.
+`face.js` checks that everyone turns to you when you talk to them, `seen.js` that everything you can do changes something you can see, `edges.js` (open the page with `&keep` as well) looks for drops without a rail, and `walls.js` (also with `&keep`) pushes you against everything there is and checks that you never see through it.
 
-`uses.js` and `doors.js` are the slow ones. Do part of the job with `_o='window.ONLY=["lounge","brig"]; return 1'` (rooms, for `uses.js`) or `_o='window.PART=[0,3]; return 1'` (a third of the doors, for `doors.js`) before the test, and give each part its own browser with `SHOOT_PORT=9334` and so on. `node tools/shoot.mjs --quit` closes the browser.
+`uses.js`, `doors.js` and `walls.js` are the slow ones. Do part of the job with `_o='window.ONLY=["lounge","brig"]; return 1'` (rooms, for `uses.js`) or `_o='window.PART=[0,3]; return 1'` (a third of the doors, for `doors.js`) before the test, and give each part its own browser with `SHOOT_PORT=9334` and so on. `node tools/shoot.mjs --quit` closes the browser.
 
 Built with [three.js](https://threejs.org). See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for the crew meshes, motion capture and planet textures.

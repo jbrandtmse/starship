@@ -86,7 +86,7 @@ export const scatter = (k, geo, mat, list, o = {}) => {
 /* hide patches that are too far away to matter; call each frame with the viewer's place in the room's frame */
 export const cull = (k, x, z) => { for (const m of k.fields || []) { const f = m.userData.f, d = Math.hypot(f.x - x, f.z - z); m.visible = d - f.r < f.far && d >= f.near; } };
 export const tris = k => { let n = k.stats?.tris || 0; k.group.traverse(o => { if (o.isInstancedMesh) n += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3 * o.count; else if (o.isMesh && !o.matrixAutoUpdate === false) n += (o.geometry.index?.count || 0) / 3; }); return Math.round(n); };
-export const mesh = (k, geo, mat, o = {}) => { if (NODE) return null; const m = new THREE.Mesh(geo, mat); m.castShadow = !!o.cast; m.receiveShadow = o.receive !== false; if (o.depth) m.customDepthMaterial = o.depth; if (o.order) m.renderOrder = o.order; if (o.cull === 0) m.frustumCulled = false; if (o.at) m.position.set(...o.at); k.put(m); return m; };
+export const mesh = (k, geo, mat, o = {}) => { if (NODE) return null; const m = new THREE.Mesh(geo, mat); m.castShadow = !!o.cast; m.receiveShadow = o.receive !== false; if (o.depth) m.customDepthMaterial = o.depth; if (o.order) m.renderOrder = o.order; if (o.cull === 0) m.frustumCulled = false; if (o.at) m.position.set(...o.at); if (o.head) m.userData.head = 1; k.put(m); return m; };
 
 /* ---------------------------------------------------------------- the solid scene once more, smaller */
 export const BACK = { uBk: { value: null }, uBd: { value: null }, uBon: { value: 0 }, uBpx: { value: new THREE.Vector2(1, 1) }, uBpr: { value: new THREE.Vector4() }, uBs: { value: new THREE.Vector2(1, 1) } };
