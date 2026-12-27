@@ -46,7 +46,7 @@ function bakeSurf(renderer, name) {
   const nor = run(`vec3 c; float r, a, b, d, e, q = 1. / ${n}.; S(v + vec2(q, 0.), c, r, a); S(v - vec2(q, 0.), c, r, b); S(v + vec2(0., q), c, r, d); S(v - vec2(0., q), c, r, e); vec3 N = normalize(vec3((b - a) * ${bump.toFixed(2)}, (e - d) * ${bump.toFixed(2)}, .30)); gl_FragColor = vec4(N * .5 + .5, 1.);`, false);
   renderer.setRenderTarget(null); return TEX[name] = { map, nor, tile };
 }
-export const ctex = (w, h, draw, o = {}) => { if (NODE) return null; const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = o.linear ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.anisotropy = LITE ? 2 : 8; if (o.wrap) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+export const ctex = (w, h, draw, o = {}) => { if (NODE) return null; const c = document.createElement('canvas'), q = o.q || 1, g = c.getContext('2d'); c.width = w * q; c.height = h * q; if (q !== 1) g.scale(q, q); draw(g, w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = o.linear ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.anisotropy = LITE ? 2 : 8; if (o.wrap) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
 
 export const MAT = {};
 // alb: average colour the light baker sees (times vertex colour); emi: multiply vertex colour by this and it is a lamp

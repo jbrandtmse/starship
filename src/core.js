@@ -11,7 +11,7 @@ export const U = {
   uSky: { value: new THREE.Color() }, uGnd: { value: new THREE.Color() }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color() }, uFog: { value: new THREE.Vector4(0, 0, 0, 0) }, uFogC: { value: new THREE.Color() }, uFogS: { value: new THREE.Color() }, uWind: { value: new THREE.Vector2(1, .3) },
 };
 /* what one room's materials know about that room */
-export const roomUniforms = () => ({ uLM: { value: null }, uLA: { value: null }, uV0: { value: null }, uV1: { value: null }, uVa: { value: new THREE.Vector3() }, uVb: { value: new THREE.Vector3(1, 1, 1) }, uBa: { value: new THREE.Vector3(-1e3, -1e3, -1e3) }, uBb: { value: new THREE.Vector3(1e3, 1e3, 1e3) }, uBp: { value: new THREE.Vector3() }, uRk: { value: new THREE.Color(1, 1, 1) }, uRt: { value: new THREE.Vector4(1, 0, 0, 0) }, uRy: { value: 0 }, uRm: { value: 0 }, uRo: { value: 0 }, uAvg: { value: 1 } });
+export const roomUniforms = () => Object.defineProperty({ uLM: { value: null }, uLA: { value: null }, uV0: { value: null }, uV1: { value: null }, uVa: { value: new THREE.Vector3() }, uVb: { value: new THREE.Vector3(1, 1, 1) }, uBa: { value: new THREE.Vector3(-1e3, -1e3, -1e3) }, uBb: { value: new THREE.Vector3(1e3, 1e3, 1e3) }, uBp: { value: new THREE.Vector3() }, uRk: { value: new THREE.Color(1, 1, 1) }, uRt: { value: new THREE.Vector4(1, 0, 0, 0) }, uRy: { value: 0 }, uRm: { value: 0 }, uRo: { value: 0 }, uAvg: { value: 1 } }, 'toJSON', { value: () => undefined }); // three copies a material's notes by way of JSON, light maps and all, unless told not to
 export const VOID = roomUniforms();
 THREE.Material.prototype.onBeforeCompile = function (s) { Object.assign(s.uniforms, U, this.userData.room || VOID); };
 let pid = 0;
@@ -30,7 +30,7 @@ float gH3(vec3 p){ p = fract(p * vec3(.1031, .11369, .13787)); p += dot(p, p.yzx
 float gV3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(gH3(i), gH3(i + vec3(1,0,0)), f.x), mix(gH3(i + vec3(0,1,0)), gH3(i + vec3(1,1,0)), f.x), f.y), mix(mix(gH3(i + vec3(0,0,1)), gH3(i + vec3(1,0,1)), f.x), mix(gH3(i + vec3(0,1,1)), gH3(i + vec3(1)), f.x), f.y), f.z); }
 `;
 // bright things are squeezed below 1 before the multisample resolve and let out again in post, so lamp edges stay smooth
-export const SQUEEZE = `if (uHdr > .5) { gl_FragColor.rgb = max(gl_FragColor.rgb, vec3(0.)); gl_FragColor.rgb /= 1. + max(gl_FragColor.r, max(gl_FragColor.g, gl_FragColor.b)); }`;
+export const SQUEEZE = `gl_FragColor.rgb = max(gl_FragColor.rgb, vec3(0.)); if (uHdr > .5) { gl_FragColor.rgb /= 1. + max(gl_FragColor.r, max(gl_FragColor.g, gl_FragColor.b)); }`;
 const C = THREE.ShaderChunk;
 C.tonemapping_pars_fragment = '';
 C.tonemapping_fragment = SQUEEZE;
@@ -217,7 +217,7 @@ export class Shadows {
 /* ---------------------------------------------------------------- the floor as a mirror */
 export class Mirror {
   constructor(renderer, k) { this.r = renderer; this.k = k; this.cam = new THREE.PerspectiveCamera(); this.hide = []; this.on = k > 0; }
-  size(w, h) { if (!this.on) return; this.rt?.dispose(); this.rt = new THREE.WebGLRenderTarget(Math.max(64, w * this.k | 0), Math.max(64, h * this.k | 0), { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, samples: 2 }); U.uRefl.value = this.rt.texture; }
+  size(w, h) { if (!this.on) return; this.rt?.dispose(); this.rt = new THREE.WebGLRenderTarget(Math.max(64, w * this.k | 0), Math.max(64, h * this.k | 0), { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, samples: CFG.msaa }); U.uRefl.value = this.rt.texture; }
   render(scene, cam, y) {
     const P = U.uReflP.value; P.y = 0; if (!this.on || y === null || cam.position.y < y + .02) return; const c = this.cam, p = cam.position, d = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.getWorldQuaternion(new THREE.Quaternion())), u = new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion);
     c.position.set(p.x, 2 * y - p.y, p.z); c.up.set(u.x, -u.y, u.z); c.lookAt(p.x + d.x, 2 * y - p.y - d.y, p.z + d.z); c.near = cam.near; c.far = cam.far; c.fov = cam.fov; c.aspect = cam.aspect; c.updateProjectionMatrix(); c.updateMatrixWorld(true); c.matrixWorldInverse.copy(c.matrixWorld).invert();
@@ -228,6 +228,8 @@ export class Mirror {
 }
 
 /* ---------------------------------------------------------------- post */
+// the picture the ship is drawn into. Reflection probes, mirrors and water are drawn with the same format and sample count, or the driver would have to finish every shader again for each of them, just as someone walks in
+export const sceneTarget = (w, h) => { const t = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true, samples: CFG.msaa }); t.depthTexture = new THREE.DepthTexture(w, h, THREE.FloatType); return t; };
 const VS = `varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }`, OUTC = `vec3 un(vec3 c){ return c / max(1. - max(c.r, max(c.g, c.b)), .012); }`;
 export class Post {
   constructor(renderer) {
@@ -269,7 +271,7 @@ export class Post {
   size(w, h) {
     for (const k of ['rt', 'ao', 'ao2']) this[k]?.dispose(); this.mips?.forEach(m => m.forEach(t => t.dispose())); this.w = w; this.h = h;
     const o = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
-    this.rt = new THREE.WebGLRenderTarget(w, h, { ...o, depthBuffer: true, samples: this.q.msaa }); this.rt.depthTexture = new THREE.DepthTexture(w, h, THREE.FloatType);
+    this.rt = sceneTarget(w, h);
     const aw = Math.ceil(w * this.q.ao), ah = Math.ceil(h * this.q.ao); this.ao = new THREE.WebGLRenderTarget(aw, ah, o); this.ao2 = new THREE.WebGLRenderTarget(aw, ah, o);
     this.mips = []; let mw = w >> 1, mh = h >> 1; for (let i = 0; i < 6 && mh > 6; i++) { this.mips.push([new THREE.WebGLRenderTarget(mw, mh, o), new THREE.WebGLRenderTarget(mw, mh, o)]); mw >>= 1; mh >>= 1; }
   }

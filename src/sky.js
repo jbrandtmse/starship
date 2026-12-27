@@ -35,7 +35,7 @@ export function bakeSpace(renderer) {
     float cir = smoothstep(.47, .78, fib + (m - .50) * .9) * .42 * smoothstep(.40, .56, m); // ice cloud, thin and streaked
     float ce = 1. - cell(q * 74.), sc = smoothstep(.24, .62, ce + (hp2 - .5) * .5) * smoothstep(.52, .62, f3(q * 2.9 + 140.)) * smoothstep(.58, .46, m) * .50 * (1. - land * .8); // cellular cloud over cool sea
     float pop = smoothstep(.64, .82, hp2 + (f3(q * 9. + 12.) - .5) * .8) * smoothstep(.40, .52, m) * .50; float k = 1. - (1. - deck) * (1. - cir) * (1. - sc) * (1. - pop); gl_FragColor = vec4(sqrt(clamp(c, 0., 1.)), clamp(k, 0., 1.));`);
-  SPACE.uNeb.value = mk(LITE ? 512 : 1024, /* glsl */`
+  SPACE.uNeb.value = mk(LITE ? 256 : 1024 /* soft clouds only: the stars are drawn sharp on top */, /* glsl */`
     vec3 n = normalize(vec3(.30, .52, .80)); float b = dot(p, n); vec3 w = vec3(f3(p * 2.2 + 4.), f3(p * 2.2 + 14.), f3(p * 2.2 + 24.)) - .5; b += w.x * .22; vec3 cc = normalize(cross(n, vec3(0., 1., .2))); float core = pow(max(0., dot(p, cc) * .5 + .5), 3.);
     float band = exp(-b * b * 22.) * (.35 + 1.1 * core), hal = exp(-b * b * 4.5) * (.2 + .5 * core); float dust = smoothstep(.40, .66, f3(p * 5. + w * 2.4 + 2.)) * exp(-b * b * 70.), gr = f3(p * 9. + w); vec3 c = vec3(.86, .74, .62) * band * (.5 + gr) + vec3(.40, .46, .62) * hal * .35; c *= 1. - dust * .86;
     float e = smoothstep(.55, .85, f3(p * 3. + w * 3. + 50.)) * hal; c += vec3(.62, .16, .13) * e * .5 + vec3(.05, .20, .24) * smoothstep(.5, .8, f3(p * 2.4 + w * 2. + 77.)) * .12; c = mix(vec3(dot(c, vec3(.33))), c, .55); gl_FragColor = vec4(c * .034, 1.);`, { type: THREE.HalfFloatType });

@@ -2,7 +2,7 @@
 // a small copy of the solid scene (for water to bend and mist to stop at), sunlight in the air, and the arch.
 import * as THREE from 'three';
 import { G, V, PI, TAU, rnd, shp, grid } from './kit.js';
-import { patch, U, SQUEEZE, NOISE } from './core.js';
+import { patch, U, SQUEEZE, NOISE, sceneTarget } from './core.js';
 import { CFG, LITE, NODE } from './device.js';
 import { L } from './fittings.js';
 
@@ -97,7 +97,7 @@ vec3 bkUn(vec3 c){ return c / max(1. - max(c.r, max(c.g, c.b)), .012); }
 `;
 export class Behind {
   constructor(W, k) { this.W = W; this.k = k; this.sz = new THREE.Vector2(); this.hide = []; }
-  render(W = this.W) { const r = W.renderer, s = r.getDrawingBufferSize(this.sz), w = Math.max(64, s.x * this.k | 0), h = Math.max(64, s.y * this.k | 0), c = W.cam; if (!this.rt || this.rt.width !== w || this.rt.height !== h) { this.rt?.dispose(); this.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.rt.depthTexture = new THREE.DepthTexture(w, h, THREE.FloatType); }
+  render(W = this.W) { const r = W.renderer, s = r.getDrawingBufferSize(this.sz), w = Math.max(64, s.x * this.k | 0), h = Math.max(64, s.y * this.k | 0), c = W.cam; if (!this.rt || this.rt.width !== w || this.rt.height !== h) { this.rt?.dispose(); this.rt = sceneTarget(w, h); }
     const vis = this.hide.map(o => o.visible); for (const o of this.hide) o.visible = false; BACK.uBon.value = 0; const old = r.getRenderTarget(); r.setRenderTarget(this.rt); r.clear(); r.render(W.scene, c); r.setRenderTarget(old); this.hide.forEach((o, i) => { o.visible = vis[i]; });
     const t = Math.tan(c.fov * PI / 360); BACK.uBk.value = this.rt.texture; BACK.uBd.value = this.rt.depthTexture; BACK.uBpx.value.set(1 / w, 1 / h); BACK.uBs.value.copy(s); BACK.uBpr.value.set(t * c.aspect, t, c.near, c.far); BACK.uBon.value = 1; }
 }

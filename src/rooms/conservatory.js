@@ -6,7 +6,7 @@ import { C, L, entry, railing, cup, book, emblem, display, DOOR } from '../fitti
 import { sign, INK } from '../screens.js';
 import { patch, U, NOISE, SQUEEZE } from '../core.js';
 import { TEX, ctex } from '../materials.js';
-import { NODE, LITE } from '../device.js';
+import { CFG, NODE, LITE } from '../device.js';
 
 /* ---------------------------------------------------------------- small tools */
 // our own dice: the kit's are also thrown by textured parts in the browser but not in the baker, and a tree must grow the same way in both
@@ -372,7 +372,7 @@ function seeds(k, R) { // a wall of small drawers to the right of the door
 /* ---------------------------------------------------------------- alive */
 /* the pond is drawn from two pictures: the garden seen from below the surface (what it mirrors) and the bed seen from above (what shows through) */
 export function pondPasses(W, R, mesh, wu, wy) {
-  const r = W.renderer, size = new THREE.Vector2(), last = new THREE.Vector2(), opt = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, samples: LITE ? 0 : 2 }, a = new THREE.WebGLRenderTarget(8, 8, opt), b = new THREE.WebGLRenderTarget(8, 8, opt), c = new THREE.PerspectiveCamera(), c2 = new THREE.PerspectiveCamera(), fr = new THREE.Frustum(), pm = new THREE.Matrix4(), sp = new THREE.Sphere(), q = new THREE.Quaternion();
+  const r = W.renderer, size = new THREE.Vector2(), last = new THREE.Vector2(), opt = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, samples: CFG.msaa }, a = new THREE.WebGLRenderTarget(8, 8, opt), b = new THREE.WebGLRenderTarget(8, 8, opt), c = new THREE.PerspectiveCamera(), c2 = new THREE.PerspectiveCamera(), fr = new THREE.Frustum(), pm = new THREE.Matrix4(), sp = new THREE.Sphere(), q = new THREE.Quaternion();
   wu.tRefl.value = a.texture; wu.tRefr.value = b.texture; c2.layers.set(1); for (const l of W.shadows.l) l.layers.enable(1); mesh.geometry.computeBoundingSphere();
   const clip = (cam, n, k) => { const pl = new THREE.Plane(n, k).applyMatrix4(cam.matrixWorldInverse), v = new THREE.Vector4(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant), e = cam.projectionMatrix.elements, u = new THREE.Vector4((Math.sign(v.x) + e[8]) / e[0], (Math.sign(v.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); v.multiplyScalar(2 / v.dot(u)); e[2] = v.x; e[6] = v.y; e[10] = v.z + 1; e[14] = v.w; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); };
   return () => {

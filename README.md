@@ -6,9 +6,9 @@ The ship is an original design: her hull, rooms, uniforms, markings, console gra
 
 ## Run it
 
-**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 19 MB, so give it a moment to load.
+**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 19 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
 
-Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-contained file: nothing to install, and it works offline. It has been tested in Chrome on a Mac, including at phone screen sizes, but not yet on a real phone or tablet, or in Safari or Firefox.
+Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-contained file: nothing to install, and it works offline. It has been tested in Chrome on a Mac and on Android, and in Safari on simulated iPhones, but not yet on a real iPhone or iPad, or in Firefox.
 
 | Key | Action |
 | --- | --- |
