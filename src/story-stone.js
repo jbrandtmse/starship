@@ -1,0 +1,17 @@
+// The stone from the lake: dark, close-grained, worn round by nothing in particular, with something slow and lit inside it that shows through the grain.
+import * as THREE from 'three';
+import { patch, NOISE } from './core.js';
+export const BEAT = { value: .3 }; // how strongly it shows just now; the story sets it
+// worn, not turned: a loaf with one side a little flatter than the other
+let geo = null; export const stoneGeo = () => { if (geo) return geo.clone(); const g = geo = new THREE.SphereGeometry(.098, 56, 40), p = g.attributes.position, N = g.attributes.normal, w = (x, y, z) => .5 * Math.sin(x * 2.1 + 1.3) * Math.sin(y * 2.6 + .4) + .35 * Math.sin(z * 3.1 + x * 1.2) + .22 * Math.sin(x * 4.7 - y * 3.9 + z * 2.2) + .10 * Math.sin(y * 8.3 + z * 7.1 + x * 3); const at = v => { const u = v.clone().normalize(), r = .098 * (1 + .062 * w(u.x, u.y, u.z)); return new THREE.Vector3(u.x * r, u.y * r * (u.y < 0 ? .74 : .80), u.z * r * .93); }, a = new THREE.Vector3(), t = new THREE.Vector3(), b = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { a.fromBufferAttribute(p, i).normalize(); t.set(-a.z, 0, a.x); if (t.lengthSq() < 1e-6) t.set(1, 0, 0); t.normalize(); b.crossVectors(a, t); const c = at(a), e = .02, n = at(a.clone().addScaledVector(b, e)).sub(c).cross(at(a.clone().addScaledVector(t, e)).sub(c)).normalize(); if (n.dot(a) < 0) n.negate(); p.setXYZ(i, c.x, c.y, c.z); N.setXYZ(i, n.x, n.y, n.z); } return g.clone(); };
+let mat = null;
+export const stoneMat = () => mat ??= patch(Object.assign(new THREE.MeshStandardMaterial({ roughness: .62, metalness: 0, vertexColors: true }), { name: 'lakestone' }), s => {
+  s.uniforms.uBeat = BEAT; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vSt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSt = position;');
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vSt; uniform float uBeat;\n${s.fragmentShader.includes('float gV3(') ? '' : NOISE}
+    float stF(vec3 p){ float a = .5, r = 0.; for (int i = 0; i < 5; i++) { r += a * gV3(p); p = p * 2.03 + vec3(3.1, 7.7, 1.3); a *= .5; } return r; }
+    float stV(vec3 p){ vec3 w = vec3(gV3(p * .8 + 3.), gV3(p * .8 + 9.), gV3(p * .8 + 17.)) - .5; p += w * 1.5; float a = 1. - abs(gV3(p) * 2. - 1.), b = 1. - abs(gV3(p * 2.1 + 5.) * 2. - 1.); return max(smoothstep(.955, .998, a), .5 * smoothstep(.965, .999, b)) * smoothstep(.36, .62, gV3(p * .45 + 40.)); }`)
+    .replace('#include <map_fragment>', `vec3 stp = vSt * 24.; float stg = stF(stp * 1.4), stn = gV3(vSt * 420.); diffuseColor.rgb = mix(vec3(.058, .058, .060), vec3(.150, .142, .130), smoothstep(.3, .7, stg)) * (.62 + .76 * stn); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.235, .222, .195), smoothstep(.66, .76, stF(stp * .7 + 31.)) * .5);`)
+    .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(.62, .86, smoothstep(.35, .65, stg));')
+    .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      { float v = stV(stp * .62), in_ = stF(stp * .35 + 50.), fr = 1. - saturate(dot(normalize(normal), normalize(vViewPosition))); vec3 lc = mix(vec3(.16, .80, .70), vec3(1., .78, .42), smoothstep(.45, .66, in_)); float gr_ = smoothstep(.52, .80, stn) * smoothstep(.40, .62, in_); totalEmissiveRadiance += lc * uBeat * (v * 1.5 + .10 * gr_ + .030 * smoothstep(.45, .75, in_)); }`);
+}, 'lakestone');

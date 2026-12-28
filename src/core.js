@@ -196,6 +196,23 @@ vec3 scWd(vec3 d){ return vec3(d.x * uRt.x + d.z * uRt.y, d.y, -d.x * uRt.y + d.
 ` + C.envmap_physical_pars_fragment.replace(/vec4 envMapColor = textureCubeUV\( envMap, envMapRotation \* reflectVec, roughness \);/, `
   if (uRo < .5) { vec3 lp = clamp(scL(scW), uBa + .01, uBb - .01), lr = scLd(reflectVec), bi = 1. / (lr + vec3(1e-5)), b1 = (uBb - lp) * bi, b2 = (uBa - lp) * bi, bm = max(b1, b2); float bd = max(min(bm.x, min(bm.y, bm.z)), 0.); reflectVec = scWd(lp + lr * bd - uBp); }
   vec4 envMapColor = textureCubeUV( envMap, reflectVec, roughness );`);
+// a craft that has left the bay it was lit in: her cabin keeps the light of her own lamps, looked up where she stood (uCar takes a point of the world back there),
+// and the sun comes in through the glass (uCs). Only her materials are made with SC_CARRY
+C.lights_fragment_begin = [['vec3 scAlb = diffuseColor', `#ifdef SC_CARRY
+vec3 scW0 = scW, scN0 = scN, scF0 = scFN; if (uRo < .5) { scW = (uCar * vec4(scW, 1.)).xyz; scN = mat3(uCar) * scN; scFN = mat3(uCar) * scFN; }
+#else
+const float uCs = 0.;
+#endif
+vec3 scAlb = diffuseColor`], ['float up = smoothstep(.2, .7, scFN.y);', 'float up = smoothstep(.2, .7, scFN.y) * (1. - uCs);'], ['if (uRo > .5) { directLight.direction', 'if (uRo > .5 || uCs > .5) { directLight.direction'], ['#ifdef RE_Direct\nfor (int i', `#ifdef SC_CARRY
+scW = scW0; scN = scN0; scFN = scF0; if (uRo < .5 && uCs > .5) scE += (mix(uGnd, uSky, scN.y * .5 + .5) * uCe) * PI;
+#endif
+#ifdef RE_Direct
+for (int i`]].reduce((t, [q, r]) => { if (!t.includes(q)) throw new Error('light shader: ' + q); return t.replace(q, r); }, C.lights_fragment_begin);
+C.envmap_physical_pars_fragment = '#ifdef SC_CARRY\nuniform mat4 uCar; uniform float uCs, uCe;\n#endif\n' + C.envmap_physical_pars_fragment.replace('if (uRo < .5) { vec3 lp', `
+#ifdef SC_CARRY
+  if (uRo < .5) { reflectVec = mat3(uCar) * reflectVec; scW = (uCar * vec4(scW, 1.)).xyz; }
+#endif
+  if (uRo < .5) { vec3 lp`);
 // albedo textures carry roughness in alpha
 C.roughnessmap_fragment = C.roughnessmap_fragment.replace('texelRoughness.g', 'texelRoughness.a');
 C.map_fragment = C.map_fragment.replace('diffuseColor *= sampledDiffuseColor;', '#ifdef SC_ALPHA\n diffuseColor *= sampledDiffuseColor;\n#else\n diffuseColor.rgb *= sampledDiffuseColor.rgb;\n#endif');
@@ -207,7 +224,7 @@ export class Shadows {
     this.sunH.forEach((h, i) => { const c = this.l[i].shadow.camera; c.left = c.bottom = -h; c.right = c.top = h; c.near = 1; c.far = i ? 500 : 160; });
     this.kh = LITE ? 6 : 8; this.kd = 5; const c = this.l[2].shadow.camera; c.left = c.bottom = -this.kh; c.right = c.top = this.kh; c.near = .01; c.far = this.kd; this.l[2].color.setRGB(this.kd, .07 / (2 * this.kh), 0); this.l[2].shadow.needsUpdate = true;
   }
-  place(i, x, y, z) { const l = this.l[i], h = this.sunH[i], tx = 2 * h / l.shadow.mapSize.x, d = U.uSunDir.value, r = new THREE.Vector3(d.z, 0, -d.x).normalize(), u = new THREE.Vector3().crossVectors(d, r), p = new THREE.Vector3(x, y, z), a = p.dot(r), b = p.dot(u); p.addScaledVector(r, Math.round(a / tx) * tx - a).addScaledVector(u, Math.round(b / tx) * tx - b); l.target.position.copy(p); l.position.copy(p).addScaledVector(d, i ? 260 : 80); l.target.updateMatrixWorld(); l.updateMatrixWorld(); l.shadow.needsUpdate = true; }
+  place(i, x, y, z) { const l = this.l[i], h = this.sunH[i], tx = 2 * h / l.shadow.mapSize.x, d = U.uSunDir.value, r = new THREE.Vector3(d.z, 0, -d.x).normalize(), u = new THREE.Vector3().crossVectors(d, r), p = new THREE.Vector3(x, y, z), o = i ? null : this.anchor, a = p.dot(r) - (o ? o.dot(r) : 0), b = p.dot(u) - (o ? o.dot(u) : 0); /* the grid of the shadow picture stays put in the world, or travels with whoever is flying, so that no edge crawls */ p.addScaledVector(r, Math.round(a / tx) * tx - a).addScaledVector(u, Math.round(b / tx) * tx - b); l.target.position.copy(p); l.position.copy(p).addScaledVector(d, i ? 260 : 80); l.target.updateMatrixWorld(); l.updateMatrixWorld(); l.shadow.needsUpdate = true; }
   update(P, yaw, floor, outdoors) {
     this.fr++; if (outdoors) { if (this.dirty || this.last.distanceTo(P) > 24) { this.place(1, P.x, P.y, P.z); this.last.copy(P); this.dirty = false; } if (this.fr % (LITE ? 3 : 1) === 0) { const h = this.sunH[0] * .55; this.place(0, P.x - Math.sin(yaw) * h, P.y, P.z - Math.cos(yaw) * h); } return; }
     this.dirty = true; const l = this.l[2], h = this.kh, tx = 2 * h / l.shadow.mapSize.x, sn = v => Math.round(v / tx) * tx, x = sn(P.x - Math.sin(yaw) * h * .6), z = sn(P.z - Math.cos(yaw) * h * .6), top = floor + this.kd - .35; l.position.set(x + .7, top, z - .5); l.target.position.set(x, top - this.kd, z); l.updateMatrixWorld(); l.target.updateMatrixWorld(); if (this.fr % (LITE ? 2 : 1) === 0) l.shadow.needsUpdate = true;

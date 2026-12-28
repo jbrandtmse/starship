@@ -1,6 +1,7 @@
 // Screenshots of the running page from headless Chrome, for looking at the work.
 //   node tools/shoot.mjs --page 'uss-claude.html?debug' --size 1600x900 --out /tmp/x  name='js that sets up the view' name2='...'
 // Each shot: evaluate the js (may be async), let it settle, save <out>/<name>.jpg. --sheet N also tiles them N across.
+// --phone 1 makes it a touch screen, with the on-screen buttons.
 // Chrome stays running between calls (port 9333), so repeat calls are quick; --quit stops it.
 import { spawn, execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -22,7 +23,7 @@ const cdp = (method, params = {}) => new Promise((r, j) => { wait.set(++id, [r, 
 const ev = async x => { const r = await cdp('Runtime.evaluate', { expression: x, awaitPromise: true, returnByValue: true }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text); return r.result.value; };
 const [w, h] = opt.size.split('x').map(Number); let code = 0;
 try {
-  await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: +opt.dpr, mobile: false });
+  await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: +opt.dpr, mobile: false }); if (opt.phone) { await cdp('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 }); await cdp('Emulation.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36' }); }
   const t0 = Date.now(); await cdp('Page.navigate', { url }); let ok = false;
   while (Date.now() - t0 < opt.timeout * 1000) { await sleep(150); try { if (await ev(`!!(${opt.ready})`)) { ok = true; break; } if (logs.some(l => l.startsWith('EXC') || l.includes('Shader Error') || l.startsWith('error'))) break; } catch { } }
   console.log(ok ? `ready in ${((Date.now() - t0) / 1000).toFixed(1)}s` : 'NOT READY'); if (!ok) code = 1;
