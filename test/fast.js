@@ -1,0 +1,3 @@
+// Before a test that measures where things are and never looks at the picture: everything moves as always, but nothing is drawn. Several times as fast, and it leaves the graphics card to others.
+// Run it first, in the same call: _fast="$(cat test/fast.js)" _dive="$(cat test/dive.js)". Not for seen.js, walls.js, flicker.js, float.js, loose.js or perf.js, which look.
+const r = __sc.renderer; if (!r.drawn) { r.drawn = r.render; r.render = (s, c) => { if (s.matrixWorldAutoUpdate) s.updateMatrixWorld(); if (c && !c.parent && c.matrixWorldAutoUpdate) c.updateMatrixWorld(); }; } return 'nothing is drawn from here on';

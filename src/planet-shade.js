@@ -111,7 +111,7 @@ void side(vec3 p, vec3 w, vec3 n0, float l, float s, vec3 dx, vec3 dy, inout vec
   c *= mix(vec3(1.), C * 4., k); nn += Q * nk; h += hh * k; }
 `;
 // seen through water, the bed rises towards the surface the flatter one looks: at a glance along the lake there is no depth at all
-export const SHOAL = /* glsl */`float shoal(vec3 p, vec3 c){ if (p.y >= 0. || length(p.xz - vec2(-20., -138.)) > 170. || c.y < .05) return p.y; float x = length(p.xz - c.xz), ti = x / c.y, si = ti / sqrt(1. + ti * ti), st = si / 1.33; return p.y * (st / sqrt(1. - st * st)) / max(ti, 1e-3); }`;
+export const SHOAL = /* glsl */`float shoal(vec3 p, vec3 c){ if (p.y >= 0. || length(p.xz - vec2(-20., -138.)) > 170. || c.y < .05) return p.y; float x = length(p.xz - c.xz), ti = x / c.y, si = ti / sqrt(1. + ti * ti), st = si / 1.33; return p.y * mix(1., (st / sqrt(1. - st * st)) / max(ti, 1e-3), smoothstep(.35, .85, c.y)); /* an eye right down at the water, as in a boat that is going under, sees it no longer */ }`;
 const LANDFRAG = /* glsl */`
 if (vL.y < ${SEA}. - .4) discard;
 vec3 p = vL, dx = dFdx(vL), dy = dFdy(vL), n0 = normalize(vN0); float camD = length(p - uCam); vec3 vd = (p - uCam) / camD; camD *= uZoom; float inLake = step(length(p.xz - vec2(-20., -138.)), 170.); float under = smoothstep(.02, -.02, p.y) * inLake;

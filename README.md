@@ -6,7 +6,7 @@ The ship is an original design: her hull, rooms, uniforms, markings, console gra
 
 ## Run it
 
-**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 19 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
+**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 20 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
 
 Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-contained file: nothing to install, and it works offline. It has been tested in Chrome on a Mac and on Android, and in Safari on simulated iPhones, but not yet on a real iPhone or iPad, or in Firefox.
 
@@ -20,6 +20,7 @@ Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-con
 | M | Ship map: jump to any compartment |
 | J | Story log: what you know so far, and where to go next |
 | B | On the planet: beam back up |
+| G | Gravity off, and on again |
 | Esc | Stand up, or close a menu |
 | H | Help |
 
@@ -44,6 +45,19 @@ The lift is halfway along every corridor. Elsewhere, on deck 4, runs three progr
 
 There is a story aboard, if you want one. It begins on the bridge, with Ensign Silva and a sound from the lake, and ends by the water after dark. A small reminder on the screen says where to go next, the map marks the place, and progress is kept in your browser. You can ignore it, hide the reminder, or start it again from the log.
 
+### Gravity off
+
+There is a brass switch by the door of Main Engineering, on deck 6. It turns the gravity off on every deck, and everybody and everything that is not fastened down gets up. You can also ask the ship in the Computer Core, or press G.
+
+| Key | Afloat |
+| --- | --- |
+| Arrow keys, W A S D, or drag | Go where you look, turn, slide |
+| Space | Push off, or give something a nudge |
+| E Q | Up, down |
+| G | Gravity back on |
+
+On a phone, the round button pushes you off, two more arrows go up and down, and the Gravity button at the top brings it all back.
+
 ### Flying the shuttle
 
 Samara stands in the shuttle bay on deck 6. Sit in the pilot's seat to fly her yourself, or let her take you: round the ship, out into the ring, or down to the camp, where you can get out and walk. She will not let you hit anything.
@@ -60,6 +74,24 @@ Samara stands in the shuttle bay on deck 6. Sit in the pilot's seat to fly her y
 
 On a phone, drag the way you want to go or use the arrows, and use + and - for speed.
 
+### The dive
+
+At the camp, east of the listening post, there is a jetty, and at the end of it a small round submersible called Dabchick. Walk out to her and she lifts her lid. Take her down yourself, or let her show you: the grass by the shore, the edge where the bed falls away, the garden of round stones on the bottom, and what is under the far wall. She will not let you hit anything either. It is lovely by day and better at night, and different again once the story is over.
+
+| Key | Under water |
+| --- | --- |
+| Arrow keys, A D, or drag | Steer |
+| W S | Faster, slower (and backwards) |
+| Shift | A push |
+| L | Lamps. Try it with them off |
+| Z X C | A low, a middle and a high note |
+| V | Look from outside |
+| 1 2 3 4 | Take me to the jetty, the stones, the probe, the far wall |
+| Space | Where to? (also: stay down until dark, and the ship's map) |
+| B | Beam up. She finds her own way home |
+
+On a phone, drag or use the arrows, + and - for speed, and the three round keys for the notes.
+
 ### Night at the camp
 
 The transporter goes down by day or after dark. At the camp, sit by the lake to wait for one or the other.
@@ -68,19 +100,35 @@ The transporter goes down by day or after dark. At the camp, sit by the lake to 
 
 The outer door opens only when the inner door is shut and you are wearing a suit. Two lamps beside the button show which of the two is missing.
 
+### Outside
+
+Put on the suit called Heron, cycle the lock on deck 5, and walk out of the round door. You are on the port side of the ship, on the end of a tether, with magnetic boots: down is wherever the hull is, over the edge and round to the other side. There is a small job to do if you want one (somebody will tell you by radio), and a bench. Nothing out there can hurt you, and nothing is timed.
+
+| Key | Outside |
+| --- | --- |
+| Arrow keys, W A S D, Shift | Walk; when floating, go where you look |
+| Space | Let go of the hull, boots on again, or use what is in front of you |
+| E, Q | Up and down, when floating |
+| T | Reel me in, from anywhere |
+| M | Reel me in, or go straight to another room |
+| B | Be fetched by the transporter |
+
+On a phone, use the arrows and the round button; two more buttons for up and down appear beside the arrows when you float, and "Reel me in" is at the top of the screen.
+
 ## Build it
 
 ```
 npm install
 node build.mjs                 # writes uss-claude.html
 node tools/bake.mjs            # re-lights every room (needs clang++ and cwebp); name rooms to do just those
+node tools/air.mjs             # maps where there is air to float in; name rooms to do just those
 ```
 
 - `src/` is the ship. `ROOMS.md` explains how a compartment is made, and `DESIGN.md` how she should look.
 - `tools/bake` is a small path tracer that lights the rooms. `tools/people` turns the source meshes and motion capture into the crew.
 - `tools/shoot.mjs` takes screenshots from headless Chrome; `test/` has scripts to run through it.
 
-After changing a room's shape, light it again: `node tools/bake.mjs <room> --spp 484 --vspp 768` is the quality used for the finished ship, about a minute a room. The page warns in the console about any room whose light is out of date.
+After changing a room's shape, map its air again (`node tools/air.mjs <room>`) and light it again: `node tools/bake.mjs <room> --spp 484 --vspp 768` is the quality used for the finished ship, about a minute a room. The page warns in the console about any room whose light is out of date.
 
 To run a test on the built page:
 
@@ -88,8 +136,8 @@ To run a test on the built page:
 node tools/shoot.mjs --timeout 90 --page 'uss-claude.html?debug' --out .cache/x _w="$(cat test/walk.js)"
 ```
 
-`fly.js` flies the shuttle everywhere and back, `story.js` plays the story from beginning to end, and `airlock.js` presses everything in the airlock in every order it can think of and checks that both doors are never open together and nobody gets out without a suit. `face.js` checks that everyone turns to you when you talk to them, `seen.js` that everything you can do changes something you can see, `edges.js` (open the page with `&keep` as well) looks for drops without a rail, and `walls.js` (also with `&keep`) pushes you against everything there is and checks that you never see through it.
+`fly.js` flies the shuttle everywhere and back and checks how she looks while she does it, `dive.js` takes the submersible down, leaves her in every way there is, and throws her at every rock in the lake, `story.js` plays the story from beginning to end, and `airlock.js` presses everything in the airlock in every order it can think of and checks that both doors are never open together and nobody gets out without a suit. `eva.js` goes for a spacewalk, mends the thing that is broken, and then presses anything for as long as you like (`window.MIN`), checking that the camera never goes through the hull and that there is always a way home. `float.js` (open the page with `&keep`) turns the gravity off and swims about at random in every room, and `loose.js` checks that everything that got up goes back to where it was. `face.js` checks that everyone turns to you when you talk to them, `seen.js` that everything you can do changes something you can see, `edges.js` (open the page with `&keep` as well) looks for drops without a rail, and `walls.js` (also with `&keep`) pushes you against everything there is and checks that you never see through it.
 
-`uses.js`, `doors.js` and `walls.js` are the slow ones. Do part of the job with `_o='window.ONLY=["lounge","brig"]; return 1'` (rooms, for `uses.js`) or `_o='window.PART=[0,3]; return 1'` (a third of the doors, for `doors.js`) before the test, and give each part its own browser with `SHOOT_PORT=9334` and so on. `node tools/shoot.mjs --quit` closes the browser.
+`uses.js`, `doors.js` and `walls.js` are the slow ones. Do part of the job with `_o='window.ONLY=["lounge","brig"]; return 1'` (rooms, for `uses.js`) or `_o='window.PART=[0,3]; return 1'` (a third of the doors, for `doors.js`) before the test, and give each part its own browser with `SHOOT_PORT=9334` and so on. `_f="$(cat test/fast.js)"` before `dive.js`, `fly.js`, `story.js`, `doors.js` or `walk.js` skips the drawing, which makes them several times as fast. `node tools/shoot.mjs --quit` closes the browser.
 
 Built with [three.js](https://threejs.org). See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for the crew meshes, motion capture and planet textures.
