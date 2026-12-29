@@ -58,7 +58,7 @@ export class Sound extends Synth {
   turn(dt) {
     const x = this.x; if (!x) return; if (this.sleepAt && performance.now() > this.sleepAt) { this.sleepAt = 0; if (!this.sim && !this.on) x.suspend(); } if (!this.live) return;
     if (this.jobs.length) this.work(this.sim ? 50 : 1.6); const t = x.currentTime; const W = this.W, sc = this.score, th = sc.th; if (t < this.next && !(th && !th.home && !sc.show(W))) return; this.next = t + .1; this.sweep(t); this.surround(t, W); this.sirens(t, W);
-    const p = this.place, out = !!W.intro?.active; this.set('mus', W.alert ? .06 : t < this.duck ? .1 : sc.th ? 1 : .62, t, W.alert || t < this.duck ? .25 : 1.6); this.set('amb', out ? .5 : 1, t, .8); sc.tick(t, W, W.alert ? null : p.m);
+    const p = this.place, out = !!W.intro?.active; this.set('mus', this.still > .5 ? 0 : W.alert ? .06 : t < this.duck ? .1 : sc.th ? 1 : .62, t, W.alert || t < this.duck ? .25 : 1.6); this.set('amb', (out ? .5 : 1) * (1 - (this.still || 0) /* the ship has stopped: 0 to 1, how much of its hum is missing */), t, .5); sc.tick(t, W, W.alert ? null : p.m);
   }
   set(k, v, t, tau) { if (this.level[k] === v) return; this.level[k] = v; this[k].gain.setTargetAtTime(v, t, tau); }
   scene(id, deck) { const s = new Scene(this, id, deck); this.scenes.push(s); return s; }

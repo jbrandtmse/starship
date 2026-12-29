@@ -1,0 +1,36 @@
+// Cards under the visitor's door: now and then somebody leaves one. A thank you, a recipe, an hour at which they really will be somewhere.
+// It lies on the floor of the cabin until it is picked up, there is never more than one, and each comes once. (The cards on the pillow are Chief Sato's, and live in src/rooms/own.js.)
+//   need: what has to be true (as in the lines, seen from 'from'); lv: how well 'from' must know you; date: [names, room, hour, how long]: they will be there, the next time it is that hour
+import { Kit } from './kit.js';
+/* one paw, put down once, with some weight on it */
+const paw = g => { const dab = (x, y, a, b, r, k) => { g.save(); g.translate(x, y); g.rotate(r); const c = g.createRadialGradient(0, 0, 0, 0, 0, 1); c.addColorStop(0, `rgba(122,74,34,${k * .62})`); c.addColorStop(.72, `rgba(122,74,34,${k * .70})`); c.addColorStop(.92, `rgba(96,54,22,${k})`); c.addColorStop(1, 'rgba(96,54,22,0)'); g.scale(a, b); g.fillStyle = c; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); }; g.save(); g.translate(262, 372); g.rotate(.22); dab(0, 34, 62, 46, 0, .62); dab(-26, 50, 34, 30, .3, .5); dab(26, 50, 34, 30, -.3, .5); dab(-72, -18, 23, 33, -.42, .60); dab(-26, -58, 24, 36, -.12, .68); dab(28, -58, 24, 36, .14, .62); dab(74, -16, 22, 32, .44, .46); dab(128, 118, 7, 7, 0, .5); dab(-120, 96, 5, 5, 0, .4); g.restore(); };
+export const CARDS = [
+  { id: 'toast', from: 'Berg', lv: 1, t: 'TOAST\n\n1. Bread.\n2. Stay with it.\n\nThat is the whole recipe.\nI always forget 2.\n   Nils' },
+  { id: 'stool', from: 'Achterberg', lv: 2, t: 'The stool on the end is yours, any evening from five.\n\nIt still wobbles. I have put a mat under one leg. Now it wobbles the other way.\n   J.' },
+  { id: 'lamp', from: 'Varga', lv: 1, need: ['late'], who: 'Printed, very neatly', as: 'card', t: 'You left one lamp on in here.\nI have left it on.\n\n          Claude' },
+  { id: 'spoon', from: 'Arakawa', lv: 2, t: 'Teaspoons. The low table, any evening after seven.\n\nBring one. I shall see to it that you do not have to carry it home.\n   C. Arakawa' },
+  { id: 'loop', from: 'Sund', lv: 1, need: ['link'], t: 'Loop five says thank you.\n\nIt says it in B flat.\n   Erik' },
+  { id: 'glove', from: 'Danilova', lv: 1, need: ['glove'], t: 'Patience would like to thank you for her glove. She has signed this herself, with the left.\n\n          X\n\nWitness: V. Danilova' },
+  { id: 'lift', from: 'Berg', lv: 1, need: ['lit-lift'], t: 'I.O.U.\n\nOne sandwich, for the light in the lift.\n\nCheese and pickle. The egg ones did not come through it.\n   J. Pell\n(You do not know me. I was in the lift.)' },
+  { id: 'holes', from: 'Quill', lv: 1, need: ['leak'], as: 'card', who: 'Stamped, twice', t: 'RECEIVED WITH THANKS\nPatches, brass: 2\nHoles: 0\n\nPlease keep this.\nI have kept the other one.\n        S. Quill' },
+  { id: 'socks', from: 'Olsen', lv: 2, t: 'These are for the lake.\n\nShe has made five pairs this month. You would be helping.\n   M. O.', then: 'With it is a pair of grey socks. You put them on. There is no other way to find out.' },
+  { id: 'level', from: 'Reyes', lv: 1, need: ['camp'], t: 'Level this morning: the same.\n\nI thought that you would like to know.\n   N. Reyes', then: 'On the back, in a hurry: “By hand, Idris. I did not read it. It is a very nice one.”' },
+  { id: 'star', from: 'Ishikawa', lv: 1, need: ['star'], t: 'That One rises tonight at ten past nine.\n\nIt does so every night. I only felt that somebody ought to send you a card about it.\n   H. I.' },
+  { id: 'paw', from: 'Sato', lv: 0, need: ['cat'], who: 'Unsigned', t: '', draw: paw, say: 'There is nothing written on it. There is one paw print, in what is probably soup.' },
+  { id: 'bread', from: 'Lind', lv: 1, need: ['doris'], t: 'BREAD\n\nFlour, water, salt, Doris.\n\nKnead it until you have stopped being cross. Then wait for longer than you want to.\n   V. Lind' },
+  { id: 'page', from: 'Reed', lv: 1, need: ['letter'], t: 'Page five, so that you can say if it is wrong:\n\n“There is somebody here who walks about, and talks to everyone. They are quite tall.”\n\nIs that all right?\n   Poppy' },
+  { id: 'verse', from: 'Okafor', lv: 1, need: ['poem'], who: 'Unsigned', t: 'To whoever it was that mentioned the second verse.\n\nThere is now a third.' },
+  { id: 'bar15', from: 'Achterberg', lv: 1, need: ['piano'], date: [['Varga'], 'lounge', 2, 1.3], t: 'Tonight, at two in the morning. The end stool.\n\nCome in quietly, and do not clap. She thinks that nobody knows.\n   J.' },
+  { id: 'door', from: 'Martins', lv: 3, t: '12 Kiln Lane. The yellow one.\n\nIf you are ever nine light years that way.\n\nLift it a bit, and push.\n   Dele' },
+  { id: 'thanks', from: 'Varga', lv: 3, need: ['ended'], t: 'I meant to say this in person. I came by twice. Both times you were talking to somebody, and they looked so pleased.\n\nThank you.\n   A. V.' },
+];
+const GAP = 4.5; // ship's hours between one that has been read and the next: about ten minutes
+export function notes(W, S) {
+  const M = S.mem, C = W.clock, R = W.rooms.own, by = Object.fromEntries(CARDS.map(c => [c.id, c])), D = S.cards = { now: null, last: Math.max(0, ...Object.values(M.nt)), all: CARDS };
+  S.dates = () => { const out = []; for (const id in M.nt) { const c = by[id]; if (!c?.date) continue; const [who, room, h, len] = c.date, at = M.nt[id] + .3, from = at + ((h - at % 24) % 24 + 24) % 24; if (C.at < from + len) out.push({ who: who.map(n => S.by(n)?.name || n), room, from, to: from + len }); } return out; };
+  if (!R) return; let card = null; const make = () => { const k = new Kit({ u: R.u }), g = k.part(() => k.box(.105, .0016, .148, 'matte', 0, .0012, 0, { c: 0xece0c4, r: 0 })); k.group.remove(g); g.position.set(.34, .001, -1.14); g.rotation.y = .42; g.visible = false; R.group.add(g); g.traverse(q => { if (q.isMesh) { q.receiveShadow = q.castShadow = false; if (R.refl) q.material.envMap = R.refl.texture; } }); return g; }; card = D.g = make(); // pushed under the door, and a little too hard
+  const fits = c => M.nt[c.id] === undefined && !!S.by(c.from) && S.level(c.from) >= c.lv && (c.need || []).every(t => S.holds(t, S.by(c.from), c.from));
+  D.pick = () => CARDS.find(fits) || null; D.put = c => { D.now = c; card.visible = !!c; };
+  W.use(R, { at: [.34, .02, -1.14], r: 1.5, hi: 1.2, pri: .7, label: 'Pick up the card by the door', verb: 'Pick up', touch: 0, when: () => card.visible && !W.busy?.(), act: () => { const c = D.now, from = card.getWorldPosition(card.position.clone()); if (!c) return; D.put(null); M.nt[c.id] = C.at; D.last = C.at; S.soon(); W.sfx('page', .5); const who = { name: 'Under the door', job: c.who || 'By hand', dept: 'crew' }, text = c.t.replace(/\s*\n\s*/g, ' ').trim(), sec = c.then ? 13 : 11; const it = W.take(c.as || 'slip', { from, text: c.t, rule: 0, sec }); if (c.draw && it?.ctx) { it.ctx.setTransform(1, 0, 0, 1, 0, 0); c.draw(it.ctx); it.tex.needsUpdate = true; } W.say(c.say ? null : who, c.say || text, 9.5); if (c.then) W.later(R, 9.6, () => W.say(null, c.then, 7)); } });
+  const each = S.each; S.each = d => { each?.(d); if (D.now || W.room === R || W.show?.has('own') || !W.seen?.has('own') || C.at - D.last < GAP || W.trouble?.now) return; const c = D.pick(); if (c) D.put(c); };
+}

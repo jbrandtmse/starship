@@ -139,7 +139,7 @@ export default {
     // what is in locker 7 can only rattle; but somebody might open it
     const spoons = f => W.gravity?.loose.rooms.get(R.id)?.items.filter(i => i.L.locker && f(i)).length || 0, afloat = remark(W, R, T, 'The birds are free to go, Mr. Merrow. You are not.', 9);
     // the guard
-    const chat = () => W.menu('Rolf Eriksen', 'Visiting hours are all of them. What can I do for you?', [
+    const chat = () => W.menu('Rolf Eriksen', 'Visiting hours are all of them. What can I do for you?', [ ...(W.words ? [{ t: 'How are you, Rolf?', act: () => W.talk(E) }] : []),
       { t: 'The captain wants him released.', act: () => W.say(E, 'The captain is on the bridge. I can see her on this screen. She is eating a pear.') },
       { t: 'There is a fire in the corridor.', act: () => { W.say(E, 'The ship would have told me. Claude, is there a fire?'); W.later(R, 3.4, () => W.say({ name: 'Claude', job: 'Ship', dept: 'command' }, 'No fire, Rolf. It was a good try, though.')); } },
       { t: 'I will give you a spoon.', act: () => W.say(E, 'That is my spoon.') },

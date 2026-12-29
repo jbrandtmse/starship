@@ -44,6 +44,7 @@ export const FX = {
   mind(a, d, t, p) { for (const [k, g] of [[1, .10], [1.5, .06], [2.25, .035]]) { const q = a.pan(k > 1 ? (k > 2 ? .5 : -.5) : 0, d); a.tone(q, t, [196 * k * p * .99, 196 * k * p, 196 * k * p], 1.5, { g, a: .35, r: .9 }); } a.noise(d, t, 1.1, { a: .4, r: .5, g: .05, pink: 1, F: [['bandpass', [500, 900, 600], .9]] }); a.noise(d, t + .15, .7, { a: .2, r: .3, g: .16, pink: 1, am: [25, 1], F: [['lowpass', 320, .6]] }); },
   // cloth, and a hand along a wall
   swim(a, d, t, p) { a.noise(d, t, .75, { a: .22, r: .36, g: .22, pink: 1, F: [['bandpass', [310 * p, 620 * p, 300 * p], .7]] }); },
+  flap(a, d, t, p) { felt(a, d, t, 158 * p, .26, .08); a.noise(d, t, .05, { g: .20, a: .002, F: [['bandpass', [1000 * p, 420 * p], .8]] }); a.tone(d, t + .035, [1240 * p, 1390 * p, 1310 * p], .06, { g: .016, a: .012 }); a.noise(d, t + .10, .03, { g: .07, F: [['bandpass', [700, 380], .9]] }); }, // a small leaf falling to
   pat(a, d, t, p) { felt(a, d, t, 128 * p, .26, .10); a.noise(d, t, .16, { a: .01, r: .1, g: .16, pink: 1, F: [['bandpass', [1300 * p, 620 * p], .7]] }); },
   thud(a, d, t, p) { a.tone(d, t, [118 * p, 63 * p, 48 * p], .3, { g: .6, a: .003 }); a.noise(d, t, .09, { g: .42, F: [['lowpass', 520 * p, .6]] }); a.tone(d, t, 193 * p, .09, { g: .12 }); a.noise(d, t + .05, .13, { a: .02, g: .05, F: [['bandpass', 1500, .7]] }); },
 
@@ -112,3 +113,60 @@ export const FEET = {
   water(a, d, t, s, r) { const v = 1 + s * .06; a.noise(d, t, .32, { g: .3, a: .012, F: [['bandpass', [1500 * v, 700 * v], .7]] }); a.noise(d, t + .03, .3, { g: .06, a: .03, F: [['highpass', 3400, .5]] }); a.tone(d, t + .02, [170 * v, 390 * v], .11, { g: .16, a: .014 }); a.noise(d, t, .12, { g: .3, a: .01, F: [['lowpass', 380, .5]] }); drops(a, d, t + .07, r ? 6 : 4, .26, 420, 1250, .08); }
 };
 FEET.wood = FEET.stone = FEET.hard; FEET.gravel = FEET.sand;
+
+/* ---- a hole in the ship, and something burning (trouble-leak.js, trouble-smoke.js) ---- */
+Object.assign(FX, {
+  // a finger flicked against a glass, in another room; and again, a moment later, from the other side of it
+  tink(a, d, t, p) { for (const [k, g, q] of [[0, 1, 1], [.030, .55, .84]]) { a.modes(d, t + k, [[2380 * q, .9, .20], [3890 * q, .5, .10], [6120 * q, .22, .06], [2391 * q, .8, .10]], g, p); a.noise(d, t + k, .010, { g: .35 * g, a: .0006, F: [['bandpass', 5200, 1.2]] }); } a.tone(d, t + .004, [150, 92], .16, { g: .12, a: .002 }); },
+  // rubber and brass, pulled flat by everything there is out there
+  slap(a, d, t, p) { a.noise(d, t, .07, { g: .10, a: .05, F: [['bandpass', [900, 3400], 1.4]] }); a.noise(d, t + .06, .06, { g: .9, a: .0008, F: [['lowpass', 1500 * p, .6]] }); a.tone(d, t + .06, [190 * p, 84 * p], .16, { g: .6, a: .001 }); a.modes(d, t + .062, [[612, .5, .10], [1033, .4, .06], [1610, .25, .04]], 1, p); },
+  // a ring that is turned until it will not turn
+  ratchet(a, d, t, p) { for (let i = 0; i < 7; i++) { const q = t + i * .075 + i * i * .004; a.noise(d, q, .012, { g: .30, a: .0008, F: [['bandpass', (2300 + i * 120) * p, 2]] }); a.tone(d, q, (420 + i * 14) * p, .03, { g: .13, a: .001 }); } a.tone(d, t + .74, [210 * p, 150 * p], .12, { g: .34, a: .002 }); a.modes(d, t + .74, [[880, .3, .05], [1490, .2, .03]], 1, p); },
+  // a nail on brass
+  scratch(a, d, t, p) { for (const [k, l] of [[0, .16], [.24, .10], [.42, .20], [.74, .12]]) a.noise(d, t + k, l, { g: .16, a: .02, r: .04, am: [[60, 95, 70], .6], F: [['bandpass', [3100 * p, 4300 * p, 3500 * p], 3]] }); },
+  // a door with less air on the other side of it: a sigh first, and then the push
+  gasp(a, d, t, p) { a.noise(d, t, 1.5, { a: .05, r: .9, g: .50, pink: 1, F: [['bandpass', [300 * p, 1250 * p, 760 * p, 260 * p], .7]] }); a.noise(d, t, .9, { a: .02, r: .5, g: .10, F: [['highpass', [3600, 1900], .6]] }); a.tone(d, t, [58, 74, 49], .8, { a: .06, r: .4, g: .22 }); },
+  // a hand that has found the right panel
+  sizzle(a, d, t, p) { a.noise(d, t, .55, { a: .01, g: .30, am: [[70, 45, 24], .7], F: [['highpass', 2800 * p, .6], ['peaking', 5200 * p, 2, 8]] }); a.noise(d, t, .03, { g: .4, a: .001, F: [['bandpass', 1900 * p, 1]] }); },
+  // powder out of a brass horn, for as long as one holds the lever
+  powder(a, d, t, p) { a.noise(d, t, .03, { g: .5, a: .001, F: [['bandpass', 2400, 1.4]] }); a.noise(d, t + .02, 2.1, { a: .05, r: .45, g: .46, F: [['bandpass', [1900 * p, 1500 * p, 1300 * p, 800 * p], .5]] }); a.noise(d, t + .02, 2.0, { a: .08, r: .5, g: .30, pink: 1, am: [[23, 31, 19], .35], F: [['lowpass', [900, 520], .6]] }); },
+  // politely, into a sleeve
+  cough(a, d, t, p) { for (const [k, g] of [[0, 1], [.26, .7]]) { const f = 165 * p; a.noise(d, t + k, .05, { g: .30 * g, a: .003, F: [['bandpass', 900 * p, .8]] }); a.vox(d, t + k + .015, .13, { f: [f * 1.25, f, f * .8], a: .008, r: .08, g: .34 * g, br: .5, F: [[620 * p, 5, 1], [1180 * p, 7, .5], [2500 * p, 9, .2]] }); } },
+  // something small and brass comes out of the frame of a door
+  slide(a, d, t, p) { a.noise(d, t, .30, { a: .05, r: .10, g: .16, F: [['bandpass', [900 * p, 1700 * p], 1.6]] }); a.noise(d, t + .30, .014, { g: .4, a: .0008, F: [['bandpass', 2700, 1.6]] }); a.tone(d, t + .30, [330, 240], .05, { g: .18, a: .001 }); },
+});
+
+/* ==== the power failure, the ladder and the coolant leak (trouble-dark.js, trouble-heat.js, rooms/shaft.js) ==== */
+Object.assign(FX, {
+  // the ladder: a boot and a hand on a steel rung, and the whole length of it answering; the hatch; somebody getting on
+  rung(a, d, t, p) { a.modes(d, t, [[311, .5, .10], [742, .32, .07], [1290, .16, .04], [2380, .07, .02]], 1, p * rnd(.97, 1.03)); felt(a, d, t + .004, 118 * p, .28, .09); a.noise(d, t, .02, { g: .16, F: [['bandpass', 1500, .8]] }); },
+  hatch(a, d, t, p) { for (let i = 0; i < 5; i++) a.noise(d, t + i * .045, .016, { g: .22, F: [['bandpass', 1500 + i * 130, 2.4]] }); a.modes(d, t + .26, [[176, .5, .26], [412, .3, .12], [933, .14, .05]], 1, p); a.tone(d, t + .36, [212 * p, 268 * p, 231 * p, 305 * p], .55, { type: 'sawtooth', g: .035, a: .1, r: .2, lp: 1500 }); a.noise(d, t + .3, .8, { a: .22, r: .4, g: .16, pink: 1, F: [['bandpass', [300, 560, 420], .8]] }); },
+  hatchshut(a, d, t, p) { a.tone(d, t, [290 * p, 214 * p], .42, { type: 'sawtooth', g: .026, a: .1, r: .14, lp: 1300 }); a.modes(d, t + .5, [[92, .7, .4], [168, .6, .28], [402, .3, .12], [871, .15, .05]], 1, p); felt(a, d, t + .5, 66 * p, .45, .2); for (let i = 0; i < 4; i++) a.noise(d, t + .62 + i * .05, .014, { g: .17, F: [['bandpass', 1900 - i * 130, 2.4]] }); },
+  climb(a, d, t, p) { a.noise(d, t, .5, { a: .12, r: .2, g: .2, pink: 1, F: [['bandpass', [500, 900, 520], .7]] }); felt(a, d, t + .5, 104 * p, .35, .13); a.modes(d, t + .52, [[311, .4, .07], [742, .25, .04]], 1, p); },
+  // the ship stops: everything that hums runs down, a semitone, a fifth, an octave, and a last relay lets go
+  powerdown(a, d, t) { for (const [f, g, l] of [[55, .34, 2.9], [73.4, .2, 2.5], [110.3, .13, 2.1], [220.5, .06, 1.7], [441, .022, 1.3]]) a.tone(d, t, [f, f * .97, f * .74, f * .36, f * .2], l, { a: .02, r: .5, g }); a.noise(d, t, 2.4, { a: .02, r: 1.4, g: .16, pink: 1, F: [['lowpass', [1500, 420, 130], .6]] }); for (const [k, f] of [[.02, 1700], [.34, 1300], [.61, 1500], [1.1, 900], [1.9, 700]]) { a.noise(d, t + k, .012, { g: .3, a: .0008, F: [['bandpass', f, 1.8]] }); felt(a, d, t + k + .004, 90, .26, .1); } },
+  // the breaker thinks better of it
+  trip(a, d, t, p) { a.noise(d, t, .09, { g: .95, a: .0008, F: [['bandpass', [4200, 900], .5]] }); a.tone(d, t, [190 * p, 48 * p], .34, { g: .8, a: .001 }); a.modes(d, t, [[143, .8, .4], [287, .5, .24], [611, .25, .12], [1730, .1, .06]], 1, p); for (let i = 0; i < 14; i++) a.noise(d, t + .03 + rnd(.35), rnd(.004, .02), { g: rnd(.05, .24), a: .0008, F: [['highpass', rnd(2600, 6000), .7]] }); a.noise(d, t + .1, .9, { a: .02, g: .10, pink: 1, F: [['lowpass', [900, 200], .5]] }); },
+  // a big switch pushed home, and what it wakes
+  breaker(a, d, t, p) { a.noise(d, t, .012, { g: .5, a: .0008, F: [['bandpass', 1900 * p, 1.4]] }); a.modes(d, t + .02, [[98, .6, .42], [196, .4, .2], [523, .2, .10], [1240, .08, .05]], 1, p); felt(a, d, t + .02, 62 * p, .6, .2); for (const [k, g] of [[1, .13], [2, .09], [3, .04], [5, .012]]) a.tone(d, t + .06, [50 * k * p, 55 * k * p, 55 * k * p], 1.7, { a: .1, r: 1, g }); },
+  // power comes up through the floor: one very low note that finds its octave, its fifth, and then the light
+  powerup(a, d, t, p, o) { const n = o.n ?? 0, f = 36.7 * Math.pow(2, n / 12); for (const [k, g, q] of [[1, .42, 0], [2, .26, .1], [3, .11, .35], [4, .07, .6], [6, .025, .9]]) a.tone(d, t + q, [f * k * .5, f * k * .93, f * k, f * k], 3.6 - q, { a: .7, r: 1.5, g }); a.noise(d, t, 1.8, { a: .9, r: .7, g: .10, pink: 1, F: [['bandpass', [120, 260, 700], .7]] }); for (const k of [.72, .86, .93, 1.12]) a.noise(d, t + k, .008, { g: .2, a: .0008, F: [['bandpass', rnd(1800, 3200), 2]] }); felt(a, d, t + .7, 70, .5, .2); },
+  // a door that is not going to do it by itself
+  lean(a, d, t, p) { a.tone(d, t, [88 * p, 104 * p, 82 * p, 97 * p], .8, { type: 'sawtooth', a: .14, r: .3, g: .06, lp: 520, am: [[13, 21, 9], .7] }); a.noise(d, t, .85, { a: .16, r: .25, g: .34, pink: 1, am: [[19, 31, 12], .6], F: [['bandpass', [260, 520, 340], 1.1]] }); a.tone(d, t + .2, [620 * p, 810 * p, 700 * p], .4, { type: 'triangle', a: .1, r: .15, g: .025 }); felt(a, d, t + .86, 72 * p, .5, .16); },
+  crank(a, d, t, p) { for (let i = 0; i < 6; i++) { a.noise(d, t + i * .085, .012, { g: .3, a: .0008, F: [['bandpass', 1500 + i % 2 * 260, 2.6]] }); a.tone(d, t + i * .085, 240 * p, .03, { g: .12, a: .001 }); } a.tone(d, t, [70 * p, 84 * p, 66 * p], .62, { a: .12, r: .2, g: .2 }); },
+  // people, some way off, who have just got their lights back
+  cheer(a, d, t, p) { const V = [[700, 1100, 2500], [560, 950, 2400], [820, 1250, 2700]]; for (let i = 0; i < 11; i++) { const s = a.pan(rnd(-.8, .8), d), q = t + rnd(.45), f = (i % 2 ? rnd(125, 175) : rnd(210, 290)) * p, l = rnd(.7, 1.5), v = pick(V); a.noise(s, q, l, { a: .1, r: .5, g: .035, F: [['bandpass', v[0], 2.2]] }); for (const [h, g] of [[1, .05], [2, .045], [3, .034], [4, .022], [5, .012]]) a.tone(s, q, [f * h * .9, f * h * 1.16, f * h * 1.05, f * h * .84], l, { a: .09, r: .45, g: g * .55, vib: [5.2, 9] }); } for (let i = 0; i < 26; i++) a.noise(a.pan(rnd(-.7, .7), d), t + .5 + rnd(1.7), .018, { g: rnd(.04, .12), a: .001, F: [['bandpass', rnd(900, 1900), 1.1]] }); },
+  // something that ought to be off
+  mains(a, d, t, p) { for (const [k, g] of [[1, .10], [2, .13], [3, .06], [4, .05], [6, .02], [9, .008]]) a.tone(d, t, 61.7 * k * p, 1.5, { a: .3, r: .5, g }); a.noise(d, t, 1.5, { a: .3, r: .5, g: .03, am: [[61, 61], .9], F: [['bandpass', 2600, .9]] }); if (rnd() < .4) a.noise(d, t + rnd(1.2), .01, { g: .12, a: .0008, F: [['highpass', 3800, .7]] }); },
+  plug(a, d, t, p) { a.noise(d, t, .05, { g: .25, F: [['bandpass', [800, 1700], 1]] }); a.tone(d, t + .05, [420 * p, 130 * p], .07, { g: .4, a: .001 }); a.noise(d, t + .055, .03, { g: .4, a: .0008, F: [['highpass', 3000, .6]] }); for (const k of [1, 2, 3]) a.tone(d, t + .05, [61.7 * k, 30 * k], .8, { g: .12 / k, a: .01, r: .5 }); },
+  // the coolant leak: a joint lets go; a big old valve; a pipe that has been stopped too suddenly
+  burst(a, d, t, p) { a.modes(d, t, [[210, .5, .5], [533, .3, .3], [1380, .14, .14]], 1, p); a.noise(d, t, 1.6, { a: .004, r: 1, g: .8, F: [['highpass', [500, 1800], .5]] }); a.tone(d, t, [160, 46], .3, { g: .6, a: .001 }); a.noise(d, t + .02, .7, { g: .4, pink: 1, F: [['lowpass', [2200, 400], .5]] }); },
+  valve(a, d, t, p) { for (let i = 0; i < 3; i++) { const q = t + i * .33; a.tone(d, q, [330 * p, 410 * p, 372 * p], .27, { type: 'sawtooth', a: .06, r: .1, g: .045, lp: 1700, am: [[34, 47], .5] }); a.noise(d, q, .27, { a: .06, r: .1, g: .13, F: [['bandpass', 1250 * p, 3]] }); felt(a, d, q + .27, 120 * p, .2, .07); } },
+  hammer(a, d, t, p) { for (const [k, g] of [[0, 1], [.21, .8], [.40, .62], [.57, .45], [.72, .3]]) { a.modes(d, t + k, [[96, .5, .5 * g], [241, .3, .3 * g], [618, .15, .14 * g]], 1, p * rnd(.98, 1.03)); felt(a, d, t + k, 58, .6 * g, .16); } },
+  // a bolt being persuaded: each tick a little higher; then the one that is right; then the one that was too many
+  tick(a, d, t, p) { a.noise(d, t, .010, { g: .3, a: .0008, F: [['bandpass', 1500 * p, 5]] }); a.tone(d, t, [520 * p, 500 * p], .09, { type: 'triangle', g: .15, a: .002 }); },
+  ting(a, d, t, p) { a.modes(d, t, [[932.3, 2.2, .22], [1864.6, 1.3, .10], [2797, .7, .05], [4661, .3, .02]], 1, p); a.tone(d, t, 466.2 * p, 1.4, { g: .10, a: .004 }); },
+  slip(a, d, t, p) { a.tone(d, t, [1300 * p, 380 * p], .16, { type: 'sawtooth', g: .10, a: .002, lp: 3000 }); a.modes(d, t + .12, [[340, .3, .3], [870, .2, .16], [2100, .08, .08]], 1, p); },
+  // she is herself again: B flat, all the way down
+  home(a, d, t) { for (const [f, g, q] of [[29.1, .3, 0], [58.27, .22, 0], [116.5, .13, .05], [174.8, .06, .15], [233.1, .08, .2], [349.2, .035, .35], [466.2, .03, .5]]) a.tone(d, t + q, [f * .985, f, f], 5.5 - q, { a: .5, r: 3, g, vib: [.5, 3] }); },
+});

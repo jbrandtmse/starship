@@ -6,7 +6,7 @@ The ship is an original design: her hull, rooms, uniforms, markings, console gra
 
 ## Run it
 
-**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 20 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
+**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 22 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
 
 Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-contained file: nothing to install, and it works offline. It has been tested in Chrome on a Mac and on Android, and in Safari on simulated iPhones, but not yet on a real iPhone or iPad, or in Firefox.
 
@@ -15,12 +15,14 @@ Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-con
 | Arrow keys | Walk and turn |
 | W A S D | Walk and sidestep |
 | Shift | Walk faster |
+| C | Keep low |
 | Space | Talk, sit, use whatever you're facing |
 | Drag | Look around |
 | M | Ship map: jump to any compartment |
 | J | Story log: what you know so far, and where to go next |
 | B | On the planet: beam back up |
 | G | Gravity off, and on again |
+| L | Torch |
 | Esc | Stand up, or close a menu |
 | H | Help |
 
@@ -39,15 +41,40 @@ If it runs slowly, add `?q=med` or `?q=low` to the end of the address (`uss-clau
 | 5 Security | Torpedo Bay, Computer Core, Brig, Service Crawlway, Airlock |
 | 6 Engineering | Cargo Bay, Main Engineering, Shuttle Bay |
 
-The lift is halfway along every corridor. Elsewhere, on deck 4, runs three programmes: an old forest after rain, a cove at dusk, and a night market in the rain. The transporter on deck 4 goes to the survey camp on Marrow's Rest; the beacon there (or the B key) brings you back.
+The lift is halfway along every corridor, and beside it there is a hatch with a ladder behind it. Elsewhere, on deck 4, runs three programmes: an old forest after rain, a cove at dusk, and a night market in the rain. The transporter on deck 4 goes to the survey camp on Marrow's Rest; the beacon there (or the B key) brings you back.
 
 ### Three Low Notes
 
 There is a story aboard, if you want one. It begins on the bridge, with Ensign Silva and a sound from the lake, and ends by the water after dark. A small reminder on the screen says where to go next, the map marks the place, and progress is kept in your browser. You can ignore it, hide the reminder, or start it again from the log.
 
+### A day aboard
+
+A day on the ship lasts an hour of yours, and everybody aboard has one: a watch to stand, somebody who takes over from them, dinner in The Long View, an evening at the bar, a cabin to go to. Come back an hour later and they will be somewhere else. The watch boards beside the lift on decks 1 and 6 show who is on duty; for everybody else, ask the ship in the Computer Core: "Where is ...?"
+
+If you would rather not wait for the evening, lie down on the bed in your own cabin and choose when to wake up.
+
 ### The ship's cat
 
 There is a cat. She is in a different warm place on every visit; go from room to room and you will meet her soon enough. She does not talk: she thinks at you, and she knows what everybody else is thinking too. She moves things by staring at them, mostly off the edge of whatever they were standing on. Stroke her, think something at her, ask her along, or put back what she has knocked down. It will only happen again.
+
+### Through her eyes
+
+Stroke her once. After that you can think at her: "What is it like in there?" Then you are twenty-four centimetres tall. You see in the dark, everybody's thoughts hang in the air over their heads, and you can go where nobody else can. You yourself stay where you were, eyes shut; to her you are mostly warm.
+
+| Key | As the cat |
+| --- | --- |
+| W A S D, arrow keys, Shift | Walk, run |
+| Drag | Look |
+| Space | Leap to the ring |
+| E | Stare at something, or take it |
+| Q | Curl up. Holding still is sitting |
+| Esc | Open your own eyes |
+
+On a phone there is a second round button for the stare, and "Your own eyes" is at the top.
+
+### Behind the walls
+
+There is a cat flap in your cabin, and nobody can tell you who put it on the drawings. There is one in every other compartment too, if you look low enough. You would not fit. She would, and there are days when she will let you look out through her. What is in there is for you to find; start with the bottles, look out of the gratings now and then, and when you think that you are at the bottom, go down.
 
 ### Gravity off
 
@@ -124,6 +151,15 @@ Put on the suit called Heron, cycle the lock on deck 5, and walk out of the roun
 | B | Be fetched by the transporter |
 
 On a phone, use the arrows and the round button; two more buttons for up and down appear beside the arrows when you float, and "Reel me in" is at the top of the screen.
+
+### When something goes wrong
+
+Now and then, and never while you are in the middle of something, something goes wrong aboard. A red reminder on the screen says what could be done next. You can help, or leave it to the crew: they will manage, and nobody ever gets hurt. If you would rather choose the moment yourself, "Damage control" on the bridge (give an order) starts a drill, and there you can also say that nothing is to go wrong unless you ask for it.
+
+- **Power failure.** The hum stops, the lamps go out, and the ship says that it was not her. `L` is the torch (on a phone, the round button over the other one). Doors have to be leaned on, and the lift is dead, so take the ladder: there is a hatch beside the lift on every deck. Somewhere aboard something has been left on. Find it, close the main breaker behind the computer core, and decide who gets the first light. For the last of it, stand on the ladder.
+- **Coolant leak.** Main Engineering sings the wrong note, and a white jet stands across the first gallery. Five valves, one joint, and then the drive has to be brought back to B flat by ear, or by the needle beside the lever.
+- **Hull leak.** A sound like a finger flicked against a glass, and then, very quietly, a whistle. Patches are in the red locker beside the lift, on every deck. Listen, turn your head, and watch what leans towards the wall. What came in went out again.
+- **Smoke.** Somebody has had an idea with a toaster. Keep low (`C`), feel the panels with the flat of your hand, turn off whatever feeds it, and fetch the extinguisher from the locker before you open anything.
 
 ## Build it
 

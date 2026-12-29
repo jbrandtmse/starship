@@ -11,11 +11,11 @@ export const NSH = 7; // how many shapes can be at work at once
 /* where a point of her is: her shape in this pose, then her bones. Everything that draws her begins with this, her shadow too */
 const FORM = /* glsl */`
 attribute vec4 aSi, aSw, aFur, aMisc; uniform vec4 uB[${NB * 3}]; uniform highp sampler2D tSh; uniform vec2 uSh[${NSH}]; uniform vec4 uLid; uniform vec3 uEyeC;
-mat3 cR; vec3 cT; float cAo;
+mat3 cR; vec3 cT; float cAo, cHd = 0.; // cHd: how much of this is her head
 void cat(out vec3 p, out vec3 n){ p = position; n = normal; cAo = aMisc.z;
   if (aMisc.w > 2.5 && aMisc.w < 3.5) { float l = p.x > 0. ? 1. : 0.; vec2 k = l > .5 ? uLid.xz : uLid.yw; vec3 e = vec3(p.x > 0. ? uEyeC.x : -uEyeC.x, uEyeC.yz), d = p - e; float r = length(d); vec3 a = texelFetch(tSh, ivec2(gl_VertexID, 12), 0).xyz, b = texelFetch(tSh, ivec2(gl_VertexID, 14), 0).xyz; d += a * k.x + b * k.y; r = mix(r, length(p + a - e), k.x); p = e + normalize(d) * r; n = normalize(mix(n, normalize(d), .8)); }
   else for (int i = 0; i < ${NSH}; i++) { if (uSh[i].x < 0.) break; int y = int(uSh[i].x) * 2; vec4 a = texelFetch(tSh, ivec2(gl_VertexID, y), 0), b = texelFetch(tSh, ivec2(gl_VertexID, y + 1), 0); p += a.xyz * uSh[i].y; n += b.xyz * uSh[i].y; cAo += a.w * uSh[i].y; }
-  vec4 x = vec4(0.), y = x, z = x; for (int i = 0; i < 4; i++) { int b = int(aSi[i] + .5) * 3; float w = aSw[i]; x += uB[b] * w; y += uB[b + 1] * w; z += uB[b + 2] * w; } cR = transpose(mat3(x.xyz, y.xyz, z.xyz)); cT = vec3(x.w, y.w, z.w); }
+  vec4 x = vec4(0.), y = x, z = x; for (int i = 0; i < 4; i++) { int b = int(aSi[i] + .5) * 3; float w = aSw[i]; if (b > 17 && b < 41) cHd += w; x += uB[b] * w; y += uB[b + 1] * w; z += uB[b + 2] * w; } cR = transpose(mat3(x.xyz, y.xyz, z.xyz)); cT = vec3(x.w, y.w, z.w); }
 `;
 /* the room's light at a point, much as people get it (people.js): a soft key from where most of it comes from, a fill, a rim, and lamps that are near */
 const LIGHT = /* glsl */`
@@ -56,15 +56,15 @@ const base = (u, o) => { const m = new THREE.ShaderMaterial({ uniforms: { ...THR
 /* u: her own set of numbers (roomUniforms and what is added in cat.js) */
 export const furMat = u => base(u, { transparent: true, defines: { STEPS: TINY ? 2 : LITE ? 2 : 4, TAPS: TINY ? 1 : LITE ? 2 : 4 }, vertexShader: /* glsl */`
 ${FORM} ${LIGHT} ${FOG} ${FOGV}
-uniform float uN, uLong, uFuzz; uniform vec4 uHand; varying vec4 vP, vN, vC, vV, vFog; varying vec3 vNw, vTw, vKey, vFill, vRim, vX; varying vec4 vM;
+uniform float uN, uLong, uFuzz, uFirst; uniform vec4 uHand; varying float vHd; varying vec4 vP, vN, vC, vV, vFog; varying vec3 vNw, vTw, vKey, vFill, vRim, vX; varying vec4 vM;
 void main(){ vec3 p, n; cat(p, n); n = normalize(n); float h = float(gl_InstanceID) / max(uN - 1., 1.); if (h > 1.0001) { gl_Position = vec4(2., 2., 2., 1.); return; } /* uN need not be whole: a layer leaves by the top, where it is nothing */ float L = aFur.w * uLong * (1. + uFuzz * 1.5 * smoothstep(-.195, -.25, position.z)); /* a tail that has taken offence */ vec3 nm = normalize(cR * n), cm = cR * aFur.xyz, q = cR * p + cT, w0 = (modelMatrix * vec4(q, 1.)).xyz;
   mat3 mr = mat3(modelMatrix); vec3 nw = normalize(mr * nm); { float d = distance(w0, uHand.xyz); L *= mix(1., smoothstep(.015, .055, d) * .6 + .4, uHand.w); } q += nm * L * h; vec3 w = (modelMatrix * vec4(q, 1.)).xyz, v = normalize(cameraPosition - w); vX = w;
   vP = vec4(p, h); vN = vec4(n, L); vC = vec4(aFur.xyz, distance(cameraPosition, w)); vec3 vm = transpose(mr) * v; vV = vec4(transpose(cR) * vm, aMisc.w); vNw = nw; vTw = mr * cm; vM = vec4(aMisc.xy, clamp(cAo, 0., 1.), 0.);
-  lightAt(w0 + nw * .01, nw, vM.z, vKey, vFill, vRim); vFog = fogAt(w); gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.); }`, fragmentShader: /* glsl */`
-precision highp sampler3D; uniform sampler3D tHair; uniform float uN, uPxl, uLong, uRo; uniform vec3 uSunDir, uHc; uniform vec4 uKey, uRim, uGain; varying vec4 vP, vN, vC, vV, vFog; varying vec3 vNw, vTw, vKey, vFill, vRim, vX; varying vec4 vM; ${END}
+  lightAt(w0 + nw * .01, nw, vM.z, vKey, vFill, vRim); vFog = fogAt(w); gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.); vHd = uFirst > .5 ? cHd + smoothstep(.10, .055, distance(cameraPosition, w)) : 0.; /* seen from inside it (paws-body.js) */ }`, fragmentShader: /* glsl */`
+precision highp sampler3D; varying float vHd; uniform sampler3D tHair; uniform float uN, uPxl, uLong, uRo; uniform vec3 uSunDir, uHc; uniform vec4 uKey, uRim, uGain; varying vec4 vP, vN, vC, vV, vFog; varying vec3 vNw, vTw, vKey, vFill, vRim, vX; varying vec4 vM; ${END}
 const mat3 TW = mat3(.36, .48, -.8, -.8, .6, 0., .48, .64, .6);
 #include <catcoat>
-void main(){ vec3 N = normalize(vN.xyz), T = normalize(vC.xyz), V = normalize(vV.xyz), Nw = normalize(vNw), Tw = normalize(vTw), Vw = normalize(cameraPosition - vX); float h = vP.w, L = max(vN.w, 1e-5), px = vC.w * uPxl; /* metres to one point of the picture here */ float nv = clamp(dot(Nw, Vw), 0., 1.), kind = vV.w;
+void main(){ if (vHd > .22) discard; vec3 N = normalize(vN.xyz), T = normalize(vC.xyz), V = normalize(vV.xyz), Nw = normalize(vNw), Tw = normalize(vTw), Vw = normalize(cameraPosition - vX); float h = vP.w, L = max(vN.w, 1e-5), px = vC.w * uPxl; /* metres to one point of the picture here */ float nv = clamp(dot(Nw, Vw), 0., 1.), kind = vV.w;
   vec3 ton; float bare, gloss; coat(vP.xyz, N, kind, vM, px, ton, bare, gloss); vec3 K = uRo > .5 ? uSunDir : uKey.xyz; float nl = dot(Nw, K);
   if (h < .001 || bare > .5 && h < 1.5 / uN) { // the skin itself, and the deepest fur
     if (h > .001) discard; vec3 c = ton * mix(kind > 1.5 ? .86 : .34, 1., bare); vec3 e = vKey * max(mix(.25 + .75 * nl, nl, bare), 0.) * mix(.55, 1., bare) + vFill; vec3 H = normalize(K + Vw); float s = pow(max(dot(Nw, H), 0.), 26.) * gloss; done(c * e * .3183 + vKey * s * .10 + vFill * pow(1. - nv, 4.) * gloss * (kind > 2.5 ? .02 : .12), 1.); return; }

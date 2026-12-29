@@ -69,6 +69,8 @@ export class Move {
   pose_(a, dt) { const g = a.g, k = a.t / g[0], b = this.b, f = this.from, to = this.to; for (let i = 0; i < NC; i++) { const q = g[1 + PART[i]]; b[i] = mix(f[i], to[i], ez((k - q[0]) / (q[1] - q[0]))); } // feet are lifted from one place to the other, never dragged
     for (let i = 0; i < 4; i++) { const o = F0 + i * NF, q = g[4 + i], e = cl((k - q[0]) / (q[1] - q[0])), d = H(to[o] - f[o], to[o + 2] - f[o + 2]); if (d > .003) { b[o + 1] += Math.min(.030, .006 + d * .30) * S(PI * ez(e)); if (to[o + 7] < .5 && f[o + 7] < .5) b[o + 4] += .5 * S(PI * e) * cl(d / .05); } }
     if (k > .5 && this.name !== a.to) { this.name = a.to; this.sized(); } if (k < 1) return false; b.set(POSES[a.to]); return true; }
+  /* led by somebody else: where she is, how fast, and what her feet do is their business (paws-body.js) */
+  led_(a, dt) { return a.fn(this, a, dt); }
   hold_(a) { const k = S(cl(a.t / a.t0 || 0) * PI); return a.t >= 1.5; }
 
   /* ---- walking. The way is laid out first, as a line that starts the way she faces and rounds its corners; her chest and her hips both keep to it, so her back bends as the line does */

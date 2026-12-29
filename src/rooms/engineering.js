@@ -260,7 +260,7 @@ export default {
       { who: 'nakamura', name: 'Goro Tanabe', job: 'Watch engineer', dept: 'engineering', at: [P(PI + 1.2, 7.55)[0], P(PI + 1.2, 7.55)[2]], face: 0, pose: 'stand', lines: ["Six hundred paces a round, nine rounds a watch. I've walked to the moon and back in here. A small moon.", "I listen, mostly. The dials are for people who can't hear."], think: walk },
     ]; },
   live(W, R) {
-    const h = R.h, g = h.g, g0 = g.map(q => q.quaternion.clone()), QX = new THREE.Quaternion(), X = V(1, 0, 0), Z = V(0, 0, 1), LV = [.42, 1, 1.5], D = { out: 1, want: 1, lv: 1 }, ang = [.55, .9, .2], who = n => R.people.find(q => q.key === n);
+    const h = R.h, g = h.g, g0 = g.map(q => q.quaternion.clone()), QX = new THREE.Quaternion(), X = V(1, 0, 0), Z = V(0, 0, 1), LV = [.42, 1, 1.5], D = { out: 1, want: 1, lv: 1 }, ang = [.55, .9, .2], who = n => R.people.find(q => q.key === n); R.drive = D; /* the coolant leak (trouble-heat.js) has a say in it */
     const L1 = W.lamp(R, { at: [0, CY, CZ + 1.4], c: [1, .50, .22], k: 20, r: 15 }), L2 = W.lamp(R, { at: [0, CY, CZ], c: [1, .36, .13], k: 12, r: 12 }), c1 = L1.p.clone(), c2 = L2.p.clone(), core = W.toW(R, 0, CY, CZ);
     if (who('okkers')) who('okkers').focus = (() => { const a = A(1), o = P(a, AP); return W.toW(R, o[0] - .4 * Math.cos(a) - .48 * Math.sin(a), 1.0, o[2] - .4 * Math.sin(a) + .48 * Math.cos(a)); })();
     if (who('leilani')) { const a = A(9), o = P(a, AP); who('leilani').focus = W.toW(R, o[0] - .3 * Math.sin(a), G1 + 1.5, o[2] + .3 * Math.cos(a)); }
