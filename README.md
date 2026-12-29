@@ -41,17 +41,36 @@ If it runs slowly, add `?q=med` or `?q=low` to the end of the address (`uss-clau
 | 5 Security | Torpedo Bay, Computer Core, Brig, Service Crawlway, Airlock |
 | 6 Engineering | Cargo Bay, Main Engineering, Shuttle Bay |
 
-The lift is halfway along every corridor, and beside it there is a hatch with a ladder behind it. Elsewhere, on deck 4, runs three programmes: an old forest after rain, a cove at dusk, and a night market in the rain. The transporter on deck 4 goes to the survey camp on Marrow's Rest; the beacon there (or the B key) brings you back.
+The lift is halfway along every corridor, and beside it there is a hatch with a ladder behind it. The transporter on deck 4 goes to the survey camp on Marrow's Rest; the beacon there (or the B key) brings you back.
 
 ### Three Low Notes
 
 There is a story aboard, if you want one. It begins on the bridge, with Ensign Silva and a sound from the lake, and ends by the water after dark. A small reminder on the screen says where to go next, the map marks the place, and progress is kept in your browser. You can ignore it, hide the reminder, or start it again from the log.
+
+### Elsewhere
+
+The hall on deck 4 can be anywhere. Stand by the arch and choose; it folds the place out while you wait, and the arch comes with you, so that you can always find the way home.
+
+| Programme | What there is |
+| --- | --- |
+| Old Growth, After Rain | A forest older than its map, a stream, and birds that answer |
+| Lantern Cove | A warm sea at dusk, a jetty, a fire somebody has already lit |
+| Night Market, Light Rain | One narrow street, open late. Noodles, and a bass player |
+| Slow Train, First Snow | Three carriages one can walk through while the winter goes by. A conductor who wants your ticket, a whistle to pull, and a halt where the train waits for you, always |
+| Kitchen Garden, Enlarged | A fine morning, and you are as tall as a thumb. Ride the snail |
+| Small Theatre, No Audience | The instruments play by themselves. Take the baton, and they play for you |
+
+To conduct: press Space (or tap, or swing the hand) on every beat, and the orchestra follows. Look at a section to bring it forward, hold Space on it to send it to rest or call it back, look up for more and down for less.
 
 ### A day aboard
 
 A day on the ship lasts an hour of yours, and everybody aboard has one: a watch to stand, somebody who takes over from them, dinner in The Long View, an evening at the bar, a cabin to go to. Come back an hour later and they will be somewhere else. The watch boards beside the lift on decks 1 and 6 show who is on duty; for everybody else, ask the ship in the Computer Core: "Where is ...?"
 
 If you would rather not wait for the evening, lie down on the bed in your own cabin and choose when to wake up.
+
+### A birthday
+
+Now and then somebody aboard has one, and does not want it known. Everybody knows. You may be asked to keep them out of The Long View for five minutes, until the banner is up: talk to them, have them show you something, or take them along to Elsewhere. Then bring them. It does no harm to say no, and if they get there too early, that is a good ending too. The first comes within your first hour or so; add `?birthday` to the address (or `?birthday=Tanaka`) and somebody will ask you after half a minute.
 
 ### The ship's cat
 
@@ -183,6 +202,8 @@ node tools/shoot.mjs --timeout 90 --page 'uss-claude.html?debug' --out .cache/x 
 ```
 
 `fly.js` flies the shuttle everywhere and back and checks how she looks while she does it, `dive.js` takes the submersible down, leaves her in every way there is, and throws her at every rock in the lake, `story.js` plays the story from beginning to end, and `airlock.js` presses everything in the airlock in every order it can think of and checks that both doors are never open together and nobody gets out without a suit. `eva.js` goes for a spacewalk, mends the thing that is broken, and then presses anything for as long as you like (`window.MIN`), checking that the camera never goes through the hull and that there is always a way home. `keep.js` gets every keepsake in the cabin by doing the thing it comes from, and then checks that it is given once, and is still there after the page has been closed; it is in parts, listed at the top of the file. `mind.js` spends a long time with the cat, and `stare.js` has her push everything aboard that can be pushed. `lift.js` rides the lift from every deck. `float.js` (open the page with `&keep`) turns the gravity off and swims about at random in every room, and `loose.js` checks that everything that got up goes back to where it was. `face.js` checks that everyone turns to you when you talk to them, `seen.js` that everything you can do changes something you can see, `edges.js` (open the page with `&keep` as well) looks for drops without a rail, and `walls.js` (also with `&keep`) pushes you against everything there is and checks that you never see through it.
+
+`train.js`, `garden.js` and `theatre.js` do everything there is to do in those three programmes, and come and go at every moment of it; `party.js` plays birthdays, well, badly and not at all. The programmes of Elsewhere are only made when somebody asks for them; `?debug` loads them all at the start, `?debug&lazy` as a visitor gets them, and `cold.js` measures how long a first-time visitor waits.
 
 `uses.js`, `doors.js` and `walls.js` are the slow ones. Do part of the job with `_o='window.ONLY=["lounge","brig"]; return 1'` (rooms, for `uses.js`) or `_o='window.PART=[0,3]; return 1'` (a third of the doors, for `doors.js`) before the test, and give each part its own browser with `SHOOT_PORT=9334` and so on. `_f="$(cat test/fast.js)"` before `dive.js`, `fly.js`, `story.js`, `mind.js`, `stare.js`, `lift.js`, `doors.js` or `walk.js` skips the drawing, which makes them several times as fast. `node tools/shoot.mjs --quit` closes the browser.
 

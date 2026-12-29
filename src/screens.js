@@ -2,7 +2,7 @@
 // with a second picture that says how each mark moves (blink, fill, sweep), so every display is alive for free.
 import * as THREE from 'three';
 import { ctex } from './materials.js';
-import { patch, U } from './core.js';
+import { patch, U, OWN } from './core.js';
 import { MAT, rnd, reseed } from './kit.js';
 import { NODE, LITE } from './device.js';
 export const INK = { ivory: '#f3e7d2', coral: '#ea7a58', amber: '#ecb24c', teal: '#54bfae', dim: '#7d7364', faint: '#3b372f', green: '#8fbf7a', plum: '#b98bb0', red: '#ff5340' };
@@ -69,7 +69,7 @@ export const burst2d = (g, x, y, r) => sunburst(f => f(g), x, y, r);
 const SN = LITE ? 1024 : 2048, SQ = LITE ? .5 : 1, pages = [], known = new Map(); let sg = null, sx = 0, sy = 0, sh = 0, mkPage = null;
 export function sign(k, txt, h, o = {}) { // centred where the kit stands, facing +z; the aspect is fixed by the caller so geometry never depends on fonts
   const asp = o.asp ?? 4, px = Math.round(Math.min((o.px ?? Math.min(150, Math.max(26, h * 430))) * SQ, (SN - 6) / asp)), w = Math.round(px * asp); let uv = [0, 0, .01, .01], page = 0;
-  if (!NODE) { const key = typeof txt === 'function' ? null : [txt, px, w, o.bg, o.size, o.sub, o.c, o.al, o.w, o.mono, o.ls].join('|'), old = key && known.get(key); if (old) [uv, page] = old; else {
+  if (!NODE) { const key = typeof txt === 'function' ? (OWN.r ? `${OWN.r.id} ${OWN.r.signs = (OWN.r.signs || 0) + 1}` /* a world that comes back paints the same signs in the same order */ : null) : [txt, px, w, o.bg, o.size, o.sub, o.c, o.al, o.w, o.mono, o.ls].join('|'), old = key && known.get(key); if (old) [uv, page] = old; else {
     if (sx + w + 4 > SN) { sx = 0; sy += sh + 4; sh = 0; } if (!pages.length || sy + px > SN || pages.at(-1).g.canvas.width < SN /* handed back once the ship was ready: start a new one */) { mkPage(); sx = sy = sh = 0; } page = pages.length - 1; sg = pages[page].g; const x = sx, y = sy; sx += w + 4; sh = Math.max(sh, px);
     const g = sg; g.save(); g.beginPath(); g.rect(x, y, w, px); g.clip(); g.translate(x, y); if (o.bg) { g.fillStyle = o.bg; g.fillRect(0, 0, w, px); } if (typeof txt === 'function') txt(g, w, px); else { const L = txt.split('\n'), s0 = px / L.length; L.forEach((t, i) => { let s = s0 * (o.size ?? .62) * (i && o.sub ? o.sub : 1); g.fillStyle = (Array.isArray(o.c) ? o.c[i] : o.c) || INK.ivory; g.textAlign = o.al || 'center'; g.textBaseline = 'middle'; for (; ;) { g.font = `${o.w ?? 600} ${s}px ${o.mono ? MONO : SANS}`; g.letterSpacing = (o.ls ?? .1) * s + 'px'; if (g.measureText(t).width < w * .96 || s < 6) break; s *= .94; } g.fillText(t, o.al === 'left' ? px * .08 : o.al === 'right' ? w - px * .08 : w / 2, s0 * (i + .54)); }); } g.restore(); pages[page].t.needsUpdate = true;
     uv = [x / SN, 1 - (y + px) / SN, w / SN, px / SN]; if (key) known.set(key, [uv, page]); } }

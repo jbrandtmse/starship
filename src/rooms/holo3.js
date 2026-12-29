@@ -323,7 +323,9 @@ function bass(k) { k.at(0, .12, 0, 0, () => { const o = shp([[-.20, .02], [.20, 
 
 const NOOD = -7.6, JAZZ = -17.4;
 export default {
-  id: 'holo3', name: 'Night Market, Light Rain', sub: 'Elsewhere', deck: 4, world: { x: 12000, y: 0, z: 0, ry: 0 }, dens: 11, vol: [-6.6, .12, -45.3, 6.6, 8.0, 7, 1.12], box: [-3, -1, -44, 3, 9, 7], probe: [0, 1.7, -9], env: [.006, .008, .014], gain: 19, floors: [0], foot: 'hard', quiet: 1, nosky: true, arch: A, arrive: [0, 2.9, 0], expo: 1.5,
+  fold() { WM = null; },
+  program: { s: 'One narrow street, open late. The noodles are good and so is the bass player.', col: [.62, .70, 1] }, /* what the menu says about it, and the light of its tiles */
+  id: 'holo3', later: 1, name: 'Night Market, Light Rain', sub: 'Elsewhere', deck: 4, world: { x: 12000, y: 0, z: 0, ry: 0 }, dens: 11, vol: [-6.6, .12, -45.3, 6.6, 8.0, 7, 1.12], box: [-3, -1, -44, 3, 9, 7], probe: [0, 1.7, -9], env: [.006, .008, .014], gain: 19, floors: [0], foot: 'hard', quiet: 1, nosky: true, arch: A, arrive: [0, 2.9, 0], expo: 1.5,
   build(k) {
     reseed(909); LAMP.length = DRIP.length = STEAM.length = AWN.length = 0; const t0 = NODE ? 0 : performance.now(); k.at(A.x, 0, A.z, 0, () => arch(k, { foot: 0x6d7a76 }));
     k.add(G.floor(X * 2 - .7, ZB - ZE), wet(), { z: (ZE + ZB) / 2, lm: true, uo: 0 }); for (const s of [-1, 1]) { k.box(.30, .10, ZB - ZE, 'rock', s * (X - .15), -.012, (ZE + ZB) / 2, { r: .012, c: [.75, .72, .75], lm: true }); k.box(.05, .02, ZB - ZE, 'dark', s * (X - .33), -.006, (ZE + ZB) / 2, { r: 0 }); for (let z = ZE + 2; z < ZB; z += 6.3) k.at(s * (X - .52), .001, z, 0, () => { k.box(.26, .012, .42, 'dark', 0, 0, 0, { r: 0 }); for (let i = 0; i < 7; i++) k.box(.22, .016, .022, 'steel', 0, .001, -.17 + i * .057, { r: 0, c: [.5, .5, .5] }); }); }

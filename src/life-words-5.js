@@ -50,6 +50,9 @@ f It asked me once what becomes of a person's questions. I said, somebody else h
 .{poem.b} It has been borrowed eleven times, the coffee poem. The man who wrote it came by, to look at the date stamps. He did not say what he had come for.
 .{star} “That One”: see STARS, NAMING OF. It is between the two Kevins. They seem to like it.
 .{plug-kettle} It was the kettle, behind my wall. It has lived there for six years. I had it filed under SILENCE, EXCEPTIONS TO.
+.{train} There is a timetable on that train which nobody has ever needed. I have asked for a copy. It would be happy here.
+.{baton} I am told that there is a silence at the end, before anybody claps. How long was it? ... I should like to file it.
+.{garden} “Mind the snail.” Three words, on a label, in pencil. It is the best catalogue entry I have read all year.
 # Merrow 0
 1 A visitor! Do excuse the door. There isn't one. Cass Merrow. They will have told you things. It was mostly bees.
 b You again. Sit down, if you like. On your side, or on mine. The bench is the same.
@@ -68,6 +71,9 @@ f Eleven ports, and nobody ever waiting on the quay. It is a funny thing to be l
 .{spoon} They found eleven on me. I hear that there is a twelfth. I have said nothing. I want you to know that I have said nothing.
 .{!found-stone} We are one stone short. A black one. I was just about to win, too. The Commander has been very good about it. She lets me go on being just about to.
 .{found-stone} It is back. It was on the sill this morning, looking at me. ... I have put it in my shoe. You have not seen it.
+.{baton} You waved a stick, and twenty of them did as they were told? I once tried that with a bank.
+.{garden} If I ever do escape, it will be by snail. Nobody gives chase. They would feel silly.
+.{birthday} They sent me a slice. With a fork. A whole fork, for a man in prison. I was very touched about the fork.
 # Teixeira 0 1 2 3
 1 Teixeira. Security. You may relax. It is the people who relax before I say so who interest me.
 b Anything to declare? ... I am joking. That is what it looks like.
@@ -86,6 +92,9 @@ f He loses to me one day in five, so that I shall not be discouraged. I have nev
 .{cup} The captain's cup. I know. I have known for some time. I have decided to see whether it happens again.
 .{left} You let my people deal with it. Most visitors cannot. They have been walking about very upright ever since.
 .{smoke} It is nearly always a kettle. I have it embroidered on something, at home. My mother did it. She had been listening.
+.{train} A train that is never late, and never arrives. I have asked people to step aside for less.
+.{baton} An empty theatre, and somebody clapped. ... I have not opened a file. I have only sharpened the pencil.
+.{garden} That snail has a saddle, a blanket and no papers. I let it go. It took a while.
 # Eriksen
 1 Rolf. It is Officer Eriksen if anything is wrong. Nothing is wrong. So, Rolf.
 b You said please, last time. I wrote home about it.
@@ -102,6 +111,7 @@ f I know about the three moves. He thinks that I cannot see it. But if I win, th
 .{dark} It was dark everywhere but in there. I moved my chair across. I was guarding him, naturally. I was also at a very good place in my book.
 w{!found-spoons} There are twenty-four teaspoons in the guardroom drawer, and every night I make it eighteen. I have not reported it. I think that it must be the way I count.
 .{found-spoons} Twenty-four. I counted them twice, and then I asked Mr. Merrow to count them. He was so hurt. ... Twenty-four.
+.{garden} I said good morning to the snail. It drew in one eye. I believe that was the nod.
 # Strand 1 2 3
 1h Mind the pipe. ... That was the pipe. Anders.
 bh You came back in here on purpose? Right. Well. I would offer you something, but there is no kettle.
@@ -135,6 +145,8 @@ f My first suit had no name. It came back, and the woman who had worn it said th
 .{glove} Three gloves. Patience will not say which is her favourite. I keep finding the old one on top.
 .{eva} Heron came back smelling of outside. I know that it does not smell. I have not washed her yet.
 .{smoke} They say that you could hardly see your own hand in there, and you went in. I should like you to know that I did not enjoy hearing that.
+.{train} You had snow on your shoulder. It was only light, and gone at the door. I brushed it off all the same.
+.{garden} I looked at every one of those drops. Not one of them has a seam. I have not slept well since.
 # Smit 0 1
 1 Chief Smit, Armoury. It is locked, and it is dull, and I mean to keep it both. How do you do.
 b I have counted everything since you were here. It is all there. So are you.

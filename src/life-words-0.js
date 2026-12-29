@@ -14,6 +14,7 @@ k I say “three million years” all day long, and then I look up, and it's fou
 f I had a desk near a window. I moved it a bit closer every week. In the end there was no more room to move it.
 .{under} You have seen that wall from the inside. I've nine pages about the outside. ... What colour was it?
 .{feet} Hanneke stood in that lake for a whole afternoon, correcting my map. She was right, too.
+.{birthday} Idris brought us a slice down. It had sand in it before he had even put it on the table.
 # Reyes
 1 Hello. You went round the puddle. Most people go through it. Noelani Reyes. That is my lake. I mean that I look after the numbers.
 b It asked about you. ... No, it did not. I did.
@@ -43,6 +44,7 @@ k Nine worlds. And on every one of them, somebody says, this is nice, we should 
 f I keep one. A peg. From every place. That's why we're always one short.
 .{land} You left four dents in the grass. Neat ones. I've put a peg by each. ... I know. Don't say it.
 .{helped} Idris told us what you did up there. Then he told us again, and it was smaller. I liked the first one.
+.{birthday} Can't keep a secret, me. So nobody told me there was one. Worked very well.
 # Ajayi
 1 You came over the grass as if it were asleep. Thank you. It is. Kolade.
 b The grass has got up again where you stood. I went and looked.
@@ -57,6 +59,20 @@ k At home you greet a tree before you cut it. If it does not answer, you come ba
 f I was a very loud young man. You would not believe it. Then I stopped to tie my shoe, in a wood, and nobody came to fetch me.
 .{under} There is a garden down there. I keep wondering who it is for.
 .{land} Four marks in the grass. By Thursday nobody will know that you were here. Only me.
+# Loam
+1h Morning. Mind the weed. Not that you should mind it. I mind it. Loam.
+bh Back again. It has grown, while you were away. So have I, I think. It is hard to tell, down here.
+ah You have been gone for days. I got a leaf off. It has put out two more. I call that a conversation.
+wh One does not pull. One persuades. Then one pulls.
+wh People ask what I do when nobody is here. I expect that I do this, only with less conviction.
+.h A slug came through on Tuesday. I did not shout. I took off my jacket, and I folded it, and then I shouted.
+.h I have a pot, a bed, a button to eat off, and a view. There are captains who have less.
+th I had half a crumb. The ants had the other half. We have an arrangement. They have not told me what it is.
+nh It is nine in the morning. It has been nine in the morning for as long as I can remember. I am not complaining. It is a very good hour.
+zh ... roots and all ... roots ... and all ...
+kh You are the sort that walks round a thing before you pick it up. That is most of gardening.
+fh I did look up, once. There was a button. A brass one, a long way up, with the sun on it. I have never told anybody. I should not like it to be a person.
+.{garden} So you have had a ride. He does not take everybody. Well. He does. But he does not take everybody quickly.
 # Lawal
 1h Two hundred and ... Good evening. ... Never mind. One. Two.
 bh You again. I was at three hundred. No, it is quite all right. I like the beginning.
@@ -248,4 +264,45 @@ f When I was a girl they always asked where I was off to. I used to say, the ban
 wx Rosa tells me not to look away from it. So I put a small lamp next to it. Now I have something nice to look at, that happens to be next to it.
 t You can tell a great deal about a room from what is over the table. That one is too high.
 wx It is like watching a street where only one person lives.
+# Fairweather
+1h Good evening. Mind the step. There is no step. One says it all the same. Fairweather, Ludo.
+bh There you are. I had you down as “still aboard”, and I was right. I am nearly always right in the evenings.
+ah You have been away for days. We have been round some four hundred times. You missed nothing. It was beautiful.
+wh I walk to the back, and I look at where we have been, and I walk to the front. That is the job. It has a hat.
+wh Some people ask me what I am when nobody is here. I expect that I am between stations.
+.h The sheep are not on the timetable because they asked me not to.
+th The soup is not on the bill. Nothing is on the bill. I would not know what to do with a bill.
+nh It is no later here than it was. That is what the clock is for.
+zh ... all aboard ... all of you ... mind the ...
+kh I do not get off. I did try once. I stood on the platform, and I thought, well, somebody ought to be on the train.
+fh I am going to tell you something. I have never seen the engine driver. I leave a cup of tea by the door, and later the cup is empty.
+.{train} You are in the log. One line. “New passenger. Behaved like an old one.” I do not write that for everybody.
+# Winterbourne
+1h Yes, do. Not that one, that one is the scarf's. Edda.
+bh You came back. I kept the window for you. I looked out of it, so that nobody else would.
+ah Four hundred rows. You will see where you were away. It is the grey part.
+oh I had somewhere to be, when I got in. I expect it has managed.
+.h Eleven birds on the wire. If you count ten, look again. One of them likes to be looked for.
+.h That boathouse light has never once been off. Somebody is a dreadful sleeper, or very kind.
+th He puts sugar in it, and then he tells me that he has not. We have been doing that for years.
+nh I like it when the lamps win.
+zh ... knit two ... tunnel ... knit two ...
+kh People say, are we there yet. I always think: where did you think you were?
+fh My sister had a house with a clock in every room, and they all said something different. She was never late either. I think of her in the tunnel.
+.{train} He has not stopped talking about you. He has said four words. That is a great many, for him.
+# Tansley
+1h You found it, then. Most people come in by the front. There is no front. Ambrose Tansley. I sweep.
+bh Back again. I kept the dust down for you. Most of it.
+ah You have been away for days. We held the interval.
+wh Row F has fourteen seats if you count the two that are not there. I do under those as well.
+wh You sweep towards the stage. My father swept away from it. We did not speak of it at home.
+oh I am not off. I am only standing still.
+.h That lamp stays on so that nobody falls into the pit. It is also company.
+th I had a sandwich in the second act once. I was not in the play. Nobody said anything.
+nh It is the same time in here as it always was. The clock says twenty to nine. It is right twice a night.
+zh ... from the top ... once more from the top ...
+kh People ask me what I am when the hall is dark. Well, it is dark in here as well. I should think I do not notice.
+fh I would like to hear one to the end. Just the once. I would not make a fuss about it.
+.{baton} I have heard a performance. I keep saying it to the broom.
+.{baton} The seats are all facing the same way they were, but they look as if they mean it now.
 `;

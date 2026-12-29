@@ -46,6 +46,7 @@ f I could stay down there. They asked me. I said, but then who would tell you ab
 .{dive} The whole camp is talking about you, I was there for one hour and I heard it four ways. In the best one you wrestle something. I did not say anything. I think I may even have nodded.
 .{helped} I told the camp what you did, and they did not believe me, so I told them a bit less, and then they did.
 .{land} You flew past me! I was on the coil, on my way up. I think that I saw you. I was mostly light at the time.
+.{birthday} I came up with the rocks and there was cake, so I stayed for the cake, and then I took a slice down to the camp, and by the camp it was a smaller slice. Nobody has asked.
 # Achterberg 1
 1h That is your stool. ... No, nobody told me. It is how you looked at it. I am Juno.
 b The usual? ... You have not got one? Then we shall have to find out. That is the best part.
@@ -66,6 +67,7 @@ f I was going to be a singer. I was good. But I was always looking to see who ha
 .{lit-galley} You gave us the light first. I had one lamp and four people, and nobody was frightened. They are still telling me how they were not frightened.
 .{wait-galley} We went without, in here, a good while. It was a very good while. I have thought of doing it on purpose.
 1x Juno. The bar. I hardly know you, standing up.
+.{birthday} I am still finding plates. One of them was in the piano. It had been washed.
 # Sund 0 1
 1h Erik. Rigger. See the seam up there? ... No. There isn't one. That was me.
 b You're back. I've done forty more since. Would you like to hear about them?
@@ -83,6 +85,7 @@ f I've drawn a house. It's very small. It's got one very good roof. There are tw
 1x Erik. Rigger. I do the tiles. You'll have seen them. From the inside, that's the whole point, you haven't.
 x I go round her at night. From the inside. I knock, and I listen for one that knocks back.
 x There's a wall on deck three I always do twice, nights. Sickbay. You can't be too careful.
+.{train} You can hear every single joint in those rails. Every one! On my hull you can't hear any. I'm proud of that. Mostly.
 # Moe
 1h I am off shift. Unless something has fallen off you. Keala.
 bh You are upright, and all one colour. That is as far as I go when I am off.
@@ -100,6 +103,7 @@ wx Night shift. They are all asleep, and they all look about nine years old. I w
 1x Keala Moe. Nights. If you have come about the singing, that was a pipe.
 wx He comes past at about three, with his torch. He says that he is checking the wall. There is nothing the matter with my wall.
 .{wait-sickbay} We had it dark in here for a good while. Nobody rang. They all just talked to each other. I may try it again.
+.{train} He wants to take me on that train, to listen to the joints. I said yes before he got to the reason.
 # Arakawa 1
 1 Arakawa. I have been watching you not pick anything up. It is very restful. Do you play?
 bh You have come to lose something. How nice. Sit.
@@ -180,6 +184,7 @@ f There is a bay on the south coast with two ears. In real life it is a little b
 .{knee.b} He has asked me for eleven copies. He has a great many cousins.
 wx I have the science desk until ten. Ruun has left me a cloud to look after. It has a name. I have been told not to overfeed it.
 wx I have drawn the bridge. It is the only coast that has ever held still for me.
+.{garden} I drew the garden. It fits on a stamp. There was a stamp in there already, so I drew that as well.
 # Falana 0 1
 1{seated} Bayo Falana. Do not get up. I cannot, so it would not be fair.
 b You have been standing all day. I can hear it. Sit. Knees talk to each other.

@@ -76,6 +76,7 @@ Arai w       6.1 breakfast  6.7 here  12.8 lunch  13.4 here  14.1 rest  17 gym  
 Belova w     6.2 breakfast  6.9 here  12.3 lunch  13.1 here  15.6 lounge  17 rest  18 dinner  19.1 window/visit:Danilova  21.7 sleep
 Vestergaard w 6.2 breakfast  6.9 here  12.3 lunch  13.1 here  15.7 rest/lounge  18 dinner  19.1 window/bar  21.8 sleep
 Ogunleye w   5.5 breakfast  6! here  12.7 lunch  13.4! here  14.3 gym  15.8 rest  18.2 dinner  19.2 lounge  21.6 sleep
+Loam o       0 here
 Lawal o      8.1 breakfast  8.8 here  12 lunch  13.8 walk:conservatory,cor3,conservatory  17.8 dinner  18.8! for:Adeyemi  22 pond  23.4 sleep
 Abe o        8 breakfast  8.7 here  12.2 lunch  14 rest  17.8! for:Quill  22.1 snack  22.9 bar  0.2 sleep
 Dahl o       6.6 supper  8 here  11.8 lunch  12.8 sleep  20.6 breakfast  21.7! for:Bram  1.2 snack  1.7! for:Bram
@@ -108,6 +109,9 @@ Tull w       0 here
 Reyes w      0 here
 Aldous w     0 here
 Ajayi w      0 here
+Fairweather w 0 here
+Winterbourne e 0 here
+Tansley w    0 here
 `;
 const HERE = { w: 'post', o: 'off', g: 'gym', p: 'play', r: 'read', e: 'rest', s: 'sleep' }, MEAL = ['breakfast', 'lunch', 'dinner', 'supper', 'snack'], DOING = { bar: 'off', lounge: 'off', window: 'off', rail: 'off', cards: 'play', gym: 'gym', pond: 'rest', obs: 'rest', read: 'read', desk: 'post', rest: 'rest', sleep: 'sleep', visit: 'off', walk: 'walk', for: 'post' }, ROOM = { bar: 'lounge', lounge: 'lounge', window: 'lounge', rail: 'lounge', cards: 'lounge', gym: 'gym', pond: 'conservatory', obs: 'observation', desk: 'study', rest: 'quarters', sleep: 'quarters' };
 const REGULARS = { Duarte: 'dinner', Okkers: 'dinner', Varga: 'dinner', Silva: 'dinner', Sund: 'supper', Moe: 'supper', Vos: 'dinner' }; // these are always there for it
@@ -137,5 +141,5 @@ export function plan({ home, lite = 0 } = {}) { // home(nick) -> the room somebo
   return P;
 }
 /* in plain words, for whoever asks */
-export const PLACE = { bridge: 'on the bridge', study: 'in the captain’s study', observation: 'in the observation room', captain: 'in the captain’s quarters', cabin: 'in the cabin on deck 2', bunks: 'in the bunk room', own: 'in your cabin', gym: 'in the gym', lab: 'in the laboratory', sickbay: 'in sickbay', conservatory: 'in the conservatory', chart: 'in the star chart', transporter: 'in the transporter room', lounge: 'in the Long View', holodeck: 'in Elsewhere', torpedo: 'in the torpedo bay', core: 'in the computer core', brig: 'in the brig', crawlway: 'in the crawlway', airlock: 'at the airlock', cargo: 'in the cargo bay', engineering: 'in engineering', shuttlebay: 'in the shuttle bay', planet: 'down at the camp', holo1: 'in Elsewhere, among very old trees', holo2: 'in Elsewhere, by a warm sea', holo3: 'in Elsewhere, at the night market', quarters: 'in a cabin aft', cor1: 'on deck 1', cor2: 'on deck 2', cor3: 'on deck 3', cor4: 'on deck 4', cor5: 'on deck 5', cor6: 'on deck 6', lift: 'in the lift' };
+export const PLACE = { bridge: 'on the bridge', study: 'in the captain’s study', observation: 'in the observation room', captain: 'in the captain’s quarters', cabin: 'in the cabin on deck 2', bunks: 'in the bunk room', own: 'in your cabin', gym: 'in the gym', lab: 'in the laboratory', sickbay: 'in sickbay', conservatory: 'in the conservatory', chart: 'in the star chart', transporter: 'in the transporter room', lounge: 'in the Long View', holodeck: 'in Elsewhere', torpedo: 'in the torpedo bay', core: 'in the computer core', brig: 'in the brig', crawlway: 'in the crawlway', airlock: 'at the airlock', cargo: 'in the cargo bay', engineering: 'in engineering', shuttlebay: 'in the shuttle bay', planet: 'down at the camp', holo1: 'in Elsewhere, among very old trees', holo2: 'in Elsewhere, by a warm sea', holo3: 'in Elsewhere, at the night market', holo4: 'in Elsewhere, on a train in the snow', holo5: 'in Elsewhere, under the strawberries', holo6: 'in Elsewhere, at the theatre', quarters: 'in a cabin aft', cor1: 'on deck 1', cor2: 'on deck 2', cor3: 'on deck 3', cor4: 'on deck 4', cor5: 'on deck 5', cor6: 'on deck 6', lift: 'in the lift' };
 export const WORDS = { breakfast: 'having breakfast', lunch: 'having lunch', dinner: 'having dinner', supper: 'having supper before bed', snack: 'having something at a silly hour', bar: 'at the bar', lounge: 'putting their feet up', window: 'looking out of the window', rail: 'looking out of the window', cards: 'playing cards', gym: 'getting some exercise', pond: 'sitting by the water', obs: 'looking at the planet', read: 'reading', desk: 'doing the paperwork', rest: 'having some time to themselves', sleep: 'asleep', visit: 'paying a visit', walk: 'on an errand', for: 'on watch', here: { w: 'at work', o: 'off duty', g: 'getting some exercise', p: 'playing cards', r: 'reading', e: 'resting', s: 'asleep' } };

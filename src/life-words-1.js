@@ -23,6 +23,7 @@ f{poem} I do not sleep much. Somebody has to make the four o'clock. ... You have
 
 f{!found-medal} There was a medal. I cannot find it. I have been careful not to look very hard.
 .{found-medal} Somebody has put it back on my desk. ... Well. Then I shall have to think of a better place to lose it.
+.{birthday} I was told that the lounge would be dark for a while, and that I had not been told. I signed for it.
 # Okafor 0 1 2
 1h Okafor. I have the watch. Nobody has dropped it yet.
 b Back again. I shall put you down as “recurring”.
@@ -117,6 +118,7 @@ f My brother rang once, to say that I had been right. It was awful. We had nothi
 .{cat} She let you stroke her? She looks at me as if I were a badly written report.
 
 .{heat} She was sharp by a good semitone, and the two of you talked her down. I heard all of it from up here. I had nothing to say. I should like somebody to write that down.
+.{baton} You conducted. And they came in when you asked. ... Was the B flat all right? I only ask.
 # Aln 2
 1h I am Torvi Aln. I have watched you since the door. It is not rude. It is my post.
 b You are the same person, but later. We have a word for that. It is “hello”.
@@ -261,4 +263,5 @@ wx Nights, I mind the brig. He sleeps like a child. I count the threads, and the
 wx He asked what I was reading. I said, the regulations. He asked me to read him some. He was asleep by section four.
 1x Petty Officer Lund, Security. I am not following you. You came to me.
 .{smoke} You put your hand flat on the wall, and then you waited. I have worked with people for years who cannot wait like that.
+.{train} A train. One door, one platform, and somebody who asks for your ticket. I have never been so relaxed.
 `;

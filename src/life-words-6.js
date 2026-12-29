@@ -21,6 +21,7 @@ f I'm going deaf on the left. Don't tell Nakamura. I know her by heart, so nobod
 bx You again. She's all right. I've got my hand on the wall, look. She's all right.
 .{left} Bit of bother while you were out. We saw to it. You don't have to be at all of them, you know.
 .{heat} You brought her down by ear. I was humming it for you as loud as I could. ... Was I on it? Only I can't always tell, these days.
+.{baton} I hear that you had a whole orchestra, and not one of them answered back. ... No, no. I am not jealous. How were the horns?
 # Okkers 1
 1h Don't step there. That's a washer. ... That's also a washer. Okkers.
 b Forty-one. Still forty-one.
@@ -38,6 +39,8 @@ f That watch in the drawer's my dad's. In bits. I took it apart when I was nine.
 1x{!found-tenmil} Bram Okkers. Machinist. Not that Bram, that's the one with the hat. Have you got a ten-mil on you?
 .{found-tenmil} I came in, and it was on the bench. The ten-mil. ... I've drawn round it. There's an outline, now. // I'm not going to use it. I'm only going to know where it is.
 1x{=found-tenmil} Bram Okkers. Machinist. Ask me if I've got a ten-mil. ... Go on. Ask me.
+.{train} Steam! All the moving parts are on the OUTSIDE. Where anybody can see them. I had to go and sit down.
+.{baton} They play by themselves, them fiddles? Nobody winding them? ... I'd like to see underneath one.
 # Duarte 1
 1h Shh. Ninety-eight point four. ... Hello. Rosa. Don't say anything about the number.
 b Point four. I wanted you to hear it from me.
@@ -173,6 +176,7 @@ f Thirty years, and I've never lost a thing. Sometimes I put my pen down and don
 .{pear} One pear, gone. I'd put “eaten”. Now I hear that it's on a shelf in your cabin. I've had to open a column for “kept”.
 .{patched} Two holes in my cargo bay, two patches. I've signed them in. I couldn't sign the other thing out. It didn't stop.
 .{cello} I've changed it from “noise” to “music”. The form asked me if I was sure.
+.{baton} One baton, out. One baton, in. ... It's the only thing anybody has ever put back without my asking.
 # Etim 0 2
 1 Samuel. Don't lift that. ... I know you weren't. I say it to everybody.
 bh You again. Barrow beeped. He only does it for people who got out of his way nicely.

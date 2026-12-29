@@ -430,6 +430,11 @@ w I am not here. I am not here. ... Good. Carry on.
 w He is right. It is a very good bush.
 n That is it. Let go. Everybody let go.
 k They left no mark at all, by the big one. I looked for an hour. I was so pleased.
+# Loam
+h It moved. ... No. That was the wind. ... It moved.
+h If I ever get it out, I shall have to think of something else to be.
+. They have boots. So there must be feet. I have never got any further than that.
+k That one looks where they put their feet. Good. Down here, that is the whole of manners.
 # Lawal
 h One. Two. ... That one moved. One.
 h Three hundred more. If they come for me, I shall say, three hundred more.
@@ -490,4 +495,19 @@ h Left. No. Right. Oh, look, a door.
 h The green one. I have not got a green one. ... I have not got a shelf.
 x I looked away. ... It is still there. Nobody tell Rosa.
 k If I ever arrive anywhere, I should like that one to be there.
+# Fairweather
+h One, two. Two passengers. That is a very good evening.
+h Do not look at the clock. If I do not look at it, it will not start.
+. I wonder what a Tuesday is like.
+k They look out of the window as if it were real. So it is, then.
+# Winterbourne
+h Left. Right. There goes the dog. Left.
+h If I drop a stitch now, it will be there the next time we come round.
+. He is going to ask her about the clock again. No, he is not. Yes, he is.
+k That one does not ask. Good. Sit there. Look at the snow.
+# Tansley
+h Left to right. Then right to left, in case.
+h If they get as far as the last page I shall have to sit down.
+. The kazoo was looking at me again.
+k That one might stay for all of it. Do not look at them. Sweep.
 `;

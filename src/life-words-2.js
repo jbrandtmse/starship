@@ -19,6 +19,8 @@ f Nobody aboard ever looks after me. Once, when I was ill, the captain watered t
 .{patched} The patch is brass. I have polished it. People will think that it was always meant to be there. That is all that polishing is.
 .{cello} He puts the bow down as if it might wake up. That cannot be taught. The rest can.
 .{cat-off} She has gone from the bed to the top of the cupboard. What did you do? ... No, not to me. Go and say it to her.
+.{train} Somebody on that train has been knitting since before it existed. ... No. One does not ask when it will be finished.
+.{baton} I hear that you have conducted. In those sleeves? ... Next time you come to me first.
 # Haddad 1 2
 1h Mind your feet. Nothing is finished, but all of it is in order. Noor. Hello.
 bh It has come down twice since you were here. I am calling that two landings.
@@ -95,6 +97,7 @@ f I had four years on a ship with single cabins. Very modern. I did not sleep on
 z{smoke-sock} Mm. ... This foot is new.
 z{!found-letter} (He has hold of half a letter. It begins in the middle of a sentence. It is worn quite soft.)
 z{found-letter} (There are two halves of a letter under his hand now. He is asleep on both of them.)
+z{birthday} Mm. Many happy returns. ... Is it? ... Good.
 # Martins 1 2
 1{!seated} Hello. Can't stop. Well, I can. It's only that then I'd have to start again. Dele.
 b Sixty-four, now. You? ... Walking. That's good too. That counts.
@@ -196,6 +199,7 @@ n{=found-socks} I put them side by side now, at night, next to the bed. Facing o
 a{=found-socks} You were away. Nothing has got lost at all. I hardly knew what to do with the evenings.
 z{=found-socks} Grey ... both ... mm ...
 o{=found-socks} I have stopped the knitting. I was never any good. I have kept the hat.
+.{garden} There is a paper clip in there that one can sit on. I counted it. I could not help myself.
 # Lind 0 1 2
 1 Lind. The other doctor. Dr. Rao has the interesting ones. I have the ones who walk past.
 b You have got a better colour. I was only saying to Doris that you had looked a bit grey.

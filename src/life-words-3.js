@@ -48,6 +48,7 @@ f In my cabin I used to say good night out loud, to hear what it was like. It so
 .{helped} In the middle of it all I got up and held a torch for somebody. My head did not hurt a bit. Do not write that down.
 .{soup} I still sleep in here. The bed asked for me. But I am hardly ever in. I have a ROUND.
 .{soup} Strand takes his on a string. We have got as far as his sister.
+.{birthday} Somebody brought me a piece of cake. I said that it was not my birthday. They said no, that was the point.
 # Oyelaran 0 1 2
 1h Ah! A fresh pair of eyes. Stand there. Look at it. Is it glowing? ... No. It never is. Oyelaran. How do you do.
 bh It has done nothing at all since you left. It did it very pointedly.
@@ -135,6 +136,7 @@ f I put one down very hard, once. On ice. Nobody was hurt. I was flying again th
 wx I am minding the tower tonight. Nothing is out. Nothing is what I am best at.
 1x Jonah Fenn. Shuttles. I am not on duty, I am on the way to a fish.
 wx Linnet asked for permission to land. She does not need it. I said, granted. It seemed to please her.
+.{garden} I went in on my break. The snail and I are of one mind about breaks.
 # Reed 1
 1 It is only a fern. In the folder. I know how it looks. I am Poppy. The fern is fine as well.
 b Hello again. It has a new leaf. I have a bigger folder. It is all going very well, thank you for asking.

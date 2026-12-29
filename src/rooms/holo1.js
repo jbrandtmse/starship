@@ -1,7 +1,7 @@
 // Program one: an old forest at the end of a wet day. A stream comes down through the glade towards the low sun.
 import * as THREE from 'three';
 import { G, V, PI, TAU, rnd, reseed, pick, grid } from '../kit.js';
-import { U, SQUEEZE, NOISE } from '../core.js';
+import { U, SQUEEZE, NOISE, mine } from '../core.js';
 import { NODE, LITE, CFG } from '../device.js';
 import { MAT } from '../materials.js';
 import { arch, exitArch, std, foliage, leafDepth, scatter, cull, mesh, bakeSurface, bakeTex, bakeCards, bakeAir, bearing, dome, Behind, Shafts, BACK, BACKGL, Soup, mix, clamp, sst, n2, n3, f2, f3 } from '../holo-lib.js';
@@ -65,7 +65,8 @@ const boulder = (sd, sq = .7, nu = LITE ? 20 : 44, nv = LITE ? 12 : 26) => plain
 
 const LG = { x0: -6.4, z0: 9.0, a: .55 - 1.0, L: 9.5 }, LOG = f => { const c = Math.cos(LG.a), s = Math.sin(LG.a), X = f * LG.L, x = LG.x0 + X * c, z = LG.z0 - X * s, face = LG.a + PI; return { x: x + Math.sin(face) * .10, z: z + Math.cos(face) * .10, y: H(-3.4, 5.6) + .20 + mix(.50, .40, f) * .93, face }; };
 export default {
-  id: 'holo1', name: 'Old Growth, After Rain', sub: 'Elsewhere', deck: 4, world: { x: 6000, y: 0, z: 0, ry: 0 }, nobake: true, probe: [1, 2.2, 3], foot: 'grass', quiet: 1, arch: A, arrive: [0, 10.4, 0], expo: 1.0,
+  program: { s: 'A forest older than its map. Evening sun, a stream, and nobody waiting for you.', col: [1, .74, .34] }, /* what the menu says about it, and the light of its tiles */
+  id: 'holo1', later: 1, name: 'Old Growth, After Rain', sub: 'Elsewhere', deck: 4, world: { x: 6000, y: 0, z: 0, ry: 0 }, nobake: true, probe: [1, 2.2, 3], foot: 'grass', quiet: 1, arch: A, arrive: [0, 10.4, 0], expo: 1.0,
   outdoors: { sun: SUN, sunCol: [9.5, 5.6, 2.55], sky: [.205, .245, .210], gnd: [.105, .098, .056], fog: [.0075, .035], fogC: [.235, .250, .190], fogS: [.52, .40, .23] },
   build(k) {
     reseed(77); const t0 = NODE ? 0 : performance.now();
@@ -178,7 +179,7 @@ void main(){ vec3 c = (inverse(modelMatrix) * vec4(cameraPosition, 1.)).xyz; vec
     const back = new Behind(W, LITE ? .35 : .5), sh = new Shafts(W, k, { at: [R.frame.x, 0, R.frame.z], c: [1.75, 1.12, .56], a: [.085, .098, .072], max: 58, steps: LITE ? 16 : 30, g: .70, k: LITE ? .3 : .45, D: `float D(vec3 p){ float h = exp(-max(p.y + .6, 0.) * .17); float n = gV3(p * vec3(.22, .5, .22) + vec3(uTime * .05, 0., uTime * .03)); return .0145 * h * (.35 + 1.3 * n) + .010 * exp(-max(p.y + .5, 0.) * 1.6); }` });
     back.hide = [this.water, this.mist, this.motes, sh.mesh]; R.exitHide = [];
     // what the water sees of the sky and the crowns: one look round from the stream
-    const cube = new THREE.WebGLCubeRenderTarget(LITE ? 128 : 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), cc = new THREE.CubeCamera(.1, 600, cube); let seen = 0;
+    const cube = mine(new THREE.WebGLCubeRenderTarget(LITE ? 128 : 256, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter })), cc = new THREE.CubeCamera(.1, 600, cube); let seen = 0;
     const look = () => { const vis = W.scene.children.map(c => c.visible); W.scene.children.forEach(c => { if (!c.isLight) c.visible = false; }); R.group.visible = true; back.hide.forEach(o => { o.visible = false; }); const h = U.uHdr.value; U.uHdr.value = 0; W.scene.add(cc); cc.position.set(R.frame.x + 1, .6, R.frame.z + cz(1)); cc.updateMatrixWorld(true); W.around(cc, cube); W.scene.remove(cc); U.uHdr.value = h; back.hide.forEach(o => { o.visible = true; }); W.scene.children.forEach((c, i) => { c.visible = vis[i]; }); Q.water.material.uniforms.tE.value = cube.texture; };
     R.still = on => { if (on) { BACK.uBon.value = 0; sh.out.uOn.value = 0; } else BACK.uBon.value = 1; };
     let since = 9, last = 0; return (t, dt) => { since = t - last > .5 ? 0 : since + dt; last = t; sh.on = W.shot ? 1 : sst(0, 1.8, since);

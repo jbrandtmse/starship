@@ -256,7 +256,9 @@ export class Mirror {
 
 /* ---------------------------------------------------------------- post */
 // the picture the ship is drawn into. Reflection probes, mirrors and water are drawn with the same format and sample count, or the driver would have to finish every shader again for each of them, just as someone walks in
-export const sceneTarget = (w, h) => { const t = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true, samples: CFG.msaa }); t.depthTexture = new THREE.DepthTexture(w, h, THREE.FloatType); return t; };
+/* a world that can be put away again (worlds.js) has to hand back every frame it had drawn: whatever is made while its own code runs is written down here as its own */
+export const OWN = { r: null, wrap: null /* worlds.js puts itself between here while a world is being made */ }, mine = t => { OWN.r?.frames.add(t); return t; }, asOwn = (R, f) => { const was = OWN.r; OWN.r = R.later ? R : null; if (R.later) R.frames ??= new Set(); try { return OWN.wrap && R.jobs ? OWN.wrap(R, f) : f(); } finally { OWN.r = was; } };
+export const sceneTarget = (w, h) => { const t = mine(new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: true, samples: CFG.msaa })); t.depthTexture = new THREE.DepthTexture(w, h, THREE.FloatType); return t; };
 const VS = `varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }`, OUTC = `vec3 un(vec3 c){ return c / max(1. - max(c.r, max(c.g, c.b)), .012); }`;
 /* smoke, steam and dust: walked through from the eye to whatever is there, a few steps, and lit by whatever torches are about. Only used while there is something in the air, or somebody is looking through the cat (paws.js) */
 const AIR = `uniform sampler2D tD; uniform mat4 uInv; uniform vec3 uEye, uAirC; uniform vec4 uAirK, uCat; uniform int uTorN; uniform vec4 uTorP[${TORN}], uTorD[${TORN}], uTorC[${TORN}]; ${NOISE}
