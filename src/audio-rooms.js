@@ -4,7 +4,7 @@ import { rnd, pick, cl, power } from './audio-synth.js';
 // where: s scene, h how much of the ship's own hum comes through, v echo, w how much of it, m music
 export const PLACE = {
   bridge: { s: 'bridge', h: .75, v: 'hall', w: .8, m: 'orbit' }, study: { s: 'quiet', h: .7, v: 'cabin', w: .8, m: 'hearth' }, observation: { s: 'quiet', h: .8, v: 'room', w: .9, m: 'orbit' },
-  captain: { s: 'quiet', h: .65, v: 'cabin', w: .8, m: 'hearth' }, cabin: { s: 'quiet', h: .7, v: 'cabin', w: .8, m: 'hearth' }, bunks: { s: 'quiet', h: .8, v: 'cabin', w: .8, m: 'hearth' }, gym: { s: 'gym', h: .8, v: 'hall', w: 1.1, m: 'drift' },
+  captain: { s: 'quiet', h: .65, v: 'cabin', w: .8, m: 'hearth' }, cabin: { s: 'quiet', h: .7, v: 'cabin', w: .8, m: 'hearth' }, bunks: { s: 'quiet', h: .8, v: 'cabin', w: .8, m: 'hearth' }, own: { s: 'quiet', h: .55, v: 'cabin', w: .7, m: 'hearth' }, gym: { s: 'gym', h: .8, v: 'hall', w: 1.1, m: 'drift' },
   sickbay: { s: 'sickbay', h: .55, v: 'room', w: .9, m: 'care' }, lab: { s: 'lab', h: .7, v: 'room', w: .9, m: 'care' }, chart: { s: 'chart', h: .35, v: 'vast', w: 1.2, m: 'still' }, conservatory: { s: 'garden', h: .3, v: 'hall', w: .7, m: 'care' },
   lounge: { s: 'lounge', h: .5, v: 'room', w: .8, m: 'hearth' }, transporter: { s: 'transporter', h: .8, v: 'room', w: 1, m: 'drift' }, holodeck: { s: 'grid', h: .5, v: 'hall', w: 1.1, m: 'still' },
   brig: { s: 'brig', h: .9, v: 'room', w: 1, m: 'drift' }, torpedo: { s: 'bay', h: 1.1, v: 'hall', w: 1.1, m: 'drift' }, core: { s: 'core', h: .5, v: 'glass', w: 1, m: 'still' }, crawlway: { s: 'crawl', h: 1.3, v: 'close', w: 1.2, m: '' }, airlock: { s: 'airlock', h: 1, v: 'close', w: 1, m: '' },

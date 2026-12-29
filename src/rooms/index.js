@@ -5,6 +5,7 @@ import observation from './observation.js';
 import captain from './captain.js';
 import cabin from './cabin.js';
 import bunks from './bunks.js';
+import own from './own.js';
 import gym from './gym.js';
 import lab from './lab.js';
 import sickbay from './sickbay.js';
@@ -26,7 +27,7 @@ import holo1 from './holo1.js';
 import holo2 from './holo2.js';
 import holo3 from './holo3.js';
 import { buildCorridor, buildLift, slotFrame, DECKH, corridorCrew } from '../deck.js';
-export const LIST = [bridge, study, observation, captain, cabin, bunks, gym, lab, sickbay, conservatory, chart, transporter, lounge, holodeck, torpedo, core, brig, crawlway, airlock, cargo, engineering, shuttlebay, planet, holo1, holo2, holo3];
+export const LIST = [bridge, study, observation, captain, cabin, bunks, own, gym, lab, sickbay, conservatory, chart, transporter, lounge, holodeck, torpedo, core, brig, crawlway, airlock, cargo, engineering, shuttlebay, planet, holo1, holo2, holo3];
 export const deckY = d => (1 - d) * DECKH;
 const NAMES = {}; for (const r of LIST) if (r.slot) (NAMES[r.deck] ??= {})[r.slot] = [r.name, r.sub];
 for (let d = 1; d <= 6; d++) { const who = { ...(NAMES[d] || {}), lift: ['Lift', 'All decks'] }; LIST.push({ id: 'cor' + d, name: 'Deck ' + d, corridor: 1, deck: d, dens: 13, vol: [-29, .1, -2.2, 29, 2.55, 9.4, .8], probe: [0, 1.4, 0], foot: 'soft', expo: 1.16, crew: () => corridorCrew(d), build: k => buildCorridor(k, d, who) }); }

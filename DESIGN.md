@@ -27,7 +27,7 @@ console graphics, crew and sounds. Nothing here copies an existing ship, set, ba
 | Deck | Rooms |
 | --- | --- |
 | 1 Command | Bridge, Captain's Study, Observation Room (conference) |
-| 2 Residence | Captain's Quarters, officer's cabin, shared crew cabin, gymnasium |
+| 2 Residence | Captain's Quarters, officer's cabin, shared crew cabin, the visitor's own cabin, gymnasium |
 | 3 Science | Sickbay, Science Lab, Star Chart (cartography dome), Conservatory (arboretum) |
 | 4 Commons | The Long View (forward lounge), Elsewhere (the room that can be anywhere), Transporter Room, galley hatch |
 | 5 Security | Brig, Torpedo Bay, Computer Core, crawlway |

@@ -33,7 +33,7 @@ If it runs slowly, add `?q=med` or `?q=low` to the end of the address (`uss-clau
 | Deck | Compartments |
 | --- | --- |
 | 1 Command | Bridge, Captain's Study, Observation Room |
-| 2 Residence | Captain's Quarters, Officer's Cabin, Crew Cabin, Gymnasium |
+| 2 Residence | Captain's Quarters, Officer's Cabin, Crew Cabin, Your Cabin, Gymnasium |
 | 3 Science | Science Laboratory, Sickbay, Conservatory, Star Chart |
 | 4 Commons | Transporter Room, The Long View (forward lounge), Elsewhere (the room that can be anywhere) |
 | 5 Security | Torpedo Bay, Computer Core, Brig, Service Crawlway, Airlock |
@@ -44,6 +44,10 @@ The lift is halfway along every corridor. Elsewhere, on deck 4, runs three progr
 ### Three Low Notes
 
 There is a story aboard, if you want one. It begins on the bridge, with Ensign Silva and a sound from the lake, and ends by the water after dark. A small reminder on the screen says where to go next, the map marks the place, and progress is kept in your browser. You can ignore it, hide the reminder, or start it again from the log.
+
+### The ship's cat
+
+There is a cat. She is in a different warm place on every visit; go from room to room and you will meet her soon enough. She does not talk: she thinks at you, and she knows what everybody else is thinking too. She moves things by staring at them, mostly off the edge of whatever they were standing on. Stroke her, think something at her, ask her along, or put back what she has knocked down. It will only happen again.
 
 ### Gravity off
 
@@ -92,6 +96,12 @@ At the camp, east of the listening post, there is a jetty, and at the end of it 
 
 On a phone, drag or use the arrows, + and - for speed, and the three round keys for the notes.
 
+### Your cabin
+
+You have a cabin: deck 2, beside the lift. Every other window aboard looks ahead; this one looks back, at the ring, and the bed is in it. Sit in it, lie down, make tea, change the blanket and the colour of the walls, and turn the lamps down one step at a time (there is a cord by the paper lantern, and you can do it lying down).
+
+There are places in the wall, each cut for one particular thing, with a label by Chief Sato that says a little less than one would like. The things are not lying about to be collected. Each comes from something you have really done: out in the shuttle, under the lake, on the hull, in the story, in Elsewhere, or in somebody else's room. When you have one it is put in its place, and it is still there on your next visit. The log (J) says how many you have. All of this is kept in your browser, and nowhere else.
+
 ### Night at the camp
 
 The transporter goes down by day or after dark. At the camp, sit by the lake to wait for one or the other.
@@ -136,8 +146,8 @@ To run a test on the built page:
 node tools/shoot.mjs --timeout 90 --page 'uss-claude.html?debug' --out .cache/x _w="$(cat test/walk.js)"
 ```
 
-`fly.js` flies the shuttle everywhere and back and checks how she looks while she does it, `dive.js` takes the submersible down, leaves her in every way there is, and throws her at every rock in the lake, `story.js` plays the story from beginning to end, and `airlock.js` presses everything in the airlock in every order it can think of and checks that both doors are never open together and nobody gets out without a suit. `eva.js` goes for a spacewalk, mends the thing that is broken, and then presses anything for as long as you like (`window.MIN`), checking that the camera never goes through the hull and that there is always a way home. `float.js` (open the page with `&keep`) turns the gravity off and swims about at random in every room, and `loose.js` checks that everything that got up goes back to where it was. `face.js` checks that everyone turns to you when you talk to them, `seen.js` that everything you can do changes something you can see, `edges.js` (open the page with `&keep` as well) looks for drops without a rail, and `walls.js` (also with `&keep`) pushes you against everything there is and checks that you never see through it.
+`fly.js` flies the shuttle everywhere and back and checks how she looks while she does it, `dive.js` takes the submersible down, leaves her in every way there is, and throws her at every rock in the lake, `story.js` plays the story from beginning to end, and `airlock.js` presses everything in the airlock in every order it can think of and checks that both doors are never open together and nobody gets out without a suit. `eva.js` goes for a spacewalk, mends the thing that is broken, and then presses anything for as long as you like (`window.MIN`), checking that the camera never goes through the hull and that there is always a way home. `keep.js` gets every keepsake in the cabin by doing the thing it comes from, and then checks that it is given once, and is still there after the page has been closed; it is in parts, listed at the top of the file. `mind.js` spends a long time with the cat, and `stare.js` has her push everything aboard that can be pushed. `lift.js` rides the lift from every deck. `float.js` (open the page with `&keep`) turns the gravity off and swims about at random in every room, and `loose.js` checks that everything that got up goes back to where it was. `face.js` checks that everyone turns to you when you talk to them, `seen.js` that everything you can do changes something you can see, `edges.js` (open the page with `&keep` as well) looks for drops without a rail, and `walls.js` (also with `&keep`) pushes you against everything there is and checks that you never see through it.
 
-`uses.js`, `doors.js` and `walls.js` are the slow ones. Do part of the job with `_o='window.ONLY=["lounge","brig"]; return 1'` (rooms, for `uses.js`) or `_o='window.PART=[0,3]; return 1'` (a third of the doors, for `doors.js`) before the test, and give each part its own browser with `SHOOT_PORT=9334` and so on. `_f="$(cat test/fast.js)"` before `dive.js`, `fly.js`, `story.js`, `doors.js` or `walk.js` skips the drawing, which makes them several times as fast. `node tools/shoot.mjs --quit` closes the browser.
+`uses.js`, `doors.js` and `walls.js` are the slow ones. Do part of the job with `_o='window.ONLY=["lounge","brig"]; return 1'` (rooms, for `uses.js`) or `_o='window.PART=[0,3]; return 1'` (a third of the doors, for `doors.js`) before the test, and give each part its own browser with `SHOOT_PORT=9334` and so on. `_f="$(cat test/fast.js)"` before `dive.js`, `fly.js`, `story.js`, `mind.js`, `stare.js`, `lift.js`, `doors.js` or `walk.js` skips the drawing, which makes them several times as fast. `node tools/shoot.mjs --quit` closes the browser.
 
 Built with [three.js](https://threejs.org). See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for the crew meshes, motion capture and planet textures.
