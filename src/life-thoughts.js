@@ -271,6 +271,13 @@ w Do not look away. Do not look away. Do not ... was that the door?
 w Dad. It's burning. ... I know, son.
 o Nobody has asked me for toast for an hour. Is it the toast?
 k That one ate it. The black one. They said “lovely”, and they ate it.
+# Pell
+w You are going to be a roll. And you are going to be a roll. And you ... you are going to be Beppe.
+w He has gone quiet. Good quiet, or the other one? ... Good quiet.
+o Six buttons. One is Philip. Two is ... two is Philip as well. They are twins.
+s What are they called? ... They look like somebody who is called something.
+k Nils has looked up. He does not look up for people. He looked up.
+.{galley-dumplings} I wonder how Howard is.
 # Saab
 .{re:bend} There he goes. Nice and loose, from the shoulder. Oh, do not turn round. ... He has turned round.
 w Look ahead. Shoulders. Look as if somebody were waiting for you. ... Somebody might be.

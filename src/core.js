@@ -247,7 +247,7 @@ export class Mirror {
   size(w, h) { if (!this.on) return; this.rt?.dispose(); this.rt = new THREE.WebGLRenderTarget(Math.max(64, w * this.k | 0), Math.max(64, h * this.k | 0), { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, samples: CFG.msaa }); U.uRefl.value = this.rt.texture; }
   render(scene, cam, y) {
     const P = U.uReflP.value; P.y = 0; if (!this.on || y === null || cam.position.y < y + .02) return; const c = this.cam, p = cam.position, d = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.getWorldQuaternion(new THREE.Quaternion())), u = new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion);
-    c.position.set(p.x, 2 * y - p.y, p.z); c.up.set(u.x, -u.y, u.z); c.lookAt(p.x + d.x, 2 * y - p.y - d.y, p.z + d.z); c.near = cam.near; c.far = cam.far; c.fov = cam.fov; c.aspect = cam.aspect; c.updateProjectionMatrix(); c.updateMatrixWorld(true); c.matrixWorldInverse.copy(c.matrixWorld).invert();
+    c.position.set(p.x, 2 * y - p.y, p.z); c.up.set(u.x, -u.y, u.z); c.lookAt(p.x + d.x, 2 * y - p.y - d.y, p.z + d.z); c.near = cam.near; c.far = cam.far; c.fov = cam.fov; c.aspect = cam.aspect; c.projectionMatrix.copy(cam.projectionMatrix); c.projectionMatrix.elements[8] *= -1; /* the very part of the view the eye has; left is right down there */ c.updateMatrixWorld(true); c.matrixWorldInverse.copy(c.matrixWorld).invert();
     U.uReflM.value.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
     const pl = new THREE.Plane(new THREE.Vector3(0, 1, 0), -(y + .004)).applyMatrix4(c.matrixWorldInverse), v = new THREE.Vector4(pl.normal.x, pl.normal.y, pl.normal.z, pl.constant), e = c.projectionMatrix.elements, q = new THREE.Vector4((Math.sign(v.x) + e[8]) / e[0], (Math.sign(v.y) + e[9]) / e[5], -1, (1 + e[10]) / e[14]); v.multiplyScalar(2 / v.dot(q)); e[2] = v.x; e[6] = v.y; e[10] = v.z + 1; e[14] = v.w; c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
     const vis = this.hide.map(o => o.visible); this.hide.forEach(o => { o.visible = false; }); const r = this.r; r.setRenderTarget(this.rt); r.clear(); r.render(scene, c); this.hide.forEach((o, i) => { o.visible = vis[i]; }); P.x = y; P.y = 1;
@@ -283,6 +283,10 @@ const AIR = `uniform sampler2D tD; uniform mat4 uInv; uniform vec3 uEye, uAirC; 
     if (uCat.y > .001) { float x = q.x * 2., s = 1. - uCat.y, up = .06 + s * 1.05 - x * x * .20 * s - .10 * uCat.y, lo = -.02 - s * .95 + x * x * .24 * s - .10 * uCat.y, m = smoothstep(up + .05 + .07 * s, up - .02, q.y * 2.) * smoothstep(lo - .05 - .07 * s, lo + .02, q.y * 2.); c = mix(vec3(.030, .012, .007) * (1. - uCat.y), c * (1. - .35 * uCat.y), m * (1. - smoothstep(.94, 1., uCat.y))); }
     return c; }
 `;
+/* light to picture: the same curve on the screen and in a photograph. CUT is where photo mode takes the light out, before the curve (photo-lens.js) */
+export const TONE = `vec3 aces(vec3 c){ const mat3 a = mat3(.59719, .07600, .02840, .35458, .90834, .13383, .04823, .01566, .83777), b = mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602); c = a * c; c = (c * (c + .0245786) - .000090537) / (c * (.983729 * c + .4329510) + .238081); return clamp(b * c, 0., 1.); }
+      vec3 neutral(vec3 c){ float s = .74, d = .15; float x = min(c.r, min(c.g, c.b)); float o = x < .08 ? x - 6.25 * x * x : .04; c -= o; float p = max(c.r, max(c.g, c.b)); if (p < s) return c; float e = 1. - s; float np = 1. - e * e / (p + e - s); c *= np / p; float g = 1. - 1. / (d * (p - np) + 1.); return mix(c, vec3(np), g); }
+      vec3 tone(vec3 c){ c = mix(neutral(c * 1.02), aces(c * 1.08), .55); c = pow(max(c, vec3(0.)), vec3(1. / 2.2)); return mix(c, c * c * (3. - 2. * c), .14); }`, CUT = '/*cut*/', UNSQUEEZE = OUTC;
 export class Post {
   constructor(renderer) {
     this.r = renderer; this.q = CFG; this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -290,16 +294,16 @@ export class Post {
     this.mesh = new THREE.Mesh(g); this.mesh.frustumCulled = false; this.sc = new THREE.Scene(); this.sc.add(this.mesh);
     const M = (u, fs) => new THREE.ShaderMaterial({ uniforms: u, vertexShader: VS, fragmentShader: fs, depthTest: false, depthWrite: false, toneMapped: false }), T = () => ({ value: null });
     this.pr = { value: new THREE.Vector4() }; this.nf = { value: new THREE.Vector2() };
-    this.mAO = M({ tD: T(), px: { value: new THREE.Vector2() }, pr: this.pr, nf: this.nf, R: { value: .55 } }, `
-      varying vec2 v; uniform sampler2D tD; uniform vec2 px; uniform vec4 pr; uniform vec2 nf; uniform float R;
+    this.mAO = M({ tD: T(), px: { value: new THREE.Vector2() }, pr: this.pr, nf: this.nf, R: { value: .55 }, /* for photo mode (photo-lens.js): the whole view, if this is only a tile of it, and which part of it; how much larger the whole is; another throw of the dice each time */ tF: T(), mp: { value: new THREE.Vector4(1, 1, 0, 0) }, big: { value: 0 }, seed: { value: 0 } }, `
+      varying vec2 v; uniform sampler2D tD, tF; uniform vec2 px; uniform vec4 pr, mp; uniform vec2 nf; uniform float R, big, seed;
       float lz(vec2 u){ float d = texture2D(tD, u).r; return nf.x * nf.y / (nf.y - d * (nf.y - nf.x)); }
-      vec3 P(vec2 u){ float z = lz(u); return vec3((u * 2. - 1.) * pr.xy * z, -z); }
+      vec3 at(vec2 u, float z){ return vec3(((u * 2. - 1.) * pr.xy + pr.zw) * z, -z); } vec3 P(vec2 u){ return at(u, lz(u)); } vec3 F(vec2 u){ return big > 0. ? at(u, texture2D(tF, u * mp.xy + mp.zw).r) : P(u); }
       void main(){ vec3 p = P(v); if (-p.z > 60.) { gl_FragColor = vec4(1., -p.z / 100., 0., 1.); return; }
-        float a0 = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
+        float a0 = fract(seed + 52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
         vec3 r = P(v + vec2(px.x, 0.)), l = P(v - vec2(px.x, 0.)), t = P(v + vec2(0., px.y)), b = P(v - vec2(0., px.y));
         vec3 dx = abs(r.z - p.z) < abs(l.z - p.z) ? r - p : p - l, dy = abs(t.z - p.z) < abs(b.z - p.z) ? t - p : p - b, n = normalize(cross(dx, dy));
-        float s = 0., rad = min(R / (-p.z * pr.y) * .5, .20);
-        for (int i = 0; i < 18; i++) { float f = (float(i) + .5) / 18.; float a = (a0 + f * 7.) * 6.2831; vec2 o = vec2(cos(a) * pr.y / pr.x, sin(a)) * rad * f * f; vec3 d = P(v + o) - p; float dd = dot(d, d), dn = dot(d, n) - .008 - .003 * -p.z; s += max(0., 1. - dd / (R * R)) * max(0., dn) / (sqrt(dd) + .015); }
+        float s = 0., rad = min(R / (-p.z * pr.y) * .5, .20 * max(big, 1.));
+        for (int i = 0; i < 18; i++) { float f = (float(i) + .5) / 18.; float a = (a0 + f * 7.) * 6.2831; vec2 o = vec2(cos(a) * pr.y / pr.x, sin(a)) * rad * f * f; vec3 d = F(v + o) - p; float dd = dot(d, d), dn = dot(d, n) - .008 - .003 * -p.z; s += max(0., 1. - dd / (R * R)) * max(0., dn) / (sqrt(dd) + .015); }
         gl_FragColor = vec4(pow(clamp(1. - s / 18. * 2.3, 0., 1.), 1.25), -p.z / 100., 0., 1.); }`);
     this.mBlur = M({ t: T(), d: { value: new THREE.Vector2() } }, `varying vec2 v; uniform sampler2D t; uniform vec2 d;
       void main(){ vec3 c = texture2D(t, v).rgb; float s = c.r, w = 1.; for (int i = -4; i <= 4; i++) { if (i == 0) continue; vec3 q = texture2D(t, v + d * float(i)).rgb; float k = exp(-float(i * i) * .09) * max(0., 1. - abs(q.g - c.g) * 100. / (.04 + c.g * 4.)); s += q.r * k; w += k; } gl_FragColor = vec4(s / w, c.g, 0., 1.); }`);
@@ -310,14 +314,12 @@ export class Post {
       void main(){ vec3 c = vec3(0.); for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { float w = (2. - abs(float(x))) * (2. - abs(float(y))) / 16.; c += texture2D(t, v + vec2(x, y) * px).rgb * w; } gl_FragColor = vec4(texture2D(b, v).rgb + c * k, 1.); }`);
     const last = far => M({ tC: T(), tA: T(), tB: T(), px: { value: new THREE.Vector2() }, expo: { value: 1 }, fade: { value: 1 }, tint: { value: new THREE.Color(1, 1, 1) }, bloom: { value: .05 }, beam: { value: 0 }, sharp: { value: .22 }, uTime: U.uTime, ...(far ? { tD: T(), uInv: { value: new THREE.Matrix4() }, uEye: { value: new THREE.Vector3() }, uCat: { value: new THREE.Vector4(0, 0, 1, 0) }, uCatL: { value: new THREE.Vector4(.22, 1, 1, 1.6) }, uCatN: { value: 0 }, uCatW: { value: v4s(8) }, uCatV: { value: v4s(8) }, uAirK: U.uAirK, uAirC: U.uAirC, uTorN: U.uTorN, uTorP: U.uTorP, uTorD: U.uTorD, uTorC: U.uTorC } : {}) }, `
       varying vec2 v; uniform sampler2D tC, tA, tB; uniform vec2 px; uniform float expo, uTime, fade, bloom, beam, sharp; uniform vec3 tint; ${OUTC} ${far ? AIR : ''}
-      vec3 aces(vec3 c){ const mat3 a = mat3(.59719, .07600, .02840, .35458, .90834, .13383, .04823, .01566, .83777), b = mat3(1.60475, -.10208, -.00327, -.53108, 1.10813, -.07276, -.07367, -.00605, 1.07602); c = a * c; c = (c * (c + .0245786) - .000090537) / (c * (.983729 * c + .4329510) + .238081); return clamp(b * c, 0., 1.); }
-      vec3 neutral(vec3 c){ float s = .74, d = .15; float x = min(c.r, min(c.g, c.b)); float o = x < .08 ? x - 6.25 * x * x : .04; c -= o; float p = max(c.r, max(c.g, c.b)); if (p < s) return c; float e = 1. - s; float np = 1. - e * e / (p + e - s); c *= np / p; float g = 1. - 1. / (d * (p - np) + 1.); return mix(c, vec3(np), g); }
+      ${TONE}
       float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + uTime) * 43758.5453); }
       void main(){ vec2 u = ${far ? 'lens(v)' : 'v'}; if (beam > .001) u.x += sin(v.y * 90. + uTime * 30.) * .004 * beam;
         vec3 s = texture2D(tC, u).rgb; vec3 bl = (texture2D(tC, u + vec2(px.x, 0.)).rgb + texture2D(tC, u - vec2(px.x, 0.)).rgb + texture2D(tC, u + vec2(0., px.y)).rgb + texture2D(tC, u - vec2(0., px.y)).rgb) * .25; s = clamp(s + (s - bl) * sharp, min(s, bl) * .9, vec3(.988)); ${far ? 's = soft(s, u, v);' : ''}
         vec3 c = un(s); float l = dot(c, vec3(.25, .6, .15)), ao = texture2D(tA, u).r; c *= mix(mix(vec3(ao), vec3(1.), (1. - ao) * .25 * clamp(c / max(l, 1e-3), 0., 1.6)), vec3(1.), smoothstep(1., 3., l));
-        c += texture2D(tB, u).rgb * bloom; ${far ? 'c = air(c, u);' : ''} c *= expo * tint; c = mix(neutral(c * 1.02), aces(c * 1.08), .55);
-        c = pow(max(c, vec3(0.)), vec3(1. / 2.2)); c = mix(c, c * c * (3. - 2. * c), .14);
+        c += texture2D(tB, u).rgb * bloom; ${far ? 'c = air(c, u);' : ''} ${CUT} c *= expo * tint; c = tone(c);
         vec2 q = v - .5; c *= 1. - dot(q, q) * .36; c += (h(v) - .5) / 150.; ${far ? 'c = cat(c, v);' : ''} gl_FragColor = vec4(c * fade, 1.); }`); this.mOut = last(0); this.mAir = last(1); for (const k in this.mOut.uniforms) this.mAir.uniforms[k] = this.mOut.uniforms[k]; /* one set of numbers for both */
   }
   size(w, h) {
@@ -328,13 +330,14 @@ export class Post {
     this.mips = []; let mw = w >> 1, mh = h >> 1; for (let i = 0; i < 6 && mh > 6; i++) { this.mips.push([new THREE.WebGLRenderTarget(mw, mh, o), new THREE.WebGLRenderTarget(mw, mh, o)]); mw >>= 1; mh >>= 1; }
   }
   pass(m, rt) { this.mesh.material = m; this.r.setRenderTarget(rt); this.r.render(this.sc, this.cam); }
-  render(scene, cam, out = null) {
-    const r = this.r; r.setRenderTarget(this.rt); r.clear(); r.render(scene, cam);
-    const au = this.mAO.uniforms, tanY = Math.tan(cam.fov * Math.PI / 360); au.tD.value = this.rt.depthTexture; au.px.value.set(1 / this.w, 1 / this.h).multiplyScalar(1 / this.q.ao); this.pr.value.set(tanY * cam.aspect, tanY, 0, 0); this.nf.value.set(cam.near, cam.far);
+  /* o, for photo mode: { last: the pass to end with, whole: { z, map, big }: the picture this is a tile of, bloom: the light that spills over in the whole of it, seed } */
+  render(scene, cam, out = null, o = null) {
+    const r = this.r; r.setRenderTarget(this.rt); r.clear(); r.render(scene, cam); const w = o?.whole;
+    const au = this.mAO.uniforms, e = cam.projectionMatrix.elements; au.tD.value = this.rt.depthTexture; au.seed.value = o?.seed || 0; au.big.value = w ? w.big : 0; au.tF.value = w ? w.z : null; if (w) au.mp.value.copy(w.map); au.px.value.set(1 / this.w, 1 / this.h).multiplyScalar(1 / this.q.ao); this.pr.value.set(1 / e[0], 1 / e[5], e[8] / e[0], e[9] / e[5]); this.nf.value.set(cam.near, cam.far);
     this.pass(this.mAO, this.ao); const bu = this.mBlur.uniforms; bu.t.value = this.ao.texture; bu.d.value.set(1.3 / this.ao.width, 0); this.pass(this.mBlur, this.ao2); bu.t.value = this.ao2.texture; bu.d.value.set(0, 1.3 / this.ao.height); this.pass(this.mBlur, this.ao);
-    let src = this.rt.texture, sw = this.w, sh = this.h; const du = this.mDown.uniforms;
+    let up = o?.bloom; if (!up) { let src = this.rt.texture, sw = this.w, sh = this.h; const du = this.mDown.uniforms;
     this.mips.forEach((m, i) => { du.t.value = src; du.px.value.set(1 / sw, 1 / sh); du.first.value = i ? 0 : 1; this.pass(this.mDown, m[0]); src = m[0].texture; sw = m[0].width; sh = m[0].height; });
-    let up = this.mips.at(-1)[0]; const uu = this.mUp.uniforms; for (let i = this.mips.length - 2; i >= 0; i--) { uu.t.value = up.texture; uu.b.value = this.mips[i][0].texture; uu.px.value.set(1 / up.width, 1 / up.height); this.pass(this.mUp, this.mips[i][1]); up = this.mips[i][1]; }
-    const o = this.mOut.uniforms; o.tC.value = this.rt.texture; o.tA.value = this.ao.texture; o.tB.value = up.texture; o.px.value.set(1 / this.w, 1 / this.h); const far = U.uAirK.value.x > 0 || U.uTorN.value > 0 || this.mAir.uniforms.uCat.value.x > 0; if (far) { const f = this.mAir.uniforms; f.tD.value = this.rt.depthTexture; f.uEye.value.setFromMatrixPosition(cam.matrixWorld); f.uInv.value.multiplyMatrices(cam.matrixWorld, cam.projectionMatrixInverse); } this.pass(far || this.warm ? this.mAir : this.mOut, out);
+    up = this.mips.at(-1)[0]; const uu = this.mUp.uniforms; for (let i = this.mips.length - 2; i >= 0; i--) { uu.t.value = up.texture; uu.b.value = this.mips[i][0].texture; uu.px.value.set(1 / up.width, 1 / up.height); this.pass(this.mUp, this.mips[i][1]); up = this.mips[i][1]; } } this.glow = up;
+    const m = this.mOut.uniforms; m.tC.value = this.rt.texture; m.tA.value = this.ao.texture; m.tB.value = up.texture; m.px.value.set(1 / this.w, 1 / this.h); const far = U.uAirK.value.x > 0 || U.uTorN.value > 0 || this.mAir.uniforms.uCat.value.x > 0; if (far) { const f = this.mAir.uniforms; f.tD.value = this.rt.depthTexture; f.uEye.value.setFromMatrixPosition(cam.matrixWorld); f.uInv.value.multiplyMatrices(cam.matrixWorld, cam.projectionMatrixInverse); } this.pass(o?.last ? o.last(far) : far || this.warm ? this.mAir : this.mOut, out);
   }
 }

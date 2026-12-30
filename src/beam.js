@@ -8,7 +8,7 @@ const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), ease = q => { q = c
 const GOLD = 'vec3(1., .70, .36)', TEAL = 'vec3(.30, .88, .80)';
 
 /* threads standing in a ring: each is a strip that faces the middle of the ring (from inside) or the viewer (from outside) */
-function threads(n, r0, r1, h, wide, face) {
+export function threads(n, r0, r1, h, wide, face) {
   const P = [], A = [], I = []; let s = 91; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647; for (let i = 0; i < n; i++) { const a = (i + rnd()) / n * TAU, r = r0 + (r1 - r0) * Math.sqrt(rnd()), q = rnd(), b = P.length / 3, N = 14; for (let j = 0; j <= N; j++) for (const x of [-1, 1]) { P.push(x, j / N, 0); A.push(a, r, q, rnd() * 0 + (i * .618) % 1); } for (let j = 0; j < N; j++) { const c = b + j * 2; I.push(c, c + 1, c + 2, c + 2, c + 1, c + 3); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('th', new THREE.Float32BufferAttribute(A, 4)); g.setIndex(I);
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uHdr: U.uHdr, uG: { value: 0 }, uK: { value: 0 }, uT: { value: 0 }, uH: { value: h }, uW: { value: wide }, uF: { value: face } }, vertexShader: `attribute vec4 th; uniform float uG, uT, uH, uW, uF; varying vec3 vQ; varying float vS;

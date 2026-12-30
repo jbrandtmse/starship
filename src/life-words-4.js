@@ -229,6 +229,8 @@ t I never eat what I make. I look at people's eyebrows.
 n At night I do the bread for the morning. There are just the two of us, me and four hundred rolls.
 z ... is something ... mm ... is something burning ...
 k I was a very good cook, before. Nothing burnt. Nobody ever put their head in to see if I was all right, either.
+wh She wants stirring. That is all she wants. I know how that sounds.
+wh You can stand there, if you like. It is warm there, and nobody will ask you anything.
 f My dad burnt it every morning. He read the paper. I can do it properly. But then it only smells of a kitchen.
 .{cards} Eight burnt ones, Oda wanted. For a funnel. He asked me for burnt ones. I did not know what to do with my face.
 .{smoke !smoke-toast} That was not me. I should like that written down. For once there was smoke, and it was not me.
@@ -238,6 +240,25 @@ f My dad burnt it every morning. He read the paper. I can do it properly. But th
 wx Juno has left me the bar for the afternoon. There is a toaster. She has unplugged it.
 wx They tell me things, over this bar. I only asked if they wanted ice.
 .{smoke-toast} All right. That one was me. I put two in, and somebody asked for a story, and it was such a good one.
+# Pell 1 2
+1h Hello! Jory. That is Margaret, behind you. No, the pot. There is another one, but she is a button.
+b You are back. Good. I have named something since you were here, and nobody has asked me what.
+ah You were away. I kept telling the rolls about you. They have all been eaten now. It has to be explained from the beginning.
+wh That one is Keith, and that is Little Keith. They are not related.
+wh If a thing has a name, you do not drop it. I have not dropped anything since the gravy boat. The gravy boat was called “the gravy boat”.
+wh Doris is not mine. I only say good morning to her.
+wh He puts one slice in, every morning, and he stands there. I used to think that he forgot it. Now I hum, so that he knows he is not alone with it.
+o I am off. I am going to ride in the lift for a bit. On purpose, this time.
+t It is so quick, from this side. We make it for six hours, and then it is gone, and somebody says “mm”.
+t I can tell you who did the carrots. It was Tuesday.
+n I like it when the lamps go down in there. You can hear all of them settling. The pans, I mean.
+z ... four is Margaret ... five is ... wait ...
+k There is a tile with only a comma on it. I found it on my third day. I have never told anybody. I think that everybody has found it, and never told anybody.
+f I give them names because I was the seventh. By the time they got to me they said “you, the small one”. It does not cost anything, a name.
+1x Jory. From the galley. You may have seen me. I was the one behind the soup.
+.{lit-lift} You did the light in the lift! That was me in there. I was on the egg by then. It was very good to see the egg.
+.{wait-lift} I was in the lift for all of it. It is a very good lift. It has six buttons, and I know them all now.
+.{plug-toaster} They took our toaster to pieces, to see whether it was that one. It was not that one. He put it together again by himself. He would not let me watch.
 # Saab 0 1 2
 1h Cannot stop, I am expected. ... I am not, actually. I just like how people step aside. Lina Saab.
 b You have caught me. I was about to turn left with great purpose.

@@ -17,7 +17,7 @@ import { flap } from '../flap.js';
 const GAIN = 9, H = 2.84, Z0 = -.06, Z1 = -5.04, XR = 2.45, XC = -1.15, AX = 1.80, RK = .55, BED = { x: .25, y: 1.32, r: 1.30, d: 1.26 }, SEAT = .42, TOP = .555; // ceiling; front and back wall; right wall; where the curved wall begins and how far out it goes; corners; the round window; height of the bench, and of the mattress
 
 /* ---- the plan: one line, from the middle of the door to the left, round, and back to the middle of the door ---- */
-const LINE = (() => {
+export const LINE = (() => {
   const q = [], zc = (Z0 + Z1) / 2, b = (Z0 - Z1) / 2, run = (x0, z0, x1, z1) => { const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / .05); for (let i = 0; i < n; i++) q.push([mix(x0, x1, i / n), mix(z0, z1, i / n)]); }, arc = (cx, cz, a0) => { for (let i = 0; i < 24; i++) { const a = a0 + i / 24 * PI / 2; q.push([cx + Math.cos(a) * RK, cz + Math.sin(a) * RK]); } };
   run(0, Z0, XC, Z0); for (let i = 0; i < 500; i++) { const t = PI / 2 - i / 500 * PI, c = Math.cos(t), s = Math.sin(t); q.push([XC - AX * Math.pow(Math.max(0, c), .8), zc + b * Math.sign(s) * Math.pow(Math.abs(s), .8)]); }
   run(XC, Z1, XR - RK, Z1); arc(XR - RK, Z1 + RK, -PI / 2); run(XR, Z1 + RK, XR, Z0 - RK); arc(XR - RK, Z0 - RK, 0); run(XR - RK, Z0, 0, Z0); q.push([0, Z0]);
@@ -59,6 +59,7 @@ const NOOKS = {
   ticket: [2.25, 1.31, CUT.soft(.125, .20, .012), .11, 0x4d6b8a, .006], baton: [4.665, 1.235, CUT.soft(.125, .405, .0625), .12, 0x7a2230, .008], // from Elsewhere, and from an evening in the lounge: squeezed in later, where there was still wall
   candle: [5.56, 1.115, CUT.arch(.15, .235), .13, 0xf0c98a, .008], snail: [6.555, 1.225, CUT.round(.20), .15, 0x6f8f4e, .010],
   programme: [4.085, 1.265, CUT.soft(.205, .245, .014), .13, 0xc9a35a, .008], key: [2.765, 1.245, CUT.lock(.128, .245), .11, 0x39477a, .004], // an evening, and a night
+  tag: [4.36, .880, CUT.arch(.135, .205), .12, 0x4f7088, .006], // four days' work
   cat: [1.62, .105, CUT.arch(.125, .135), .15, 0xbfb39a, .004], // nobody asked for this one either
 };
 const ORDER = Object.keys(NOOKS), LIP = .011;
@@ -182,6 +183,7 @@ const WAITS = {
   candle: k => { k.lathe([[.0001, .003], [.012, .003], [.0135, .006], [.028, .0035], [.031, .006], [.032, .0055], [.029, 0]].reverse(), 'gilt', 0, 0, 0, { seg: 34, lm: false }); k.add(G.tor(.0085, .0014, 20, 6), 'gilt', { x: .036, y: .006, rx: PI / 2 }); }, snail: k => { felt(k, .098, .082, 0x54703a); const r = rng(11); for (let i = 0; i < (LITE ? 60 : 150); i++) { const a = r() * TAU, d = Math.sqrt(r()), q = .0016 + .0022 * r(); k.add(G.sph(q, 6, 4), 'wool', { x: Math.cos(a) * d * .046, y: .0046 - .002 * d + .0010 * r(), z: Math.sin(a) * d * .038, c: [0x5f7d3a, 0x76934a, 0x4c6a33, 0x86a058][i % 4], lm: false }); } },
   feather: k => { k.lathe([[.0001, 0], [.021, 0], [.0235, .004], [.0235, .030], [.018, .040], [.0085, .045], [.0085, .055], [.0105, .057], [.0105, .061], [.0070, .061], [.0070, .044], [.0001, .040]], 'gloss', 0, 0, 0, { seg: 26, c: 0x23405e }); },
   programme: k => { k.box(.118, .0035, .040, 'walnut', 0, .00175, .004, { r: .001, lm: false }); k.box(.118, .0045, .0018, 'gilt', 0, .0055, .023, { r: 0, lm: false }); }, key: (k, w, h, d) => { k.at(0, h - w * .5 + .018, -d * .5 + .004, 0, () => { k.lathe([[.0001, .003], [.0085, .003], [.0095, .0015], [.0095, 0]].reverse(), 'gilt', 0, 0, 0, { rx: PI / 2, seg: 20, lm: false }); rod(k, [[0, 0, .002], [0, -.001, .034], [0, .001, .046], [0, .008, .050]], .0021, 'gilt', { rad: 8, seg: 14, lm: false }); bead(k, .0028, 'gilt', 0, .009, .0502, { seg: 10, t: 6 }); }); },
+  tag: (k, w, h, d) => k.at(0, .142, -d * .5 + .004, 0, () => { k.lathe([[.0001, .003], [.0080, .003], [.0090, .0015], [.0090, 0]].reverse(), 'gilt', 0, 0, 0, { rx: PI / 2, seg: 20, lm: false }); rod(k, [[0, 0, .002], [0, -.001, .040], [0, .001, .056], [0, .007, .060]], .0021, 'gilt', { rad: 8, seg: 14, lm: false }); bead(k, .0028, 'gilt', 0, .008, .0602, { seg: 10, t: 6 }); }),
   cat: k => { for (const [x, z, w, d] of [[0, .062, .0078, .0064], [-.0098, .053, .0032, .0042], [-.0038, .0478, .0033, .0044], [.0038, .0478, .0033, .0044], [.0098, .053, .0032, .0042]]) k.lathe([[1, .0003], [.72, .0007], [.0001, .0007]], 'matte', x, 0, z, { seg: 18, s: [w, 1, d], c: 0x3a3228, lm: false }); },
 };
 

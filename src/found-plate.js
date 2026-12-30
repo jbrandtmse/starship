@@ -1,0 +1,34 @@
+// The counter beside the lift on deck 2: three small wheels that say how many people are aboard, NOT COUNTING VISITORS, in a ring of twelve dull rays.
+// It is the only thing aboard that the list of discoveries changes. Whenever some part of the ship has nothing left to show the visitor, somebody has polished one of the rays, and nobody has seen who. When there is nothing left anywhere, the last wheel turns, once, while the visitor is looking, and stays there. The small print is not altered.
+// It hangs on the wall as a separate part, so it needs no bake.
+import * as THREE from 'three';
+import { Kit, G, V, PI, TAU, shp } from './kit.js';
+import { sign } from './screens.js';
+import { R as RAD, HW, D2R } from './deck.js';
+const ss = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, SHIP = { name: 'Claude', job: 'Ship', dept: 'command' }, BRASS = [1.35, .92, .40], R0 = .118, R1 = .186, DR = .032, NUM = 'none one two three four five six seven eight nine ten eleven twelve'.split(' ');
+
+export function plate(W, S) {
+  const R = W.rooms.cor2; if (!R) return; const a = -3.538 * D2R, r = RAD - (HW - .01), at = [Math.sin(a) * r, 1.52, RAD - Math.cos(a) * r], ry = PI - a, k = new Kit({ u: R.u }), wheels = [], rays = [];
+  k.at(...at, ry, () => k.at(0, 0, .010, 0, () => {
+    k.part(() => { k.lathe([[.214, 0], [.214, .018], [.206, .022], [.0001, .022]], 'walnut', 0, 0, 0, { rx: PI / 2, seg: 72 }); k.lathe([[.221, 0], [.221, .026], [.216, .031], [.208, .029], [.206, .020]], 'chrome', 0, 0, 0, { rx: PI / 2, seg: 72, c: BRASS }); /* the middle: a brass face with a window in it */
+      const face = new THREE.Shape(); face.absarc(0, 0, R0 - .012, 0, TAU, false); const w = new THREE.Path(), X = .0565, Y = .0195; w.moveTo(-X, -Y); w.lineTo(-X, Y); w.lineTo(X, Y); w.lineTo(X, -Y); w.closePath(); face.holes.push(w); k.plate(face, .012, 'chrome', 0, 0, .030, { b: .002, cs: 40, c: BRASS }); k.box(.122, .048, .002, 'black', 0, 0, .0235, { r: 0 });
+      k.at(0, .050, .0375, 0, () => sign(k, 'ABOARD', .024, { asp: 5, c: '#2a1809', ls: .22, w: 700, size: .92, px: 90 })); k.at(0, -.043, .0375, 0, () => sign(k, 'NOT COUNTING', .0125, { asp: 10, c: '#2a1809', ls: .14, w: 600, size: .92, px: 90 })); k.at(0, -.060, .0375, 0, () => sign(k, 'VISITORS', .0125, { asp: 10, c: '#2a1809', ls: .14, w: 600, size: .92, px: 90 })); });
+    /* the rays: twelve dull ones in one piece, and over each a bright one, which grows outwards from the middle when somebody has been at it with a cloth */
+    const ray = (o, m, t, c) => k.plate(shp([[-.0070 - o, 0], [.0070 + o, 0], [.0150 + o, R1 - R0 - .020], [0, R1 - R0 + .010 + o * 2], [-.0150 - o, R1 - R0 - .020]], .0012), t, m, 0, 0, 0, { b: .0016, lm: false, c }), round = f => { for (let i = 0; i < 12; i++) k.at(0, 0, .0225, 0, () => k.at(0, R0, 0, 0, () => f(i)), 1, 0, -i * TAU / 12); };
+    k.part(() => round(() => ray(0, 'satin', .0060, 0x4a3826))); round(() => rays.push(k.part(() => ray(.0004, 'chrome', .0072, BRASS))));
+    /* ten flat sides to a wheel, and a figure on each */
+    for (let i = 0; i < 3; i++) wheels.push(k.at((i - 1) * .0365, 0, -.0005, 0, () => k.part(() => { k.add(G.cyl(DR, DR, .0335, 10), 'satin', { rz: PI / 2, rx: PI / 10, c: 0x17130f }); for (let d = 0; d < 10; d++) k.at(0, 0, 0, 0, () => k.at(0, 0, DR * Math.cos(PI / 10) + .0006, 0, () => sign(k, String(d), .0195, { asp: 1.5, c: '#f3e7d2', w: 600, size: .98, px: 110 })), 1, d * TAU / 10); })));
+  }));
+  const g = k.finish(); g.traverse(o => { if (o.isMesh) { o.castShadow = false; if (o.material?.isMeshStandardMaterial) o.material.envMap = R.refl?.texture || null; } }); R.group.add(g); g.updateMatrixWorld(true);
+  const k1 = S.groups.map(g => g.done ? 1 : 0), paint = i => { const r = rays[i]; if (!r) return; r.visible = k1[i] > 0; r.scale.y = Math.max(.02, ss(k1[i])); }; for (let i = 0; i < 12; i++) paint(i);
+  /* wheel i shows figure v; between two figures it shows a little of both */
+  const base = wheels.map(w => w.quaternion.clone()), X_ = V(1, 0, 0), q = new THREE.Quaternion(), turn = (i, v) => { wheels[i].quaternion.copy(base[i]).multiply(q.setFromAxisAngle(X_, -v * TAU / 10)); }; turn(0, 4); turn(1, 3); turn(2, S.mem.all === 2 ? 1 : 0);
+  const P = W.toW(R, ...at), nor = [Math.sin(ry), 0, Math.cos(ry)], peer = sec => { const c = W.cam.aspect, t = Math.tan(23 * D2R) * Math.max(1, Math.min(2.1, 1.35 / c)) /* as W.peer does */; W.peer(R, [at[0] + nor[0] * .04, at[1], at[2] + nor[2] * .04], { n: [nor[0], .02, nor[2]], d: Math.max(.84, .50 / (2 * t * c)), up: c < 1 ? .26 : .15 /* the words come up under it, not over it */, sec }); };
+  let roll = 0, n = 0; const text = () => { const d = S.groups.filter(g => g.done).length; if (S.mem.all === 2) return ['4, 3, 1. Underneath it still says NOT COUNTING VISITORS.', 'It has not gone back. You had wondered whether it would.', 'Twelve rays, all of them bright. Somebody comes by and keeps them so.'][n++ % 3]; if (n++ % 2 === 0) return 'Three small wheels with figures on them: 4, 3, 0. It is how many people live here. Visitors are not in it. It is not meant unkindly.'; return d ? `Round it there are twelve rays, and ${d === 1 ? 'one of them has' : NUM[d] + ' of them have'} been polished. Nobody has seen who does it.` : 'Round it there are twelve rays. All of them are as dull as old pennies.'; };
+  W.use(R, { at: [at[0], at[1], at[2]], r: 1.5, label: 'Look at the brass counter', verb: 'Look', touch: 0, act: () => { peer(roll || S.mem.all === 1 ? 14 : 8); W.sfx('page', .12); if (S.mem.all !== 1) W.say(null, text()); } });
+  /* a ray gets bright, and the last wheel turns, only while somebody is there to see it */
+  const f = V(), e = V(), looking = far => { const c = W.cam; e.copy(P).sub(c.position); const l = e.length(); c.getWorldDirection(f); return W.room === R && l < far && e.dot(f) / l > .82 && (W.dim ?? 1) > .95 && !W.modal; };
+  W.updates.push((t, dt) => { if (!W.show.has('cor2')) return; for (let i = 0; i < k1.length; i++) if (k1[i] < 1 && S.groups[i].done && looking(7)) { k1[i] = Math.min(1, k1[i] + dt / 1.8); paint(i); break; /* one after another */ }
+    if (S.mem.all === 1 && (roll || k1.every(v => v === 1) && looking(2.3))) { const was = roll; roll += dt; if (!was) peer(10); /* it is a small thing, and it happens once: one leans in for it */ if (was < 1.4 && roll >= 1.4) W.sfx('ratchet', .5, { at: P }); const u = (roll - 1.4) / 1.5; turn(2, u <= 0 ? .10 * ss(roll / 1.4) * Math.abs(Math.sin(roll * 9)) * .5 : u >= 1 ? 1 : ss(u) + .16 * Math.sin(u * PI * 3) * (1 - u) * u); if (was < 2.9 && roll >= 2.9) W.sfx('ting', .3, { at: P }); if (was < 4.4 && roll >= 4.4) { S.seenAll(); roll = 0; turn(2, 1); W.say(SHIP, 'Four hundred and thirty-one. ... I have been through it twice. It is only you.', 8); } } });
+  S.plate = { at, k1, wheels, get roll() { return roll; } };
+}

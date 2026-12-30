@@ -20,7 +20,7 @@ export const ENDS = {
   study: E(1, 'WL', .62, .80), bridge: E(1, 'EL', .58, .84), observation: E(1, 'EU', .60, 1.44), 'peep:bridge': E(1, 'WU', .56, 1.42, { rise: .05 }), 'hole:0': E(1, 'NE', .54, .96), 'hole:1': E(1, 'NW', .50, .92, { rise: .06 }),
   captain: E(2, 'WL', .60, .86), cabin: E(2, 'EL', .66, .80), bunks: E(2, 'EU', .58, 1.46), own: E(2, 'WU', .60, 1.46), gym: E(2, 'NE', .56, .98), 'peep:bunks': E(2, 'NW', .52, .92),
   lab: E(3, 'WL', .64, .80), sickbay: E(3, 'EL', .60, .86), conservatory: E(3, 'EU', .62, 1.44), chart: E(3, 'NE', .56, .98), 'peep:conservatory': E(3, 'WU', .58, 1.44),
-  transporter: E(4, 'WL', .60, .82), lounge: E(4, 'EL', .64, .82), holodeck: E(4, 'EU', .60, 1.46), 'peep:lounge': E(4, 'NW', .54, .94),
+  transporter: E(4, 'WL', .60, .82), lounge: E(4, 'EL', .64, .82), holodeck: E(4, 'EU', .60, 1.46), galley: E(4, 'NE', .56, .98), 'peep:lounge': E(4, 'NW', .54, .94),
   torpedo: E(5, 'WL', .62, .80), brig: E(5, 'EL', .60, .84), crawlway: E(5, 'WU', .60, 1.44), core: E(5, 'NE', .56, 1.00), 'peep:brig': E(5, 'EU', .58, 1.44), breaker: E(5, 'NW', .50, .90),
   cargo: E(6, 'WL', .62, .82), engineering: E(6, 'EL', .60, .84), shuttlebay: E(6, 'EU', .60, 1.46), 'peep:engineering': E(6, 'NE', .56, .98), 'hole:2': E(6, 'NW', .50, .92),
 };

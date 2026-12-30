@@ -13,6 +13,7 @@ import conservatory from './conservatory.js';
 import chart from './chart.js';
 import transporter from './transporter.js';
 import lounge from './lounge.js';
+import galley from './galley.js';
 import holodeck from './holodeck.js';
 import torpedo from './torpedo.js';
 import core from './core.js';
@@ -33,7 +34,7 @@ import holo6 from './holo6.js';
 import shaft from './shaft.js';
 import { FLAPS, GRILLES, openings } from '../flap-at.js';
 import { buildCorridor, buildLift, slotFrame, DECKH, corridorCrew } from '../deck.js';
-export const LIST = [bridge, study, observation, captain, cabin, bunks, own, gym, lab, sickbay, conservatory, chart, transporter, lounge, holodeck, torpedo, core, brig, crawlway, airlock, cargo, engineering, shuttlebay, ways, planet, holo1, holo2, holo3, holo4, holo5, holo6, shaft];
+export const LIST = [bridge, study, observation, captain, cabin, bunks, own, gym, lab, sickbay, conservatory, chart, transporter, lounge, galley, holodeck, torpedo, core, brig, crawlway, airlock, cargo, engineering, shuttlebay, ways, planet, holo1, holo2, holo3, holo4, holo5, holo6, shaft];
 for (const r of LIST) if (FLAPS[r.id] || GRILLES[r.id]) { const b = r.build; r.build = k => { b.call(r, k); openings(k, r.id); }; } // the cat flaps, and what one can look out of from behind (flap-at.js)
 export const deckY = d => (1 - d) * DECKH;
 const NAMES = {}; for (const r of LIST) if (r.slot) (NAMES[r.deck] ??= {})[r.slot] = [r.name, r.sub];

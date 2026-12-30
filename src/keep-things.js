@@ -17,6 +17,7 @@ import { NODE, LITE } from './device.js';
 import { ITEMS } from './hands.js';
 import { ticket, HOLES } from './train-ticket.js';
 import { shellAt } from './garden-snail.js';
+import { tagOn } from './work-tag.js';
 import { atlas, pic, rng, mix, sm, ruck, rod, bead, HAND } from './rooms/study.js';
 
 const cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, col = h => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; }, lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t), TYPED = '"Courier New",Courier,monospace';
@@ -171,6 +172,8 @@ export const THINGS = {
   /* folded once and stood on its edge, the fold towards whoever looks */
   programme: { look: [.062, .135], hold: 'page', grip: { w: [.176, -.022, -.110] }, y: .0040, z: -.006, shade: [.15, .07, .55], make(k) { const A = billArt(), w = .0820, H = .1200, q = .56; for (const s of [-1, 1]) { const f = (u, v, o) => { const x = s > 0 ? u * w : (u - 1) * w, d = Math.abs(x), b = .0045 * Math.pow(d / w, 2) * (1 + .5 * v) + .0012 * Math.sin(v * 3 + s), c = Math.cos(q), n = Math.sin(q); return [s * (d * c - (b + o) * n * -1), v * H, .024 - d * n + (b + o) * c - v * .003]; }, face = (o, to, mat, x = {}) => k.add(grid(8, 6, (u, v) => f(u, v, o), { to }), mat, { lm: false, ...x }); face(-.0002, [0, .06, -9], both(), { c: 0xdfd2b2 });
     const g = grid(8, 6, (u, v) => f(u, v, .0002), { to: [0, .06, 9] }), [a, b, c, d] = A.cell(s > 0 ? 256 : 0, 0, 256, 368), t = g.attributes.uv.array, us = Math.max(...t.filter((_, i) => i % 2 === 0)), vs = Math.max(...t.filter((_, i) => i % 2)); k.add(g, A.mat, { keep: 1, uv: [a, b, c / us, d / vs], lm: false }); } k.tube([[0, .0002, .0236], [0, H - .0002, .0206]], .00042, 'matte', { rad: 6, seg: 2, lm: false, c: 0xe2d6b8 }); } },
+  /* retired */
+  tag: { look: [.095, .115], hold: 'palm', hand: [0, .046, -.020, -.95], y: .141, z: -.0085, shade: null, make(k, h) { h.g = k.part(() => tagOn(k, 'old')); }, touch: (W, h) => { h.push = 1; W.sfx('clink', .16, { p: 1.1 }); }, tick(h, t, near, eye, dt) { if (h.push) { h.v = (h.v || 0) + 2.4; h.push = 0; } const d = Math.min(.03, dt || .016); h.a = h.a || 0; h.v = ((h.v || 0) - h.a * 58 * d) * Math.exp(-d * .9); h.a += h.v * d; h.g.rotation.z = h.a + .012 * Math.sin(t * .7); h.g.rotation.y = .05 * Math.sin(t * .43 + 1); } },
   /* twelve rays in the handle, and a bit that would open something, if there were anything */
   key: { look: [.150, .115], hold: 'palm', hand: [0, .004, -.030, -Math.PI / 2], y: .2005, z: .0005, shade: null, make(k, h) { h.g = k.part(() => { const m = own('gilt', 'keepkey', { roughness: .34 }), tone = (x, y, z) => { const n = .5 + .5 * ruck(x * 60, y * 45 + z * 60, 5), worn = sm(-.060, -.030, y) * .5 + .5; return lerp([.40, .30, .20], [1, .93, .80], cl(worn * .75 + n * .45 - .1)); }, o = { lm: false, g: tone }, C = -.0205, R = .0175;
     k.add(G.tor(R, .0026, 60, 10), m, { y: C, s: [1, 1, .85], ...o }); k.lathe([[.0001, .0021], [.0040, .0019], [.0052, .0008], [.0052, -.0008], [.0040, -.0019], [.0001, -.0021]].reverse(), m, 0, C, 0, { rx: PI / 2, seg: 26, ...o }); for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + TAU / 24, p = r => [Math.sin(a) * r, C + Math.cos(a) * r, 0]; k.tube([p(.0044), p(.011), p(R - .001)], .00105, m, { rad: 7, seg: 6, cap: false, taper: t => 1.25 - .55 * t, ...o }); }

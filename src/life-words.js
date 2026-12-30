@@ -12,4 +12,5 @@ import three from './life-words-3.js';
 import four from './life-words-4.js';
 import five from './life-words-5.js';
 import six from './life-words-6.js';
-export const PEOPLE = [none, one, two, three, four, five, six].join('');
+import { WORK_CREW } from './work-words.js';
+export const PEOPLE = [none, one, two, three, four, five, six, WORK_CREW].join('');

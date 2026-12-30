@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { V, PI } from './kit.js';
 import { touch } from './device.js';
 import { inRoom, own, board, pointer, torch, crank, BOARD, FEED, SUSPECT } from './trouble-dark-things.js';
-const by = (name, job, dept) => ({ name, job, dept }), SHIP = 'ship', TAKES = { sickbay: ['sickbay'], garden: ['conservatory'], lift: ['lift'], galley: ['lounge'] }, NAMES = ['Command', 'Residence', 'Science', 'Commons', 'Security', 'Engineering'];
+const by = (name, job, dept) => ({ name, job, dept }), SHIP = 'ship', TAKES = { sickbay: ['sickbay'], garden: ['conservatory'], lift: ['lift'], galley: ['lounge', 'galley'] }, NAMES = ['Command', 'Residence', 'Science', 'Commons', 'Security', 'Engineering'];
 const THANKS = { // room, whose line it is, their line, and what is said if they are not there
   sickbay: ['sickbay', 'Dr. Sunil Rao', 'Thank you. Oskar was telling us about his knee in the dark. It is a better story in the dark.', by('Night nurse', 'Sickbay, by intercom', 'medical'), 'Sickbay. Thank you. The beds have stopped asking me who I am.'], garden: ['conservatory', 'Femi Adeyemi', 'The heat lamps are on. The ferns have uncurled about a millimetre. That is them cheering.', SHIP, 'The heat lamps are on. There is nobody in the garden but the ferns. They say thank you. I am translating.'],
   lift: ['', '', '', by('Crewman Jory Pell', 'The lift, by intercom', 'crew'), 'Oh, hello. Yes. I had got as far as naming the buttons. Thank you very much.'], galley: ['lounge', 'Juno Achterberg', 'I have a lamp, a kettle and a room full of people who say they were not frightened. Bless you.', SHIP, 'The Long View has its lamps back. There is nobody in it just now. The piano looks relieved.'] };

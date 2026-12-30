@@ -6,7 +6,7 @@ The ship is an original design: her hull, rooms, uniforms, markings, console gra
 
 ## Run it
 
-**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 23 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
+**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 24 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
 
 Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-contained file: nothing to install, and it works offline. It has been tested in Chrome on a Mac and on Android, and in Safari on simulated iPhones, but not yet on a real iPhone or iPad, or in Firefox.
 
@@ -20,6 +20,8 @@ Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-con
 | Drag | Look around |
 | M | Ship map: jump to any compartment |
 | J | Story log: what you know so far, and where to go next |
+| N | What you have found, and how much is left |
+| P | Take a picture |
 | B | On the planet: beam back up |
 | G | Gravity off, and on again |
 | L | Torch |
@@ -37,7 +39,7 @@ If it runs slowly, add `?q=med` or `?q=low` to the end of the address (`uss-clau
 | 1 Command | Bridge, Captain's Study, Observation Room |
 | 2 Residence | Captain's Quarters, Officer's Cabin, Crew Cabin, Your Cabin, Gymnasium |
 | 3 Science | Science Laboratory, Sickbay, Conservatory, Star Chart |
-| 4 Commons | Transporter Room, The Long View (forward lounge), Elsewhere (the room that can be anywhere) |
+| 4 Commons | Transporter Room, The Long View (forward lounge), Galley, Elsewhere (the room that can be anywhere) |
 | 5 Security | Torpedo Bay, Computer Core, Brig, Service Crawlway, Airlock |
 | 6 Engineering | Cargo Bay, Main Engineering, Shuttle Bay |
 
@@ -71,6 +73,29 @@ If you would rather not wait for the evening, lie down on the bed in your own ca
 ### A birthday
 
 Now and then somebody aboard has one, and does not want it known. Everybody knows. You may be asked to keep them out of The Long View for five minutes, until the banner is up: talk to them, have them show you something, or take them along to Elsewhere. Then bring them. It does no harm to say no, and if they get there too early, that is a good ending too. The first comes within your first hour or so; add `?birthday` to the address (or `?birthday=Tanaka`) and somebody will ask you after half a minute.
+
+### A day's work
+
+There is a walnut board by the lift on deck 4 that says HANDS WANTED, and a wooden tag on a nail that says A HAND. Hang it on a hook, and somebody is expecting you. A shift takes seven to nine minutes. Nobody fails. Things go wrong, a different thing each time, and people remember who burnt the soup. You can walk out whenever you like, and they will have managed. At the end you are given a card.
+
+| Job | What it is |
+| --- | --- |
+| The galley, for dinner | A round kitchen across from The Long View, with one fire in the middle and a copper hood over it. The pans have names, and the soup is called Margaret. Take the striped apron from its hook: stir, bake, pour up to the blue line, and send it up. Afterwards there are three stools |
+| The engine round | Chief Dufour has a lamp, a list, and ten things that want looking at. Read a needle that breathes, listen to five pumps through a brass rod, find the warm pipe with the back of your hand, and write down what you found. Line seven says "as before. 4". Nobody aboard knows as before what |
+| A morning in sickbay | The white sleeves are on the hook by the door. People come in one by one, sit down on the green stool and tell you what it is. It is not always that. Look at them: the hands, the face, the boots. Then take what you need from Biscuit's tray, or nothing at all, because a hand is sometimes enough. You cannot hurt anybody, and a plaster in the wrong place is worn with dignity |
+| The transporter desk | A ring of light sways over the glass, and that is somebody. Pull it over the marks with left and right, hold Space (or the round button), and let go when it touches the glass. Then look at them, and count, because it is not always all of them, and sometimes it is one too many |
+
+To go straight to one, add `?work=galley`, `?work=engine`, `?work=sick` or `?work=beam` to the address. No two shifts are alike, and some things take more than one to explain.
+
+### Take a picture
+
+Press P, or the small camera in the bar, wherever you are: at the bar, on the hull, under the lake, in the middle of a concert. Everything stands still and the words go away. Drag to look, W A S D to go, E and Q up and down; on a phone the arrows, and two fingers for nearer and for tilt. Touch something to have it sharp and the rest soft. Hold the hourglass, or T, to let a moment pass. You can be in it yourself, after a fashion. If you look at somebody for long enough, they may look back.
+
+Save the print, or hang it on the string in your cabin on deck 2, where the last six stay. Pictures are kept in your own browser and are never sent anywhere.
+
+### Small things
+
+The ship is full of small things that nobody points out. When you come upon one it is given a name, and the box at the top says how many you have. Press N (or the box) for the list: what you have found, deck by deck, and a hint for the rest, as long as you have been where it is. If you are stuck, ask the ship. She has one clearer hint every few minutes. None of it is needed for anything. But there is a brass counter beside the lift on deck 2, and somebody keeps an eye on it.
 
 ### The crew's own concert
 
@@ -219,7 +244,7 @@ node tools/shoot.mjs --timeout 90 --page 'uss-claude.html?debug' --out .cache/x 
 
 `fly.js` flies the shuttle everywhere and back and checks how she looks while she does it, `dive.js` takes the submersible down, leaves her in every way there is, and throws her at every rock in the lake, `story.js` plays the story from beginning to end, and `airlock.js` presses everything in the airlock in every order it can think of and checks that both doors are never open together and nobody gets out without a suit. `eva.js` goes for a spacewalk, mends the thing that is broken, and then presses anything for as long as you like (`window.MIN`), checking that the camera never goes through the hull and that there is always a way home. `keep.js` gets every keepsake in the cabin by doing the thing it comes from, and then checks that it is given once, and is still there after the page has been closed; it is in parts, listed at the top of the file. `mind.js` spends a long time with the cat, and `stare.js` has her push everything aboard that can be pushed. `lift.js` rides the lift from every deck. `float.js` (open the page with `&keep`) turns the gravity off and swims about at random in every room, and `loose.js` checks that everything that got up goes back to where it was. `face.js` checks that everyone turns to you when you talk to them, `seen.js` that everything you can do changes something you can see, `edges.js` (open the page with `&keep` as well) looks for drops without a rail, and `walls.js` (also with `&keep`) pushes you against everything there is and checks that you never see through it.
 
-`train.js`, `garden.js` and `theatre.js` do everything there is to do in those three programmes, and come and go at every moment of it; `party.js` plays birthdays, well, badly and not at all. `concert.js` plays whole evenings of the crew's concert and leaves at every moment of them, `band.js` measures the music without the ship (its head says how), `nightwatch.js` sits through whole nights with every answer to everything, and `night.js` checks that sky and light are afterwards exactly as they were. The programmes of Elsewhere are only made when somebody asks for them; `?debug` loads them all at the start, `?debug&lazy` as a visitor gets them, and `cold.js` measures how long a first-time visitor waits.
+`train.js`, `garden.js` and `theatre.js` do everything there is to do in those three programmes, and come and go at every moment of it; `party.js` plays birthdays, well, badly and not at all. `concert.js` plays whole evenings of the crew's concert and leaves at every moment of them, `band.js` measures the music without the ship (its head says how), `nightwatch.js` sits through whole nights with every answer to everything, and `night.js` checks that sky and light are afterwards exactly as they were. `work.js` checks what all jobs share, and `galley.js`, `engine.js`, `sick.js` and `beam.js` do whole shifts, well, badly, not at all, and leaving at every stage; `photo.js` takes the camera out in the middle of everything there is and puts it away again; `found.js` finds every small thing there is to be found. The programmes of Elsewhere are only made when somebody asks for them; `?debug` loads them all at the start, `?debug&lazy` as a visitor gets them, and `cold.js` measures how long a first-time visitor waits.
 
 `uses.js`, `doors.js` and `walls.js` are the slow ones. Do part of the job with `_o='window.ONLY=["lounge","brig"]; return 1'` (rooms, for `uses.js`) or `_o='window.PART=[0,3]; return 1'` (a third of the doors, for `doors.js`) before the test, and give each part its own browser with `SHOOT_PORT=9334` and so on. `_f="$(cat test/fast.js)"` before `dive.js`, `fly.js`, `story.js`, `mind.js`, `stare.js`, `lift.js`, `doors.js` or `walk.js` skips the drawing, which makes them several times as fast. `node tools/shoot.mjs --quit` closes the browser.
 
