@@ -6,7 +6,7 @@ The ship is an original design: her hull, rooms, uniforms, markings, console gra
 
 ## Run it
 
-**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 24 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
+**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 25 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
 
 Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-contained file: nothing to install, and it works offline. It has been tested in Chrome on a Mac and on Android, and in Safari on simulated iPhones, but not yet on a real iPhone or iPad, or in Firefox.
 
@@ -112,6 +112,25 @@ Lt. Ueda has had the bridge for forty nights in a row and has been ordered to ha
 Sit and let an hour go by, and watch the planet turn. Now and then somebody wants something: one side of a wall is cold and the other is hot, there is one bag of raisins, a lamp is on where no lamp should be. There are no wrong answers. You may get up and go and see, and Ensign Saab minds the chair. A little after three there is a light outside, a long way off, and an old brass lamp under a cloth to answer it with: short and long, as you like. At ten past four, look a little low. And at breakfast everybody knows exactly what you did.
 
 Every night you have had stays in the night book beside the chair. Ask the captain for another whenever you like; add `?nightwatch` to the address to be asked half a minute in.
+
+### The slow freighter
+
+The small ship that blinked back on the night watch comes alongside, slowly, in broad daylight. She is called the *Eventually*. Seven people, one kitchen, nine thousand chairs and nobody to sit on them; and she has a delivery for us, eleven years late, because it said "no hurry" on the slip.
+
+Watch her come from the bridge or the Observation Room. Then go across: Chief Bram will put you down on her kitchen floor, which is the only part of her that he trusts. Take your boots off. There is tea.
+
+| Where | What there is |
+| --- | --- |
+| Her kitchen | A table that is older than the ship, seven chairs of which no two match, a hook for whoever comes. The cups walk across the table by themselves, and somebody always catches them without looking |
+| Her bridge | Up the stair: the wheel in its knitted cover, an engine telegraph that says SLOW and STILL SLOW, four speaking tubes, a chart with rings of tea along the route, a whistle that one is asked not to pull. And the top window, with our own ship outside it, and our own bridge behind its glass |
+| The hold | Nine thousand chairs, each with its number, and one that is not one of them. There is a ladder on a rail: climb up, push off, and roll |
+| The engine | Augusta, Mrs. Bunce and Owen. They ought to go in three, and go in two and a bit |
+
+There is something to be done in each of them, in nearly any order, and for whoever stays there is an evening. Allow half an hour for all of it; or go home whenever you like (B), and nobody will mind: they are in no hurry. Her people come across to us as well. One of them would like to know who lives in the lift.
+
+She is really out there. Fly round her in the shuttle, or look for her on a walk outside. And if you order the drive engaged while she lies alongside, we move and she does not, and she has to come after us.
+
+She comes by herself once you have had a night watch, or have been about the ship for a while, and again every ten days or so. To send for her, ask from the captain's chair ("Ask whether anybody is about"); or add `?freighter` to the address, or `?freighter=here` if you are the one in a hurry.
 
 ### The ship's cat
 

@@ -8,7 +8,7 @@
 // wanted      X.goal(what, where)  the reminder at the top left; X.goal(null).   X.list([[text, done], ...])  a short list under it (six lines at most); X.list(null)
 // waiting     X.until(fn, sec)  true if it came true in time.   X.also(function* () {})  something at the same time.   X.soon(sec, fn)
 // people      X.q(name)   X.place(name, spot)  there at once (only while nobody looks: at the beginning, in the dark)   X.send(name, spot)  on foot   X.walk(name, spot, sec)  yield*: until they are there   X.home(name)  back to their own day
-//             X.near(name, m, sec)   X.look(name, point, sec)   X.turn(name)  they face the visitor   X.seen(name)   X.dist(name)      spot: { room, at: [x, z], up, face, pose, seat, hands } as everywhere (ROOMS.md)
+//             X.near(name, m, sec)   X.look(name, point, sec)  (or a function that says where it is by now)   X.turn(name)  they face the visitor   X.seen(name)   X.dist(name)      spot: { room, at: [x, z], up, face, pose, seat, hands } as everywhere (ROOMS.md)
 // things      X.use(R, o)  as W.use, for as long as the shift lasts; with o.once it is offered once and x.done says so.   X.lamp(R, o)   X.add(object, R)  put into a room and taken out again
 //             X.carry(name, { from, c, text, show })  a thing from ITEMS (hands.js; with body: 1) that stays in the hand until X.lay(): it is put down for whatever needs a hand and picked up again.   X.has  what that is, or null
 //             X.undo(fn)  whatever else has to be put back
@@ -32,7 +32,7 @@ export function script(W, job, o = {}) {
 
   /* ---- where ---- */
   X.room = id => W.rooms[id]; X.at = id => W.room?.id === id; X.here = () => !!W.room && (job.rooms || [job.room]).includes(W.room.id);
-  const aboard = () => !!W.room && !W.room.world && !W.room.outdoors && !['eva', 'airlock'].includes(W.room.id) && !W.flight?.on && !W.dive?.on;
+  const far = () => !!job.far?.includes(W.room?.id), aboard = () => far() || !!W.room && !W.room.world && !W.room.outdoors && !['eva', 'airlock'].includes(W.room.id) && !W.flight?.on && !W.dive?.on;
   X.q = n => typeof n === 'string' ? L.find(n) : n; X.seen = n => { const q = X.q(n); return !!q && q.shown && !q.hidden && W.show.has(q.roomId); }; X.dist = n => { const q = X.q(n); return q ? H(q.x - W.p.x, q.z - W.p.z) : 1e9; };
 
   /* ---- saying ---- */
@@ -62,7 +62,7 @@ export function script(W, job, o = {}) {
   X.add = (g, R) => { const r = typeof R === 'string' ? W.rooms[R] : R; r.group.add(g); g.updateMatrixWorld(true); undo.push(() => g.removeFromParent()); return g; };
 
   /* ---- in the hand, for longer than a look ---- */
-  let hand = null, idle = 0; const free = () => hand && W.room && !W.room.world && !W.ride && !W.suited && !W.float && !W.modal && !W.shot && !W.peering?.() && !W.beaming?.() && !W.paws?.on && (!W.sit || hand.o.sit) && W.handsFree?.();
+  let hand = null, idle = 0; const free = () => hand && W.room && (!W.room.world || far()) && !W.ride && !W.suited && !W.float && !W.modal && !W.shot && !W.peering?.() && !W.beaming?.() && !W.paws?.on && (!W.sit || hand.o.sit) && W.handsFree?.();
   X.carry = (name, c = {}) => { if (!ITEMS[name]) return bad('nothing called ' + name); hand = { name, o: c }; idle = 0; const it = W.take(name, { ...c, sec: 1e9 }); if (it) c.show?.(it.g, it); return it; };
   X.lay = now => { if (!hand) return; const h = hand; hand = null; if (W.held?.()?.name === h.name) W.letGo(now); }; X.item = () => { const h = W.held?.(); return hand && h?.name === hand.name ? h.it : null; };
 
@@ -70,7 +70,7 @@ export function script(W, job, o = {}) {
   X.fact = (id, v = true) => { X.facts[id] = v; };
   X.goal = (what, where) => { goal = what ? { go: what, at: where || '' } : null; if (!what) list = null; }; X.list = l => { list = l; }; X.wanted = () => goal; X.lines = () => list;
 
-  X.tick = dt => { if (over) return; for (let i = due.length; i--;) if (W.t >= due[i][0]) { const f = due.splice(i, 1)[0][1]; try { f(); } catch (e) { bad(e); } } run(dt); if (over) return; for (const n in gaze) { const g = gaze[n]; if (W.t > g.t) { if (g.q.gazeAt === g.p) g.q.gazeAt = g.q.spot?.gazeAt; delete gaze[n]; } else g.q.gazeAt = g.p; } idle = free() ? idle + dt : 0; if (idle > .3) { const { name, o: c } = hand, it = W.take(name, { ...c, from: undefined, sec: 1e9 }); if (it) c.show?.(it.g, it); } };
+  X.tick = dt => { if (over) return; for (let i = due.length; i--;) if (W.t >= due[i][0]) { const f = due.splice(i, 1)[0][1]; try { f(); } catch (e) { bad(e); } } run(dt); if (over) return; for (const n in gaze) { const g = gaze[n]; if (W.t > g.t) { if (g.q.gazeAt === g.at) g.q.gazeAt = g.q.spot?.gazeAt; delete gaze[n]; } else g.q.gazeAt = g.at = typeof g.p === 'function' ? g.p() : g.p; } idle = free() ? idle + dt : 0; if (idle > .3) { const { name, o: c } = hand, it = W.take(name, { ...c, from: undefined, sec: 1e9 }); if (it) c.show?.(it.g, it); } };
   /* everything away, in the opposite order in which it came */
   X.end = () => { if (over) return; over = true; for (const j of jobs) { j.dead = 1; try { j.g.return?.(); } catch { } } jobs = []; due = []; if (Q) { Q.a = null; Q = null; } X.lay(1); for (const f of undo.splice(0).reverse()) try { f(); } catch (e) { bad(e); } for (const q of [...away]) try { X.home(q); } catch (e) { bad(e); } goal = list = null; };
   X.start = (g, then) => spawn(g, then); X.PI = PI; return X;

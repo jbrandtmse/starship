@@ -74,7 +74,7 @@ export function installEva(W, R, lock) {
 
   /* ---- distances for somebody afloat: everything built, the drone, and whatever flies past ---- */
   const ball = (p, o, c, r, best) => { const d = p.distanceTo(c) - r; if (d < best) { o.copy(p).sub(c).normalize(); return d; } return best; };
-  const field = (p, o) => { let d = near.at(p, o, 1.05); d = ball(p, o, limpetAt, .40, d); for (const c of W.shipCraft || []) d = ball(p, o, c, 9, d); return d; };
+  const field = (p, o) => { let d = near.at(p, o, 1.05); d = ball(p, o, limpetAt, .40, d); for (const c of W.shipCraft || []) d = ball(p, o, c, 9, d); { const S_ = W.ev?.out /* somebody alongside: nobody floats into her */; if (S_?.seen && S_.dist(p) < d) d = S_.field(p, o); } return d; };
 
   /* which way is away from her, roughly, wherever one is */
   const off = (p, o) => { const F_ = W.shipField, k = 2.4; if (!F_) return o.copy(UP); o.set(F_(t1.set(p.x + k, p.y, p.z)) - F_(t1.set(p.x - k, p.y, p.z)), F_(t1.set(p.x, p.y + k, p.z)) - F_(t1.set(p.x, p.y - k, p.z)), F_(t1.set(p.x, p.y, p.z + k)) - F_(t1.set(p.x, p.y, p.z - k))); return o.lengthSq() > 1e-6 ? o.normalize() : o.set(r0.nx, 0, r0.nz); };
@@ -207,7 +207,7 @@ export function installEva(W, R, lock) {
     if (!E.ready) { if (W.show.has('airlock') && !W.warming) E.prepare(); return; }
     // gone by the map, by the transporter, or because something else took over: nothing out there is left half done
     if (E.on && W.room !== X && !(W.beaming?.() && W.room === X)) leave(); if (E.world && W.room !== X && W.room !== R) { E.lost = 0; lock.reset(); world(false); }
-    E.shawl.update(dt); { const far_ = (W.extView || W.show.has('bridge') || W.show.has('lounge') || W.show.has('observation') || W.show.has('study')) && W.ship.visible; const near_ = !E.world && !far_ && W.show.has('airlock'); E.shawl.show(far_ || E.world || near_, near_ ? back_ : null); }
+    E.shawl.update(dt); { const far_ = (W.extView || W.room?.aside || W.show.has('bridge') || W.show.has('lounge') || W.show.has('observation') || W.show.has('study')) && W.ship.visible; const near_ = !E.world && !far_ && W.show.has('airlock'); E.shawl.show(far_ || E.world || near_, near_ ? back_ : null); }
     if (!E.world) { const v = !!(W.extView || W.intro?.active) && W.ship.visible; if (!there) { E.porch.visible = W.show.has('airlock'); if (v) { E.porch.visible = true; E.porch.matrix.identity(); E.porch.matrixWorldNeedsUpdate = true; EV.uAway.value.set(0, 0, 0); X.group.visible = true; hole.value = 1; seenOut = 1; } else if (seenOut) { seenOut = 0; seatPorch(); EV.uAway.value.copy(away); X.group.visible = false; hole.value = 0; } } if (E.porch.visible && !v && !shaded) { sun(); shaded = 1; } if (!E.porch.visible) shaded = 0; return; } // from the shuttle one can see it all standing there, with nobody in it
     for (let i = soon.length - 1; i >= 0; i--) if ((soon[i][0] -= dt) <= 0) soon.splice(i, 1)[0][1]();
     W.extView = true; W.noMirror = true; { /* eyes, and the gold on the visor: bright plating is not looked at with the same eyes as the shade under the ship */ const lit = E.on ? ss(.10, .55, a.copy(UP).applyQuaternion(D.base).dot(b.copy(SPACE.uSunD.value))) : .2; W.exp = 1.34 - .46 * lit; } plates.on(true); hole.value = 1; W.sees = SEES[E.on && cam.position.y > -9 ? 1 : 0]; if (E.guest) E.guest.hidden = !(E.on && Math.abs(cam.position.z - STILE) < 16 && cam.position.x < -44);

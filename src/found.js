@@ -19,7 +19,8 @@ import { FINDS as engine } from './work-engine.js';
 import { FINDS as sick } from './work-sick.js';
 import { FINDS as beam } from './work-beam.js';
 import { FINDS as photo } from './photo.js';
-export const MORE = [...galley, ...engine, ...sick, ...beam, ...photo];
+import { FINDS as freighter } from './ev-parts.js';
+export const MORE = [...galley, ...engine, ...sick, ...beam, ...photo, ...freighter.map(q => ({ group: 'ev', ...q }))];
 
 const DBG = QS.has('debug'), H = Math.hypot, REST = 8 * 60e3 /* between two hints */, MARK = '<svg width="18" height="18" viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" aria-hidden="true">' + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, s = Math.sin(a), c = Math.cos(a); return `<path d="M${(s * 5.6).toFixed(1)} ${(c * 5.6).toFixed(1)}L${(s * 9.8).toFixed(1)} ${(c * 9.8).toFixed(1)}"/>`; }).join('') + '<circle r="2.200"/></svg>';
 const plain = s => String(s).replace(/[\u2018\u2019]/g, '\'').replace(/[\u201c\u201d]/g, '"'), list = v => v === undefined ? [] : [].concat(v), today = () => { const d = new Date(); return Math.floor((d - d.getTimezoneOffset() * 60000) / 864e5); };

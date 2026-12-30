@@ -52,6 +52,10 @@ export const BORROW = { t: 'Could I do it?', no: ['No. ... Not yet. You want it 
 export const MOVE = { t: 'Move something.', none: 'There is nothing here that deserves it.', a: ['As you like. But I want it understood that I was going to.', 'You choose very badly. I shall choose.'] };
 /* what they are really thinking, while they are talking to you */
 export const THINKS = {
+  'Dot Amankwah': 'She has already decided what you are having. She decided it when you came in. She is waiting for you to think that it was you.', 'Theo Blount': 'Nine thousand and one. ... Nine thousand and one. ... He has counted me. I am entered under “sundry”. I have let it pass.',
+  'Halldora Stein': 'There is nothing in there but a rope, very neatly coiled, and somebody humming. I may move in.', 'Rafi Moreau': 'One, two, and a bit. He is listening to something that you cannot hear. I can. She is asking whether he has eaten.',
+  'Minnow Quade': 'Question. Question. Question. She would like to know what I am for. Nobody has ever asked. I am thinking it over.', 'Agathe Roux': 'She has measured me. With her eyes, and only once. It will be blue. I shall be furious. I shall wear it.',
+  'Emrys Penhallow': 'It is quiet, and there is one lamp on. ... I have been in a great many heads. This is the first with a window seat.',
   'Mr. Loam': 'He could have had it out on the first morning. He has grown fond of it. He waters it when nobody is looking.',
   'Captain Adaeze Varga': 'This one is playing the slow part again, on the inside. Her left hand is moving. She thinks nobody can see.',
   'Cmdr. Tobias Okafor': 'He has written a poem about the coffee rota. It is not bad. He will never show it to anybody.',

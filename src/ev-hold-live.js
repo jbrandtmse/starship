@@ -1,0 +1,81 @@
+// What there is to do in the hold on any day, and what goes on there by itself: a tremble three times a second and a half, dust, and now and then a chair that has thought of something.
+//   PLACES                 good places to be, for whoever does their day (ev-folk.js): { id, at, face, pose, seat, hands, palms, fingers, gaze, what }: what: a few words about it. All in the room's own frame, and all of them on the floor plan (R.mapped)
+//   R.L, R.swing           the ladder and the swing (ev-hold-ride.js)
+//   R.shiver(z, k, o)      the whole wall says something: it starts at z and runs to the ends, k 0..1. o: { sec, from, settle, sound }
+//   R.table                the long table (ev-supper-table.js)
+//   R.own, R.settle()      the one chair, and putting it where it ought to be by now.   R.busy   a part has it in hand
+//   R.papers()             the book and the chalk as they ought to be now.   R.count   what the count is: 'first' | 'found' | 'sat' | 'short'
+//   R.may(id)              whether something may be offered just now; a part of the day sets it to keep things out of its way
+import * as THREE from 'three';
+import { touch, LITE } from './device.js';
+import { air } from './ev-hold-air.js';
+import { LAMPS } from './ev-hold-parts.js';
+import { LAD, DESK, BENCH, TUBE, EYE as WIN, HOIST as HO, CHALK as CH, SACKS, LANTERN } from './ev-hold-corner.js';
+import { XP, XS, XC, Z0, Z1, ZA, BAY, POST, SWING as SW, SICK } from './ev-hold-stow.js';
+import { table } from './ev-supper-table.js';
+import { Own } from './ev-hold-things.js';
+import { ladderRide, swingRide, calm } from './ev-hold-ride.js';
+import { NUMBERS, NUMBER, BOOK, CHALK, PIPE, CUSHION, PATIENT, TIN, POST as KNOCK, EYE, HOIST, SWING, LADDER, no } from './ev-hold-text.js';
+import * as eng from './ev-engine.js';
+import './ev-hold-sound.js';
+const PI = Math.PI, cl = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, obj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+export const PLACES = [
+  { id: 'desk', at: [DESK.x, DESK.z + .50], face: PI, pose: 'work', hands: [[.15, 1.105, .34], [-.13, 1.12, .37]], what: 'writing in the book' },
+  { id: 'crate', at: [DESK.x + .06, DESK.z + .86], face: .12, pose: 'sit', seat: .377, what: 'on the crate that is not a chair' },
+  { id: 'bench', at: [BENCH.x + .60, BENCH.z + .25], face: -PI / 2, pose: 'work', hands: [[.16, .92, .34], [-.14, .95, .36]], what: 'mending a leg' },
+  { id: 'cat', at: [-2.30, -25.98], face: -2.25, pose: 'stand', gaze: [-2.86, .55, -26.56], what: 'looking at a cushion' },
+  { id: 'chalk', at: [CH.x + .10, -26.42], face: PI, pose: 'stand', gaze: [CH.x, CH.y, -26.98], what: 'looking at the counts' },
+  { id: 'ladder', at: [.18, -19.2], face: 1.75, pose: 'stand', gaze: [1.6, 3.6, -19.8], what: 'at the foot of the ladder, looking up' },
+  { id: 'aisle', at: [-.22, -13.9], face: PI / 2, pose: 'stand', gaze: [1.75, 2.4, -14.2], what: 'counting' },
+  { id: 'hoist', at: [HO.x - .52, HO.z + .06], face: PI / 2, pose: 'stand', gaze: [HO.x, 2.0, HO.z], what: 'having a word with the hoist' },
+  { id: 'hatch', at: [-1.45, -1.05], face: .3, pose: 'stand', what: 'by the hatch to the engine' }];
+
+export function live(W, R) {
+  const h = R.h, M = h.M, P = h.P, S = h.S, E = () => W.ev || {}, mem = R.mem = (() => { const o = obj(W.store.get('evhold')); return { mine: Number.isInteger(o.mine) && CHALK.items[o.mine] ? o.mine : -1, word: typeof o.word === 'string' ? o.word.slice(0, 40) : '', sat: Number.isInteger(o.sat) && o.sat > 0 && o.sat < 99 ? o.sat : 0, nos: Number.isInteger(o.nos) ? o.nos : 0 }; })(), keep = R.keepMem = () => W.store.set('evhold', mem), tw = (x, y, z) => W.toW(R, x, y, z), say = (t, sec) => t && W.say(null, t, sec), stir = {}, nth = (id, l) => { const i = stir[id] = (stir[id] ?? -1) + 1; return l[Math.min(i, l.length - 1)]; }, turn = (id, l) => { const i = stir[id] = (stir[id] ?? -1) + 1; return l[i % l.length]; };
+  E().fit?.(R); R.mapped = 1; R.places = PLACES; h.air = air(R, LAMPS); h.hook.position.y = HO.hook; R.may = () => true; const may = id => !R.L.on && !W.ride && R.may(id), L = ladderRide(W, R), A = swingRide(W, R), use = o => W.use(R, { ...o, when: () => may(o.id || 'thing') && (!o.when || o.when()) });
+
+  /* ---- the one that is not one of them: in the wall until it has been found, and after that a gap. On any later visit nobody is missing. A part of the day may have it in its hands (ev-hold.js) ---- */
+  const O = R.own = Own(W, R); let was = ''; R.settle = () => { const e = E(), st = obj(e.st).chair; was = sig(); if (e.phase !== 'here') { R.satNow = 0; R.table.dim(1, 0); } if (e.phase !== 'here' || e.n > 0) return O.back(); const sl = Array.isArray(st?.slot) ? st.slot : O.home && O.i >= 0 ? [O.home.c, O.home.k] : O.pick(); if (e.did('chair') || st?.stage) O.gap(...sl); else O.wall(...sl); }; const sig = () => { const e = E(); return `${e.phase} ${e.n} ${!!e.did?.('chair')} ${!!e.did?.('supper')} ${!!e.did?.('lamp')}`; };
+
+  R.table = table(W, R);
+
+  /* ---- what is written ---- */
+  R.count = 'first'; R.papers = () => { const e = E(), n = e.n || 0, st = (e.did?.('supper') || R.satNow) && mem.sat && !n ? 'sat' : n > 0 ? 'short' : e.did?.('chair') || obj(e.st).chair?.nine ? 'found' : 'first'; R.count = st; P.book({ L: BOOK.L, R: st === 'sat' ? BOOK.sat(mem.sat) : st === 'short' ? BOOK.short(mem.word) : BOOK[st] }); P.chalk([...CHALK.rows, ...(mem.mine >= 0 ? [[CHALK.who, CHALK.items[mem.mine][0], CHALK.items[mem.mine][2]]] : [])]); }; R.papers();
+
+  /* ---- a shiver: it begins somewhere and runs along both ways, and the last of them is late ---- */
+  let wave = null; R.shiver = (z, k = .5, o = {}) => { wave = { z, k: k * (calm(W) ? .4 : 1), t: 0, sec: o.sec || 2.6, dir: o.from ?? 0, settle: o.settle || 0 }; if (o.sound !== 0) { W.sfx('evwave', .30 + k * .6, { d: wave.sec, n: LITE ? 60 : 110, from: o.from || -1 }); W.later(R, wave.sec + .75, () => W.sfx('evlast', .5, { pan: o.from > 0 ? -.4 : .4 })); } if (k > .3) for (const i of [0, 1, 2]) W.later(R, .3 + i * wave.sec * .3, () => h.air.puff(XC + (i - 1) * .5, 4.6 - i * .3, z + (o.from || 1) * -i * 3)); };
+  const Q = M.u.uEvQ.value; Q.set(0, 1.5, 0, 0); const waves = dt => { if (!wave) { Q.z = 0; return; } const w = wave; w.t += dt; const u = w.t / w.sec; if (u >= 1.1) { wave = null; Q.z = 0; return; } /* one bump in the shader: it runs away from where it began, and dies down */ const go = w.dir || (Math.floor(w.t * 14) & 1 ? 1 : -1); Q.x = w.dir ? w.z - w.dir * u * 26 : w.z + go * u * 20; Q.y = w.dir ? 1.9 : 2.4; Q.z = w.k * .011 * Math.sin(Math.min(1, u * 5) * PI / 2) * (1 - u * .6); if (w.settle) Q.w = w.settle; };
+  L.jolt = (z, v) => R.shiver(z, .10 + .10 * v, { sec: 1.1, sound: 0 }); let full = 0, from = LAD.home; L.hint = () => say(LADDER.hint(touch), 7);
+
+  /* ---- a number: whichever of them one stands in front of ---- */
+  const front = [1, 0].map(() => []); { for (let i = 0; i < S.n; i++) if (S.V[i] === 1 && !S.F[i] && S.Y[i] > .6 && S.Y[i] < 1.4) front[0].push(i); for (let i = 0; i < S.n; i++) if (S.V[i] === 1 && !S.F[i] && S.Y[i] < .3) front[1].push(i); }
+  let near = null, nT = 0; const plateAt = i => { const c = Math.cos(S.A[i]), s = Math.sin(S.A[i]), d = -.243; return [S.X[i] + s * d, S.Y[i] + .838, S.Z[i] + c * d]; }, look = () => { const p = W.p, x = p.x - R.frame.x, z = p.z - R.frame.z, fx = -Math.sin(p.yaw), fz = -Math.cos(p.yaw), low = p.pitch < -.45; near = null; let b = 1e9; for (const i of front[low ? 1 : 0]) { if (M.hid[i]) continue; const [a, , c] = plateAt(i), dx = a - x, dz = c - z, d = Math.hypot(dx, dz); if (d > 1.25) continue; const dot = (dx * fx + dz * fz) / (d || 1); if (dot < .80) continue; const sees = Math.sin(S.A[i]) * dx + Math.cos(S.A[i]) * dz; if (sees < .2 * d) continue; const s = d * (3 - dot * 2); if (s < b) { b = s; near = i; } } };
+  const mid = new THREE.Vector3(); use({ id: 'number', pos: () => near === null ? mid.set(0, -99, 0) : mid.copy(tw(...plateAt(near))), r: 1.35, hi: 2.4, pri: -.55, touch: 0, verb: 'Look', label: () => 'Look at the number', when: () => near !== null, act: () => { const i = near, p = plateAt(i), n = [-Math.sin(S.A[i]), .12, -Math.cos(S.A[i])]; W.peer(R, p, { n, d: .26, f: 30, up: 0, sec: 6 }); const N = S.NO[i], t = NUMBERS[N] || NUMBER[mem.nos++ % NUMBER.length](N); keep(); say(t); if (NUMBERS[N]) W.found?.note?.('ev-written'); } });
+
+  /* ---- by the door ---- */
+  use({ id: 'book', at: [DESK.x, DESK.h + .05, DESK.z + .06], r: 1.45, pri: .25, touch: 0, label: 'Read the book', verb: 'Read', act: () => { R.papers(); W.peer(R, [DESK.x, DESK.h + .035, DESK.z + .045], { n: [0, .93, .42], d: .50, f: 44, up: 0, sec: 14 }); W.sfx('page', .4); } });
+  use({ id: 'chalk', at: [CH.x, CH.y, -26.98], r: 1.8, touch: 0, label: () => mem.mine < 0 ? 'Look at the counts' : 'Look at the counts again', verb: 'Look', act: () => { W.peer(R, [CH.x + .06, CH.y + .02, -26.98], { n: [0, 0, 1], d: .95, f: 52, up: 0, sec: 20 }); if (mem.mine < 0) W.later(R, 3.4, () => { if (mem.mine < 0 && !W.modal && !W.ride && Math.hypot(W.p.x - R.frame.x - CH.x, W.p.z - R.frame.z + 26.98) < 2) R.chalkMenu(); }); } });
+  R.chalkMenu = () => W.menu(CHALK.title, CHALK.sub, CHALK.items.map(([t, s], i) => ({ t, s, act: () => { mem.mine = i; keep(); W.touch(tw(CH.x - .1, CH.y - .22, -26.97), 'press', { sec: .9 }); W.sfx('evchalk', .5); W.later(R, .9, () => { R.papers(); W.peer(R, [CH.x + .06, CH.y - .06, -26.98], { n: [0, 0, 1], d: .85, f: 50, up: 0, sec: 6 }); }); } })));
+  let blown = 0; use({ id: 'pipe', at: [TUBE.x, TUBE.y + .02, TUBE.z + .15], r: 1.45, label: 'Blow down the pipe', verb: 'Blow', touch: 0, act: () => { W.peer(R, h.whistle, { n: [0, .1, 1], d: .30, f: 58, up: 0, sec: 2.4 }); W.later(R, .7, () => { W.sfx('evpipe', .6); if (!blown++) say(PIPE.first); }); const dot = E().by?.dot; W.later(R, blown ? 2.4 : 6.6, () => { if (E().phase === 'here' && dot && dot.roomId === 'evhome') { W.sfx('hail', .12, { p: .8 }); W.say({ name: dot.name, job: 'From the kitchen, by the pipe', dept: 'crew' }, turn('pipe', PIPE.dot)); } else say(PIPE.none); }); } });
+  use({ id: 'cushion', at: [-2.80, .62, -26.50], r: 1.55, label: 'Pat the cushion', verb: 'Pat', touch: 'pat', act: () => { W.sfx('evpad', .5); pat = 1; say(turn('cushion', CUSHION)); } }); let pat = 0;
+  use({ id: 'patient', at: [SICK.x + .1, .55, SICK.z], r: 1.35, label: 'Look at the bandage', verb: 'Look', touch: 0, act: () => { const c = Math.cos(SICK.a), s = Math.sin(SICK.a), x = SICK.x + .19 * c + .19 * s, z = SICK.z - .19 * s + .19 * c; W.peer(R, [x, .26, z], { eye: [x + .42 * s + .30 * c, .66, z + .42 * c - .30 * s], f: 40, up: 0, sec: 7 }); say(PATIENT(S.NO[S.sick])); } });
+  use({ id: 'tin', at: [BENCH.x + .22, BENCH.h + .06, BENCH.z - .52], r: 1.35, label: 'Look into the tin', verb: 'Look', touch: 0, act: () => { W.peer(R, [BENCH.x - .10, BENCH.h + .03, BENCH.z - .52], { n: [.5, .86, 0], d: .26, f: 40, up: 0, sec: 6 }); W.sfx('evchink', .5); say(TIN); } });
+  use({ id: 'window', at: [WIN.x + .1, WIN.y, WIN.z], r: 1.5, pri: .1, label: 'Look out', verb: 'Look', touch: 0, act: () => { W.peer(R, [-24, 1.9, WIN.z - .6], { eye: [WIN.x + .17, WIN.y + .01, WIN.z], f: 60, up: 0, sec: 12 }); say(nth('window', [EYE, null])); } });
+
+  /* ---- further in ---- */
+  const posts = [[XP + .02, Z0 + BAY * 3 - POST / 2, 1], [XP + .02, Z0 + BAY * 5 - POST / 2, 1], [XS - .02, Z0 + BAY * 5 - POST / 2 + .1, -1]]; for (const [x, z, s] of posts) use({ id: 'post', at: [x, 1.30, z], r: 1.15, pri: -.1, label: 'Knock on the post', verb: 'Knock', touch: 'knock', when: () => !wave && Math.abs(W.p.yaw - (s > 0 ? PI / 2 : -PI / 2)) % (2 * PI) < 1.1, act: () => { for (const q of [0, .2, .4]) W.later(R, q, () => W.sfx('evrung', .6, { p: .8 })); W.later(R, .55, () => { R.shiver(z, .34, { sec: 2.8 }); say(turn('post', KNOCK)); }); } });
+  let hk = 0, hTo = HO.hook, hoisting = 0; use({ id: 'hoist', pos: () => tw(HO.x, Math.min(1.6, h.hook.position.y - .2), HO.z), r: 1.5, label: 'Pull the chain', verb: 'Pull', touch: 'pull', when: () => hoisting <= 0, act: () => { hTo = hk++ & 1 ? HO.hook : HO.hook + .62; hoisting = 1.5; W.sfx('evchain', .6); W.later(R, .7, () => W.sfx('evchain', .5, { p: hk & 1 ? 1.05 : .95 })); say(turn('hoist', HOIST)); } });
+  A.sat = () => { W.later({ id: R.id }, 0, () => { }); if (!stir.swing) { stir.swing = 1; W.say(null, SWING.first); } }; A.off = () => { W.words?.note?.('ev-swing'); };
+  /* ---- the chain of the hoist: links that vanish into the block ---- */
+  const chain = (() => { const g = new THREE.TorusGeometry(.0115, .0032, LITE ? 3 : 4, LITE ? 5 : 8).scale(.72, 1.35, 1), m = h.hook.children.find(c => c.userData.mat === 'steel')?.material; if (!m) return null; g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 3).fill(.30), 3)); g.setAttribute('lmuv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2).fill(-1), 2)); const n = 190, me = new THREE.InstancedMesh(g, m, n * 2), o = new THREE.Object3D(); me.frustumCulled = false; me.name = 'chain'; R.group.add(me); let last = -1; return y => { const c = W.cam.position; me.visible = Math.abs(c.z - R.frame.z - HO.z) < (LITE ? 6 : 11); if (!me.visible || Math.abs(y - last) < .0005) return; last = y; const p = .0225; for (let i = 0; i < n; i++) { const Y = y + .14 + i * p, v = Y < HO.top + .06 ? 1 : 0; o.position.set(HO.x, Y, HO.z); o.rotation.y = i & 1 ? PI / 2 : 0; o.scale.setScalar(v || .0001); o.updateMatrix(); me.setMatrixAt(i, o.matrix); /* and the loop one pulls */ const u = i / (n - 1), a = (u + (y % p) / p / n) * 2, L_ = HO.top - 1.05, s = a < 1 ? 1 : -1, d = a < 1 ? a * L_ : (2 - a) * L_, bx = HO.x + .09, r = .035; o.position.set(bx, HO.top - .02 - d * .999 - (d > L_ - .03 ? .02 : 0), HO.z + s * r * Math.min(1, (L_ - d) / .06 + .1)); o.rotation.y = i & 1 ? 0 : PI / 2; o.scale.set(1, L_ / n * 2 / p * 1.02, 1); o.updateMatrix(); me.setMatrixAt(n + i, o.matrix); } me.instanceMatrix.needsUpdate = true; }; })();
+
+  const k0 = [0, 0, 0]; let thump = 0, sT = 0, lastT = -9; const beat = t => (E().beat || eng.beat)(t);
+  return (t, dt) => { M.tick(W.cam.position, t, dt); h.air.tick(t, dt, W.cam.position, (W.power?.of?.(R.id) ?? 1) * (h.air.dim ?? 1)); if (!dt) return; /* a photograph */
+    /* up there one is among the lamps, and the eye gets used to it */ { const u = cl((W.cam.position.y - R.frame.y - 1.9) / 1.9); R.expo = 1.12 - .42 * u * u * (3 - 2 * u); }
+    L.tick(dt); A.tick(dt, t); R.table.tick(dt, t); waves(dt); O.tick(dt, t); if ((sT -= dt) < 0 || t - lastT > .6 /* nobody has been in here for a while */) { sT = .5; lastT = t; if (sig() !== was && !R.busy) { R.settle(); R.papers(); } }
+    { const b = beat(t), k = b?.k || k0; let s = 0; for (let i = 0; i < 3; i++) { s += k[i] || 0; if (k[i] > .7 && !(k0[i] > .7) && (thump -= 1) <= 0) { thump = 0; W.sfx('evthump', .16 + .06 * i, { at: tw(-1.2, .5, 4), p: 1 - i * .05 }); } k0[i] = k[i] || 0; } M.u.uEvA.value = calm(W) ? 0 : Math.min(1.6, s) * (.55 + .6 * (E().limp ?? b?.limp ?? 0)); h.hook.rotation.z = .006 * s * Math.sin(t * 7); }
+    if (h.blind) { h.blind[0].visible = !W.show.has('evhome'); h.blind[1].visible = !W.show.has('evengine'); }
+    if (pat > 0) { pat = Math.max(0, pat - dt * 1.4); h.cush.scale.y = 1 - .16 * Math.sin(pat * PI) * pat; } if (hoisting > 0) { hoisting -= dt; h.hook.position.y += cl(hTo - h.hook.position.y, -dt * .5, dt * .5); } chain?.(h.hook.position.y);
+    if ((nT -= dt) < 0) { nT = .12; if (may('number') && W.room === R && !W.sit) look(); else near = null; }
+    /* from one end to the other without another push. One hand at the wall is good for two metres and a half: whatever is pushed at the very beginning is one run-up, and after that it has to go by itself */ if (L.on) { if (L.ridden !== full) { full = L.ridden; const s = L.v < -.05 ? LAD.z1 : LAD.z0; from = Math.abs(L.z - s) < (calm(W) ? 7.4 : 5) ? s : L.z; } if (Math.abs(L.z - from) > LAD.z1 - LAD.z0 - .25 && !stir.full) { stir.full = 1; W.found?.note?.('ev-ladder'); if (R.may('talk')) say(LADDER.full); } } if (A.on && A.high > .20 && !stir.high) { stir.high = 1; W.found?.note?.('ev-swing'); if (R.may('talk')) say(SWING.high); } }; void SACKS; void LANTERN; void Z1; void ZA; void SW; void no;
+}

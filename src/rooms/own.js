@@ -60,6 +60,7 @@ const NOOKS = {
   candle: [5.56, 1.115, CUT.arch(.15, .235), .13, 0xf0c98a, .008], snail: [6.555, 1.225, CUT.round(.20), .15, 0x6f8f4e, .010],
   programme: [4.085, 1.265, CUT.soft(.205, .245, .014), .13, 0xc9a35a, .008], key: [2.765, 1.245, CUT.lock(.128, .245), .11, 0x39477a, .004], // an evening, and a night
   tag: [4.36, .880, CUT.arch(.135, .205), .12, 0x4f7088, .006], // four days' work
+  plate: [5.275, 1.205, CUT.soft(.150, .098, .020), .10, 0x8a5a3a, .006], // from somebody who counts
   cat: [1.62, .105, CUT.arch(.125, .135), .15, 0xbfb39a, .004], // nobody asked for this one either
 };
 const ORDER = Object.keys(NOOKS), LIP = .011;
