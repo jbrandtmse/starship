@@ -68,6 +68,7 @@ f I was going to be a singer. I was good. But I was always looking to see who ha
 .{wait-galley} We went without, in here, a good while. It was a very good while. I have thought of doing it on purpose.
 1x Juno. The bar. I hardly know you, standing up.
 .{birthday} I am still finding plates. One of them was in the piano. It had been washed.
+.{watch} You had the ship all night, I hear. And in the morning you brought your own cup back. That is how one knows.
 # Sund 0 1
 1h Erik. Rigger. See the seam up there? ... No. There isn't one. That was me.
 b You're back. I've done forty more since. Would you like to hear about them?
@@ -272,4 +273,5 @@ f{!did:horse} I should like to tell a joke, some day. A whole one, with people t
 wx I have the bar, at night. When there is a counter between us I can talk to anybody. ... Would you like something? You see?
 .{did:horse} I told it. The horse. They made me tell it twice. It got a laugh in the same place both times.
 wx A man told me about his divorce. I polished one glass the whole time. I think that it helped. It is a very clean glass.
+.{watch} You had the bridge, and I had the bar. I thought of that, at about four. There was a light on at both ends.
 `;

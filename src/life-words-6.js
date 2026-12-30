@@ -22,6 +22,7 @@ bx You again. She's all right. I've got my hand on the wall, look. She's all rig
 .{left} Bit of bother while you were out. We saw to it. You don't have to be at all of them, you know.
 .{heat} You brought her down by ear. I was humming it for you as loud as I could. ... Was I on it? Only I can't always tell, these days.
 .{baton} I hear that you had a whole orchestra, and not one of them answered back. ... No, no. I am not jealous. How were the horns?
+.{watch} She ran sweet as a nut, your night. I’m not saying it was you. I’m saying she knows who’s in the chair.
 # Okkers 1
 1h Don't step there. That's a washer. ... That's also a washer. Okkers.
 b Forty-one. Still forty-one.
@@ -88,6 +89,7 @@ f I sing on the far side. My wife used to sing it. You can't hear it from over h
 .{soup} I get soup at half past four now, and he walks a bit of the round with me. He's out of step. I don't mention it.
 1{seated} Goro. Watch engineer. I'm sitting down. Give me a minute, I'm not used to it.
 .{heat} Three bolts. I heard them ring from right round the far side. One. And then two. ... And I'd stopped walking. I never stop walking.
+.{watch} You were up there and I was down here. I did think of it, round about four. I gave the ceiling a bit of a nod.
 # Iqbal 1 2 3
 1h Sana Iqbal. That's Samara. Say hello to her first. She notices.
 bh Back again? She's opened a vane. She doesn't do that for everybody.

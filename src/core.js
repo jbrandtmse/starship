@@ -13,7 +13,7 @@ export const U = {
   uSky: { value: new THREE.Color() }, uGnd: { value: new THREE.Color() }, uSunDir: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color() }, uFog: { value: new THREE.Vector4(0, 0, 0, 0) }, uFogC: { value: new THREE.Color() }, uFogS: { value: new THREE.Color() }, uWind: { value: new THREE.Vector2(1, .3) },
 };
 /* what one room's materials know about that room */
-export const roomUniforms = () => Object.defineProperty({ uLM: { value: null }, uLA: { value: null }, uV0: { value: null }, uV1: { value: null }, uVa: { value: new THREE.Vector3() }, uVb: { value: new THREE.Vector3(1, 1, 1) }, uBa: { value: new THREE.Vector3(-1e3, -1e3, -1e3) }, uBb: { value: new THREE.Vector3(1e3, 1e3, 1e3) }, uBp: { value: new THREE.Vector3() }, uRk: { value: new THREE.Color(1, 1, 1) }, uRt: { value: new THREE.Vector4(1, 0, 0, 0) }, uRv: { value: new THREE.Vector2(1, 0) } /* how far it has been turned since its reflections were taken (ways.js) */, uRy: { value: 0 }, uRm: { value: 0 }, uRo: { value: 0 }, uAvg: { value: 1 }, uPwr: { value: new THREE.Vector2(1, 0) } /* power: how brightly its lamps and screens burn (ship-light.js) */ }, 'toJSON', { value: () => undefined }); // three copies a material's notes by way of JSON, light maps and all, unless told not to
+export const roomUniforms = () => Object.defineProperty({ uLM: { value: null }, uLA: { value: null }, uV0: { value: null }, uV1: { value: null }, uVa: { value: new THREE.Vector3() }, uVb: { value: new THREE.Vector3(1, 1, 1) }, uBa: { value: new THREE.Vector3(-1e3, -1e3, -1e3) }, uBb: { value: new THREE.Vector3(1e3, 1e3, 1e3) }, uBp: { value: new THREE.Vector3() }, uRk: { value: new THREE.Color(1, 1, 1) }, uRt: { value: new THREE.Vector4(1, 0, 0, 0) }, uRv: { value: new THREE.Vector2(1, 0) } /* how far it has been turned since its reflections were taken (ways.js) */, uRy: { value: 0 }, uRm: { value: 0 }, uRo: { value: 0 }, uAvg: { value: 1 }, uPwr: { value: new THREE.Vector2(1, 0) } /* power: how brightly its lamps and screens burn (ship-light.js) */, uDw: { value: 0 } /* 1: the sun itself comes in at its windows (night-light.js) */ }, 'toJSON', { value: () => undefined }); // three copies a material's notes by way of JSON, light maps and all, unless told not to
 export const VOID = roomUniforms();
 THREE.Material.prototype.onBeforeCompile = function (s) { Object.assign(s.uniforms, U, this.userData.room || VOID); };
 let pid = 0;
@@ -198,7 +198,7 @@ C.lights_fragment_maps = /* glsl */`
 `;
 // reflections bend to the walls of the room they were taken in
 C.envmap_physical_pars_fragment = `
-uniform sampler2D uLM, uLA; uniform highp sampler3D uV0, uV1; uniform vec3 uVa, uVb, uBa, uBb, uBp, uRk; uniform vec4 uRt; uniform vec2 uPwr, uRv; uniform float uRm, uRo, uAvg, uRy;
+uniform sampler2D uLM, uLA; uniform highp sampler3D uV0, uV1; uniform vec3 uVa, uVb, uBa, uBb, uBp, uRk; uniform vec4 uRt; uniform vec2 uPwr, uRv; uniform float uRm, uRo, uAvg, uRy, uDw;
 vec3 scW;
 vec3 scL(vec3 p){ p -= vec3(uRt.z, uRy, uRt.w); return vec3(p.x * uRt.x - p.z * uRt.y, p.y, p.x * uRt.y + p.z * uRt.x); } // into the room's own frame
 vec3 scLd(vec3 d){ return vec3(d.x * uRt.x - d.z * uRt.y, d.y, d.x * uRt.y + d.z * uRt.x); }
@@ -213,7 +213,7 @@ vec3 scW0 = scW, scN0 = scN, scF0 = scFN; if (uRo < .5) { scW = (uCar * vec4(scW
 #else
 const float uCs = 0.;
 #endif
-vec3 scAlb = diffuseColor`], ['float up = smoothstep(.2, .7, scFN.y);', 'float up = smoothstep(.2, .7, scFN.y) * (1. - uCs);'], ['if (uRo > .5) { directLight.direction', 'if (uRo > .5 || uCs > .5) { directLight.direction'], ['#ifdef RE_Direct\nfor (int i', `#ifdef SC_CARRY
+vec3 scAlb = diffuseColor`], ['float up = smoothstep(.2, .7, scFN.y);', 'float up = smoothstep(.2, .7, scFN.y) * (1. - uCs);'], ['if (uRo > .5) { directLight.direction', 'if (uRo > .5 || uCs > .5 || uDw > .5) { directLight.direction'], ['#ifdef RE_Direct\nfor (int i', `#ifdef SC_CARRY
 scW = scW0; scN = scN0; scFN = scF0; if (uRo < .5 && uCs > .5) scE += (mix(uGnd, uSky, scN.y * .5 + .5) * uCe) * PI;
 #endif
 #ifdef RE_Direct

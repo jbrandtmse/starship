@@ -74,6 +74,7 @@ f Eleven ports, and nobody ever waiting on the quay. It is a funny thing to be l
 .{baton} You waved a stick, and twenty of them did as they were told? I once tried that with a bank.
 .{garden} If I ever do escape, it will be by snail. Nobody gives chase. They would feel silly.
 .{birthday} They sent me a slice. With a fork. A whole fork, for a man in prison. I was very touched about the fork.
+.{watch} I am told that you had the keys to the whole place for a night. And you did not come and let me out. Thank you. I should not have known what to wear.
 # Teixeira 0 1 2 3
 1 Teixeira. Security. You may relax. It is the people who relax before I say so who interest me.
 b Anything to declare? ... I am joking. That is what it looks like.
@@ -95,6 +96,7 @@ f He loses to me one day in five, so that I shall not be discouraged. I have nev
 .{train} A train that is never late, and never arrives. I have asked people to step aside for less.
 .{baton} An empty theatre, and somebody clapped. ... I have not opened a file. I have only sharpened the pencil.
 .{garden} That snail has a saddle, a blanket and no papers. I let it go. It took a while.
+.{watch} One night, one visitor, one bridge. Nothing is missing. I counted twice. Then I found that I had only been enjoying the counting.
 # Eriksen
 1 Rolf. It is Officer Eriksen if anything is wrong. Nothing is wrong. So, Rolf.
 b You said please, last time. I wrote home about it.

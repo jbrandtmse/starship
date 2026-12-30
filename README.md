@@ -6,7 +6,7 @@ The ship is an original design: her hull, rooms, uniforms, markings, console gra
 
 ## Run it
 
-**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 22 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
+**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 23 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
 
 Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-contained file: nothing to install, and it works offline. It has been tested in Chrome on a Mac and on Android, and in Safari on simulated iPhones, but not yet on a real iPhone or iPad, or in Firefox.
 
@@ -71,6 +71,22 @@ If you would rather not wait for the evening, lie down on the bed in your own ca
 ### A birthday
 
 Now and then somebody aboard has one, and does not want it known. Everybody knows. You may be asked to keep them out of The Long View for five minutes, until the banner is up: talk to them, have them show you something, or take them along to Elsewhere. Then bring them. It does no harm to say no, and if they get there too early, that is a good ending too. The first comes within your first hour or so; add `?birthday` to the address (or `?birthday=Tanaka`) and somebody will ask you after half a minute.
+
+### The crew's own concert
+
+Once you have brought a piece to its end in the Small Theatre, word gets round. One evening somebody asks, rather shyly, whether you would do the same for them. They have instruments. In lockers.
+
+So the crew come to the theatre with what they have: the captain's cello, a tin whistle, a mouth organ (its owner is let out of the brig for the evening), two spoons that are really evidence, a concertina whose player can only play it walking, a rack of coolant pipes and a pair of bats, glasses tuned with water, a big drum with somebody asleep beside it. The theatre's own instruments have given up their chairs for the night and sit in the stalls to listen, next to the caretaker, who has never heard a performance.
+
+You conduct three pieces written for these people and no others. It works as it does with the empty orchestra: a beat is Space, a tap or a stroke of the hand. But they are people. They are early, or late, they lose the place and look for you: look at them, and beat. In the second piece, turn round to the stalls once. It comes back every two or three weeks of the ship's; add `?concert` to the address to be asked half a minute in.
+
+### The night watch
+
+Lt. Ueda has had the bridge for forty nights in a row and has been ordered to have one off. The captain may ask you to sit in the chair instead, from ten until six. Nothing goes wrong. It is a night in which nothing goes wrong, somebody has to be there for it, and tonight it is you.
+
+Sit and let an hour go by, and watch the planet turn. Now and then somebody wants something: one side of a wall is cold and the other is hot, there is one bag of raisins, a lamp is on where no lamp should be. There are no wrong answers. You may get up and go and see, and Ensign Saab minds the chair. A little after three there is a light outside, a long way off, and an old brass lamp under a cloth to answer it with: short and long, as you like. At ten past four, look a little low. And at breakfast everybody knows exactly what you did.
+
+Every night you have had stays in the night book beside the chair. Ask the captain for another whenever you like; add `?nightwatch` to the address to be asked half a minute in.
 
 ### The ship's cat
 
@@ -203,7 +219,7 @@ node tools/shoot.mjs --timeout 90 --page 'uss-claude.html?debug' --out .cache/x 
 
 `fly.js` flies the shuttle everywhere and back and checks how she looks while she does it, `dive.js` takes the submersible down, leaves her in every way there is, and throws her at every rock in the lake, `story.js` plays the story from beginning to end, and `airlock.js` presses everything in the airlock in every order it can think of and checks that both doors are never open together and nobody gets out without a suit. `eva.js` goes for a spacewalk, mends the thing that is broken, and then presses anything for as long as you like (`window.MIN`), checking that the camera never goes through the hull and that there is always a way home. `keep.js` gets every keepsake in the cabin by doing the thing it comes from, and then checks that it is given once, and is still there after the page has been closed; it is in parts, listed at the top of the file. `mind.js` spends a long time with the cat, and `stare.js` has her push everything aboard that can be pushed. `lift.js` rides the lift from every deck. `float.js` (open the page with `&keep`) turns the gravity off and swims about at random in every room, and `loose.js` checks that everything that got up goes back to where it was. `face.js` checks that everyone turns to you when you talk to them, `seen.js` that everything you can do changes something you can see, `edges.js` (open the page with `&keep` as well) looks for drops without a rail, and `walls.js` (also with `&keep`) pushes you against everything there is and checks that you never see through it.
 
-`train.js`, `garden.js` and `theatre.js` do everything there is to do in those three programmes, and come and go at every moment of it; `party.js` plays birthdays, well, badly and not at all. The programmes of Elsewhere are only made when somebody asks for them; `?debug` loads them all at the start, `?debug&lazy` as a visitor gets them, and `cold.js` measures how long a first-time visitor waits.
+`train.js`, `garden.js` and `theatre.js` do everything there is to do in those three programmes, and come and go at every moment of it; `party.js` plays birthdays, well, badly and not at all. `concert.js` plays whole evenings of the crew's concert and leaves at every moment of them, `band.js` measures the music without the ship (its head says how), `nightwatch.js` sits through whole nights with every answer to everything, and `night.js` checks that sky and light are afterwards exactly as they were. The programmes of Elsewhere are only made when somebody asks for them; `?debug` loads them all at the start, `?debug&lazy` as a visitor gets them, and `cold.js` measures how long a first-time visitor waits.
 
 `uses.js`, `doors.js` and `walls.js` are the slow ones. Do part of the job with `_o='window.ONLY=["lounge","brig"]; return 1'` (rooms, for `uses.js`) or `_o='window.PART=[0,3]; return 1'` (a third of the doors, for `doors.js`) before the test, and give each part its own browser with `SHOOT_PORT=9334` and so on. `_f="$(cat test/fast.js)"` before `dive.js`, `fly.js`, `story.js`, `mind.js`, `stare.js`, `lift.js`, `doors.js` or `walk.js` skips the drawing, which makes them several times as fast. `node tools/shoot.mjs --quit` closes the browser.
 

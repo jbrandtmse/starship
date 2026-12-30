@@ -24,6 +24,7 @@ f{poem} I do not sleep much. Somebody has to make the four o'clock. ... You have
 f{!found-medal} There was a medal. I cannot find it. I have been careful not to look very hard.
 .{found-medal} Somebody has put it back on my desk. ... Well. Then I shall have to think of a better place to lose it.
 .{birthday} I was told that the lounge would be dark for a while, and that I had not been told. I signed for it.
+.{watch} I had a night off as well, you know. I had forgotten what one does with it. One lies there and listens to somebody else being responsible.
 # Okafor 0 1 2
 1h Okafor. I have the watch. Nobody has dropped it yet.
 b Back again. I shall put you down as “recurring”.
@@ -45,6 +46,7 @@ f I wanted to be a librarian. They asked, do you like order and silence? I said 
 
 1x Okafor. Officer of the watch. Not just now. Just now I am a man with a tray.
 .{left} We mended that one by ourselves. You were elsewhere. I have put: “elsewhere, and quite right too”.
+.{watch} You had the watch. I have looked at the page. There is a duck on it. I have been an officer for twenty years, and nobody ever told me that one could.
 # Tanaka 0 1 2
 1 Hello. Helm. I drive. Mostly that means keeping my hands still, which is harder.
 b You missed two sunrises. I can describe them. Orange, and then orange again, but later.
@@ -63,6 +65,7 @@ f I came aboard with a paper aeroplane in my kit. It has looped this bridge twic
 .{poem.a} There is a poem over the urn in the lounge, and I am in it. “Tuesday, Tanaka.” I stood next to it for quite a while.
 
 .{drill} I love a drill. Everybody looks so important, and nobody is cross.
+.{watch} You sat behind the helm all night, and nobody made you go left? ... I would have asked to go left. Just once.
 # Petrova 0 1
 1 Petrova. Navigation. You are at zero-nine-zero from my left elbow. Do not touch the elbow.
 bh From the lift it is forty steps. You took fifty. Good. Somebody ought to dawdle.
@@ -80,7 +83,7 @@ f On a bad day I put the long glass on the duck. It has no idea. It simply goes 
 .{land} You came down four metres left of the middle. I only mention it because Jonah's is nine.
 .{wave} There was somebody on the hull, waving. I worked it out, and waved back at where you would be by then.
 .{star} “That One.” I have had to enter it in the almanac, between Thalia and Thule. It looks very well there.
-
+.{watch} You saw it from the bridge. At ten past four. Then there are two of us now.
 # Silva 0 1
 1 Hello. ... Sorry. I was waiting for the rest of you. One hears people before they come round the door.
 b I knew it was you. You put your left foot down as if you meant it.
@@ -99,7 +102,7 @@ f My mother does not write. She puts the kettle by the microphone and lets it bo
 .{letter} Ensign Reed has sent another one. I had to put it down halfway.
 .{lit-lift} There was a boy in the lift, singing, on my channel. Then you gave him his light back, and he stopped. I was glad for him. He had just got to the good part.
 .{helped} When it all went wrong, everybody spoke at once, and then they all stopped, and it was because you had started.
-
+.{watch} I came on at six, and the band was still warm. Somebody had been listening, and had not said anything into it. One can tell.
 # Nakamura 0 1 2
 1 Nakamura. I speak for Engineering up here, and for the bridge down there. Nobody has ever been pleased with me twice in a day.
 b You are back. I am not saying that I am glad. I am saying that I moved my tea.
@@ -137,6 +140,7 @@ f I write home about you. My mother asks, does your person still blink? I write:
 .{link} There is a light along the edge of the ship. I have changed words. Tonight I am only looking.
 
 1x I am Torvi Aln. I have watched you since the door. I am not on duty. I could not help it.
+.{watch} You sat up so that they could lie down. We have a word for that. It is also our word for “roof”.
 # Ruun 0 1 2
 1 Good day. I am Ruun. You are a new kind of weather. Welcome.
 b Ah. You have blown in again.

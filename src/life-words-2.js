@@ -21,6 +21,7 @@ f Nobody aboard ever looks after me. Once, when I was ill, the captain watered t
 .{cat-off} She has gone from the bed to the top of the cupboard. What did you do? ... No, not to me. Go and say it to her.
 .{train} Somebody on that train has been knitting since before it existed. ... No. One does not ask when it will be finished.
 .{baton} I hear that you have conducted. In those sleeves? ... Next time you come to me first.
+.{watch} I had put out a cup for you, for afterwards. You had fallen asleep, or you had not come home. Either way it has been washed.
 # Haddad 1 2
 1h Mind your feet. Nothing is finished, but all of it is in order. Noor. Hello.
 bh It has come down twice since you were here. I am calling that two landings.
@@ -200,6 +201,7 @@ a{=found-socks} You were away. Nothing has got lost at all. I hardly knew what t
 z{=found-socks} Grey ... both ... mm ...
 o{=found-socks} I have stopped the knitting. I was never any good. I have kept the hat.
 .{garden} There is a paper clip in there that one can sit on. I counted it. I could not help myself.
+.{watch} You had the thermostat. The real one. ... I shall not ask. Everybody has asked me what you did, and I have told them all something different.
 # Lind 0 1 2
 1 Lind. The other doctor. Dr. Rao has the interesting ones. I have the ones who walk past.
 b You have got a better colour. I was only saying to Doris that you had looked a bit grey.

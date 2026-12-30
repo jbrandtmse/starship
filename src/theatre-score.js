@@ -112,9 +112,9 @@ export const PIECES = [waltz, slow, march];
 /* ---------------------------------------------------------------- reading it */
 const TOK = /^(\(*)(-|_|\[[^\]]+\]|[A-G][#b]*\d)(?::([\d.]+))?(['^=~]*)(\)*)$/;
 /* one part to a row of notes: { at, l (beats), m: [midi], v, art: 0 long, 1 short, 2 plucked; leg: goes over into the next; into: slid into; acc } */
-const read = (str, n, bars, who, sec) => { const out = [], B = str.split('|'); let l = 1, slur = 0, last = null, prev = ''; if (B.length !== bars) throw new Error(`${sec} ${who}: ${B.length} bars, not ${bars}`);
+export const read = (str, n, bars, who, sec) => { const out = [], B = str.split('|'); let l = 1, slur = 0, last = null, prev = ''; if (B.length !== bars) throw new Error(`${sec} ${who}: ${B.length} bars, not ${bars}`);
   B.forEach((b, i) => { b = b.trim(); if (b === '%') b = prev; prev = b; if (b === '.') { last = null; return; } let at = 0; for (const w of b.split(/\s+/)) { const t = TOK.exec(w); if (!t) throw new Error(`${sec} ${who} bar ${i + 1}: what is '${w}'?`); if (t[3]) l = +t[3]; slur += t[1].length; const beat = i * n + at; if (t[2] === '_') { if (last) last.l += l; else if (at === 0 && i === 0) out.push(last = { at: beat, l, m: [], on: 1 }); } else if (t[2] === '-') last = null; else { const f = t[4]; last = { at: beat, l, m: (t[2][0] === '[' ? t[2].slice(1, -1).split(',') : [t[2]]).map(midi), art: f.includes('=') ? 2 : f.includes("'") ? 1 : 0, acc: f.includes('^') ? 1 : 0, into: f.includes('~') ? 1 : 0, leg: 0 }; out.push(last); } slur = Math.max(0, slur - t[5].length); if (last && t[2] !== '-') last.leg = slur > 0 ? 1 : 0; at += l; } if (Math.abs(at - n) > .02) throw new Error(`${sec} ${who} bar ${i + 1}: ${at} beats, not ${n}`); }); return out; };
-const level = (d, b) => { for (let i = 1; i < d.length; i++) if (b < d[i][0]) { const [a, u] = d[i - 1], [c, v] = d[i]; return u + (v - u) * Math.max(0, (b - a) / (c - a)); } return d.at(-1)[1]; };
+export const level = (d, b) => { for (let i = 1; i < d.length; i++) if (b < d[i][0]) { const [a, u] = d[i - 1], [c, v] = d[i]; return u + (v - u) * Math.max(0, (b - a) / (c - a)); } return d.at(-1)[1]; };
 /* a whole piece: every note of every part in one row, in the order in which they begin */
 const done = new Map();
 export function score(p) {

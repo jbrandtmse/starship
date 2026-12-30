@@ -12,20 +12,20 @@ const CUT = /* glsl */`uniform float uCut; uniform vec4 uCutF[2], uCutB[2];
 bool cutAway(vec3 p){ if (uCut < .5 || p.y < -.7 || p.y > 4.75) return false; if (length(p.xz - vec2(0., 56.)) < 57.9 && p.y < 2.7) return true; { vec2 d = p.xz - vec2(0., -10.38), q = pow(abs(d) / vec2(8.8, 8.4), vec2(2.35)); float k = pow(q.x + q.y, 1. / 2.35), r = length(d), R = r / max(k, 1e-3); if (k < .985 && p.y < 2.95 + 1.55 * pow(sin(clamp((R - r) / (R - 1.15), 0., 1.) * 1.5708), .85) + .14) return true; } if (p.y > 3.3) return false; // the bridge, up to its own ceiling
   for (int i = 0; i < 2; i++) { vec4 f = uCutF[i], b = uCutB[i]; vec2 q = p.xz - f.xy; q = vec2(q.x * f.z - q.y * f.w, q.x * f.w + q.y * f.z); if (q.x > b.x && q.x < b.y && q.y > b.z && q.y < b.w) return true; } return false; }`;
 export const LK = { // shared by every material out here
-  tEnv: { value: null }, tSky: { value: null }, tSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShT: { value: new THREE.Vector2() }, uSunD: SPACE.uSunD, uSunC: { value: new THREE.Color(3.95, 3.66, 3.25) }, uCut: { value: 0 }, uCutF: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uCutB: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uDrive: { value: 1 }, tName: { value: null }, uFl: { value: [] }, uFc: { value: [] }, uPxA: { value: .001 }, uNear: { value: 0 }, uBw: { value: 2048 }, uOff: { value: new THREE.Vector3() }, uClip: { value: 1e4 }, uAmb: { value: new THREE.Vector4(.05, .06, .08, .9) }, // from a room inside, the hull may stand a little to one side of its true place, and stop short
+  tEnv: { value: null }, tSky: { value: null }, tSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShT: { value: new THREE.Vector2() }, uSunD: SPACE.uSunD, uSunC: { value: new THREE.Color(3.95, 3.66, 3.25) }, uCut: { value: 0 }, uCutF: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uCutB: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uDrive: { value: 1 }, tName: { value: null }, uFl: { value: [] }, uFc: { value: [] }, uPxA: { value: .001 }, uNear: { value: 0 }, uBw: { value: 2048 }, uOff: { value: new THREE.Vector3() }, uClip: { value: 1e4 }, uAmb: { value: new THREE.Vector4(.05, .06, .08, .9) }, uAmK: { value: new THREE.Color(1, 1, 1) } /* what is left, on a night watch, of the light that was gathered by day (night-light.js) */, // from a room inside, the hull may stand a little to one side of its true place, and stop short
 };
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 /* ------------------------------------------------ GLSL shared by hull, windows and petals */
 const CAMD = { CAM: '(cameraPosition - uOff)' };
 export const LIT = /* glsl */`
-uniform vec3 uOff;
+uniform vec3 uOff, uAmK;
 uniform samplerCube tEnv; uniform highp sampler2DShadow tSh; uniform mat4 uShM; uniform vec2 uShT; uniform vec3 uSunD, uSunC; uniform float uDrive;
 const float PI_ = 3.14159265;
 float sunAt(vec3 p, vec3 n){ // the filter leans with the surface, so a wide kernel does not shade the plate it lies on
   vec3 q = (uShM * vec4(p + n * .05, 1.)).xyz; if (any(greaterThan(abs(q - .5), vec3(.5)))) return 1.; vec3 r0 = vec3(uShM[0][0], uShM[1][0], uShM[2][0]), r1 = vec3(uShM[0][1], uShM[1][1], uShM[2][1]), r2 = vec3(uShM[0][2], uShM[1][2], uShM[2][2]); float nz = min(dot(n, r2) / dot(r2, r2), -.12 / length(r2)); vec2 sl = -vec2(dot(n, r0) / dot(r0, r0), dot(n, r1) / dot(r1, r1)) / nz, e = uShT; float bi = dot(abs(sl), e) * .75 + .00006, s = 0.;
   for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { float w = (2. - abs(float(x))) * (2. - abs(float(y))); vec2 o = vec2(x, y) * e; s += w * texture(tSh, vec3(q.xy + o, q.z + dot(o, sl) - bi)); } return s / 16.; }
-vec3 envAt(vec3 r, float ro){ return textureLod(tEnv, r, ro * 5.2).rgb; }
+vec3 envAt(vec3 r, float ro){ return textureLod(tEnv, r, ro * 5.2).rgb * uAmK; }
 // the surface under sun, planet, ring and the drive's own light
 vec3 lit(vec3 p, vec3 n, vec3 gn, vec3 v, vec3 alb, float ro, float me, vec4 sky, float occ, float sh){
   float nl = max(dot(n, uSunD), 0.), nv = max(dot(n, v), .001); vec3 h = normalize(uSunD + v); float nh = max(dot(n, h), 0.), vh = max(dot(v, h), 0.), a = ro * ro, a2 = a * a; vec3 f0 = mix(vec3(.045), alb, me), dif = alb * (1. - me);
@@ -51,13 +51,13 @@ vec3 room(vec2 uv, vec3 sz, vec3 rd, float h, float tall){
 
 /* ------------------------------------------------ hull */
 const HV = /* glsl */`
-uniform vec3 uOff; attribute vec4 aT; attribute vec4 aM; attribute vec2 aQ; uniform highp sampler2D tSky; uniform float uBw; varying vec3 vP, vN; varying vec4 vT, vB; varying vec2 vQ_; flat varying vec4 vM;
+uniform vec3 uOff, uAmK; attribute vec4 aT; attribute vec4 aM; attribute vec2 aQ; uniform highp sampler2D tSky; uniform float uBw; varying vec3 vP, vN; varying vec4 vT, vB; varying vec2 vQ_; flat varying vec4 vM;
 #ifdef MOVE
 uniform vec4 uAmb;
 #endif
-void main(){ vP = position; vN = normal; vT = aT; vM = aM; vQ_ = aQ; ivec2 q = ivec2(gl_VertexID % int(uBw), gl_VertexID / int(uBw)); vB = texelFetch(tSky, q, 0);
+void main(){ vP = position; vN = normal; vT = aT; vM = aM; vQ_ = aQ; ivec2 q = ivec2(gl_VertexID % int(uBw), gl_VertexID / int(uBw)); vB = texelFetch(tSky, q, 0); vB.rgb *= uAmK;
 #ifdef MOVE
- vP = (modelMatrix * vec4(position, 1.)).xyz; vN = mat3(modelMatrix) * normal; vB = uAmb;
+ vP = (modelMatrix * vec4(position, 1.)).xyz; vN = mat3(modelMatrix) * normal; vB = uAmb; vB.rgb *= uAmK;
 #endif
  gl_Position = projectionMatrix * viewMatrix * vec4(vP + uOff, 1.); }`;
 const HF = /* glsl */`
@@ -176,6 +176,7 @@ export class Gather {
   }
   aim(d, m) { // an orthographic camera looking along -d that just holds the ship, its long side along the picture
     const c = this.cam, z = d.clone().normalize(), x = V3(0, 0, 1).addScaledVector(z, -z.z); if (x.length() < .05) x.set(1, 0, 0); x.normalize(); const y = V3().crossVectors(z, x), b = this.box, lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = 0; i < 8; i++) { const p = V3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z); [x, y, z].forEach((a, k) => { const v = p.dot(a); lo[k] = Math.min(lo[k], v); hi[k] = Math.max(hi[k], v); }); } const mid = [0, 1].map(k => (lo[k] + hi[k]) / 2), far = hi[2] + 2; c.matrix.makeBasis(x, y, z).setPosition(x.clone().multiplyScalar(mid[0]).addScaledVector(y, mid[1]).addScaledVector(z, far)); c.left = -(c.right = (hi[0] - lo[0]) / 2 + 1); c.bottom = -(c.top = (hi[1] - lo[1]) / 2 + 1); c.near = 1; c.far = far - lo[2] + 2; c.updateProjectionMatrix(); c.updateMatrixWorld(true); c.matrixWorldInverse.copy(c.matrixWorld).invert(); return m.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse); }
+  shade(geo) { /* only where the sun falls, and only on what can be seen from in here: the sun is going round (night-out.js) */ const r = this.r, rt = r.getRenderTarget(), ac = r.autoClear, g = this.mesh.geometry; r.autoClear = true; this.mesh.geometry = geo || g; this.aim(SPACE.uSunD.value, LK.uShM.value); r.setRenderTarget(this.sun); r.clear(); r.render(this.sc, this.cam); this.mesh.geometry = g; r.autoClear = ac; r.setRenderTarget(rt); }
   run(sky) { // sky: the mesh from sky.js
     const r = this.r, rt0 = r.getRenderTarget(), ac = r.autoClear, cc0 = r.getClearColor(new THREE.Color()).clone(), ca0 = r.getClearAlpha(), h0 = U.uHdr.value, s0 = SPACE.uStarK.value, j0 = SPACE.uJump.value, k0 = SPACE.uPk.value; r.autoClear = true; U.uHdr.value = 0; SPACE.uStarK.value = 0; SPACE.uJump.value = 0; SPACE.uPk.value = 1; if (SPACE.uSunK) SPACE.uSunK.value = 0;
     { const s = new THREE.Scene(), p = sky.parent, v = sky.visible; s.add(sky); sky.visible = true; const cc = new THREE.CubeCamera(.1, 10, this.env); cc.update(r, s); p?.add(sky); sky.visible = v; } U.uHdr.value = h0; SPACE.uStarK.value = s0; SPACE.uJump.value = j0; SPACE.uPk.value = k0; if (SPACE.uSunK) SPACE.uSunK.value = 1;

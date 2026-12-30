@@ -4,6 +4,7 @@ import { buildScreens } from './screens.js';
 import { Kit, flat, packCharts } from './kit.js';
 import { LIST, BYID } from './rooms/index.js';
 import { slotFrame, SLOT } from './deck.js';
+export { SHAPE } from './rooms/bridge.js'; /* tools/night.mjs */
 import { spread } from './air.js';
 export const ids = () => LIST.filter(r => !r.nobake).map(r => r.id);
 /* its shadow on the floor, as a picture in its own frame: for each spot of it, which place in the light map that is */
