@@ -6,7 +6,7 @@ The ship is an original design: her hull, rooms, uniforms, markings, console gra
 
 ## Run it
 
-**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 25 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
+**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 26 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
 
 Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-contained file: nothing to install, and it works offline. It has been tested in Chrome on a Mac and on Android, and in Safari on simulated iPhones, but not yet on a real iPhone or iPad, or in Firefox.
 
@@ -131,6 +131,26 @@ There is something to be done in each of them, in nearly any order, and for whoe
 She is really out there. Fly round her in the shuttle, or look for her on a walk outside. And if you order the drive engaged while she lies alongside, we move and she does not, and she has to come after us.
 
 She comes by herself once you have had a night watch, or have been about the ship for a while, and again every ten days or so. To send for her, ask from the captain's chair ("Ask whether anybody is about"); or add `?freighter` to the address, or `?freighter=here` if you are the one in a hurry.
+
+### To Low Harbour
+
+When the lamp has been lit in her top window, the day alongside is over, and you can go home. Or you can look into the eighth bunk. They have moved the wool out of it.
+
+The *Eventually* goes on to Low Harbour in the morning. It takes her three days: potatoes, the post, and a day on which you have the wheel. Low Harbour is a town round a lake in a crater, on a small moon, with a very large and very slow world hanging over the roofs. Years ago they built a Hall for all nine thousand of them, with a small brass mark on the floor for everyone, and forgot the chairs. They have been standing ever since, politely, and they have become extremely good at leaning.
+
+| | |
+| --- | --- |
+| Day one | You wake up in the bunk, and your name is on the slate. Something is done with your hands. In the evening our own ship is one of the stars, and Emrys knows which |
+| Day two | Nothing happens. Then there is the post: a buoy in the middle of nowhere, with a bag on it, and a pole with a hook |
+| Day three | You bring her in. Down through the lid of air, on to the water, across the lake, very slowly |
+| Ashore | A quay with rails, a bakery, a barber's for people who stand, a school of leaning. Everything is a hand's breadth higher than you expect |
+| Nine thousand chairs | Up the hill, from hand to hand, all evening. Two of the hands are yours |
+| The Hall | Everybody stands beside a chair, and nobody wants to be the first. You have a place: number 3,206, in row 14 |
+| The harbour at night | A whole town that has found out what sitting is, and tries it on everything: the stair, the walls, the edge of the quay. Stay as long as you like. Look up now and then |
+
+Nothing can go wrong. If you do nothing at all, somebody else does it, and tells you about it. Allow three quarters of an hour for the whole of it, or do it in pieces: Chief Bram will fetch you home from anywhere (B, or ask on her doormat), puts you back where you were, and if you close the page on the way it goes on from there.
+
+To begin with the journey, add `?harbour` to the address; with `?harbour=port` you are at the quay.
 
 ### The ship's cat
 

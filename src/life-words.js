@@ -14,4 +14,5 @@ import five from './life-words-5.js';
 import six from './life-words-6.js';
 import { WORK_CREW } from './work-words.js';
 import { CREW as EV_CREW } from './ev-folk-words.js';
-export const PEOPLE = [none, one, two, three, four, five, six, WORK_CREW, EV_CREW].join('');
+import { CREW as LOW_CREW } from './lo-folk-home.js';
+export const PEOPLE = [none, one, two, three, four, five, six, WORK_CREW, EV_CREW, LOW_CREW].join('');

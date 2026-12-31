@@ -1,6 +1,6 @@
 // The Eventually, near: all that has been bolted, welded, tied and hung onto a lattice in a very long time, at her real size. night-ship.js is the same ship from three kilometres away: whoever changes her here should have a look there.
 //   buildHer()     a generator: one large piece at a time. Gives { P, N, T, K, I, nv, parts, lamps, glows, jets, spots }
-//                  parts: where the triangles of each piece lie in I: [first, how many]. 'house', 'hold', 'engine' are the walls round her three rooms, and are left away by whoever sits inside them; 'rest' is everything else
+//                  parts: where the triangles of each piece lie in I: [first, how many]. 'house', 'hold', 'engine' are the walls round her three rooms, and are left away by whoever sits inside them; 'door' is the leaf of the side door; 'rest' is everything else
 // Metres, in the frame of her kitchen (ev-place.js, HOME): x starboard, y up from the kitchen floor, z aft. We lie on her port side, -x.
 // From forward: a cottage of two storeys with a cellar and a water tank under it, on the end of a lattice; the hold, which is six containers that somebody has welded into one; what would not go in on top of that, with a gap where something has been
 // delivered; three drums below; the engine house; two fins that do not match; three bells. No two parts of her are the same age.
@@ -89,7 +89,7 @@ export function* buildHer() {
   pane(P_, KITCHENW, STEAM, [-1, 0, 0], -.03, { seed: 40, tone: 1 }); for (const [i, f] of FRONT.entries()) pane(F_, f, STEAM, [0, 0, -1], -.03, { seed: 60 + i * 23, tone: 0 }); at([X + .07, PORTHOLE[1], PORTHOLE[0]], () => { M.torus(PORTHOLE[2] + .04, .045, 0, 0, 0, STEEL, { tone: C.brass, seg: 24 }); M.cyl(PORTHOLE[2] + .01, .02, 0, 0, 0, STEAM, { tone: 1, seg: 22, seed: 90 }); bolts([0, .02, 0], [1, 0, 0], [0, 0, 1], 8, PORTHOLE[2] + .10); }, [0, 0, -1], [1, 0, 0], [0, -1, 0]);
   glow([-X - .7, 1.5, -4.36], [1.4, .9, .42], 3.0, .5, 1); glow([-X - .9, 4.3, -7.4], [2.9, 1.85, .85], 5.2, .3, 1); glow([0, 4.3, Z0 - .9], [1.6, 1.0, .5], 4, .4, 1);
   /* the door that opens on nothing, with a lamp over it, and somewhere to wipe one's feet */
-  { const d = DOOR; box(-X - .05, d[2], d[0] + .05, -X + .03, d[3] - .04, d[1] - .05, WOOD, { tone: C.moss, tw: .24, th: 2.1, b: .02 }); window_(P_, d, [], { w: .12 }); port([-X - .06, 1.55, (d[0] + d[1]) / 2], () => { M.torus(.19, .035, 0, .0, 0, STEEL, { tone: C.brass, seg: 18 }); M.cyl(.185, .015, 0, 0, 0, STEAM, { tone: 1, seg: 18, seed: 7 }); }); at([-X - .12, .98, d[1] - .2], () => M.dome(.05, 0, 0, 0, STEEL, { tone: C.brass, seg: 8, n: 3 }), [0, 0, 1], [-1, 0, 0], [0, -1, 0]); }
+  { const d = DOOR; part('door') /* the leaf: when she has come into Low Harbour it is a real one, and this is left away (lo-sea-door.js) */; box(-X - .05, d[2], d[0] + .05, -X + .03, d[3] - .04, d[1] - .05, WOOD, { tone: C.moss, tw: .24, th: 2.1, b: .02 }); port([-X - .06, 1.55, (d[0] + d[1]) / 2], () => { M.torus(.19, .035, 0, .0, 0, STEEL, { tone: C.brass, seg: 18 }); M.cyl(.185, .015, 0, 0, 0, STEAM, { tone: 1, seg: 18, seed: 7 }); }); at([-X - .12, .98, d[1] - .2], () => M.dome(.05, 0, 0, 0, STEEL, { tone: C.brass, seg: 8, n: 3 }), [0, 0, 1], [-1, 0, 0], [0, -1, 0]); part('house'); window_(P_, d, [], { w: .12 }); }
   part('rest');
   { const zc = (DOOR[0] + DOOR[1]) / 2; box(-X - .98, -.17, zc - .68, -X + .02, -.07, zc + .68, WOOD, { tone: C.wood, tw: 1, th: .2, b: .015 }); box(-X - .82, -.07, zc - .46, -X - .20, -.035, zc + .46, CLOTH, { tone: C.straw, tw: 9, b: .008, fl: 6 }); for (const s of [-1, 1]) tube([[-X - .92, -.16, zc + s * .6], [-X - .05, -1.0, zc + s * .6]], .035, STEEL, { tone: C.zinc, seg: 5 }); spots.mat = [-X - .51, -.034, zc];
     /* one pair of boots */ for (const s of [-1, 1]) at([-X - .52, -.035, zc + .60 + s * .10 - .05], () => { M.box(.26, .10, .10, -.02, 0, 0, ROPE, { tone: C.oxide, b: .03 }); M.cyl(.062, .30, .07, .04, 0, ROPE, { tone: C.oxide, seg: 9 }); });
@@ -194,6 +194,6 @@ export function* buildHer() {
   part('');
 
   /* the pieces in order, each of them all together */
-  const I = new Uint32Array(M.ni), at_ = {}; let k = 0; for (const n of ['house', 'hold', 'engine', 'rest']) { const a = k; for (const [m, f, t] of parts) if (m === n) { I.set(M.I.subarray(f, t), k); k += t - f; } at_[n] = [a, k - a]; } const nv = M.nv; yield;
+  const I = new Uint32Array(M.ni), at_ = {}; let k = 0; for (const n of ['house', 'door', 'hold', 'engine', 'rest']) { const a = k; for (const [m, f, t] of parts) if (m === n) { I.set(M.I.subarray(f, t), k); k += t - f; } at_[n] = [a, k - a]; } const nv = M.nv; yield;
   const N = M.normals(); return { P: M.P.slice(0, nv * 3), N, T: M.T.slice(0, nv * 4), K: M.M.slice(0, nv * 4), I, nv, parts: at_, lamps, glows, jets, spots };
 }

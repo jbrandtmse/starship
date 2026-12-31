@@ -11,8 +11,9 @@
 import { FX } from './audio-fx.js';
 import { rnd, pick, cl } from './audio-synth.js';
 import { T, when, beat, GAIT } from './ev-engine-beat.js';
-import { ENGINE, HOME, HOLD } from './ev-place.js';
+import { ENGINE as EN0, HOME as HO0, HOLD as HL0 } from './ev-place.js';
 import { XS, ZS } from './ev-engine-parts.js';
+/* where a room of hers stands just now: in Low Harbour it is somewhere else (lo-sea.js) */ const where = (a, id, o) => a.W?.rooms?.[id]?.frame || o;
 const mf = m => 440 * Math.pow(2, (m - 69) / 12), F = [87.31, 110, 130.81];
 const wood = (a, d, t, f, g) => { a.modes(d, t, [[f, .06, .5 * g], [f * 2.31, .035, .26 * g], [f * 3.9, .018, .12 * g]]); a.noise(d, t, .010, { g: .30 * g, a: .0008, F: [['bandpass', f * 3.2, 1]] }); };
 const china = (a, d, t, g, k = 1) => { const f = pick([1980, 2230, 2540, 2790, 3140]) * k; a.modes(d, t, [[f, rnd(.10, .26), .10 * g], [f * 2.52, .07, .035 * g], [f * 1.006, .14, .05 * g]]); a.noise(d, t, .007, { g: .05 * g, a: .0014, F: [['bandpass', 3600, .7]] }); };
@@ -30,7 +31,7 @@ const worst = g => cl(Math.max(Math.abs(g.late), Math.abs(g.early), Math.abs(g.l
 export const evengine = { level: .62, make(S, a) {
   const low = S.loop('pink', .070, [['lowpass', 150, .6]]), air = S.loop('pink', .012, [['bandpass', 480, .6]], 1, -.1); S.wander(.28, [low.g, .02]); S.wander(.5, [air.g, .005]);
   /* the stove, to starboard; and her own note, which one stops hearing after a minute and would miss */ S.loop('fire', .20, [['lowpass', 1500, .5], ['highpass', 180, .5]], .8, .4); const hum = [S.osc(F[0], .020), S.osc(F[0] * 2, .0075), S.osc(F[0] * 1.5, 0), S.osc(F[0] * 3.002, .0012)]; let was = -1;
-  const at = (i, y) => a.where([ENGINE.x + XS[i], ENGINE.y + y, ENGINE.z + ZS]), tell = follow(S, .95, (s, i, g) => { const hard = i === 0 ? cl(g.loud) : i === 1 ? cl(-g.late) : 0, q = at(i, .5), near = .45 + .55 * q.g, d = S.spot(near, q.pan * .8, .5), sec = .63 + (i === 1 ? .30 * g.late : 0) - .10 * hard; comes(a, d, s, Math.max(.3, sec), i, 1); sits(a, d, s, i, 1, hard); });
+  const at = (i, y) => (ENGINE => a.where([ENGINE.x + XS[i], ENGINE.y + y, ENGINE.z + ZS]))(where(a, 'evengine', EN0)), tell = follow(S, .95, (s, i, g) => { const hard = i === 0 ? cl(g.loud) : i === 1 ? cl(-g.late) : 0, q = at(i, .5), near = .45 + .55 * q.g, d = S.spot(near, q.pan * .8, .5), sec = .63 + (i === 1 ? .30 * g.late : 0) - .10 * hard; comes(a, d, s, Math.max(.3, sec), i, 1); sits(a, d, s, i, 1, hard); });
   S.feed = (t, W) => { tell(t, W); const g = GAIT(W.ev?.gait?.() ?? 1), w = worst(g); if (Math.abs(w - was) > .02) { was = w; hum[0].s.detune.setTargetAtTime(-34 * w, t, .5); hum[1].s.detune.setTargetAtTime(22 * w, t, .5); hum[2].g.setTargetAtTime(.010 * (1 - w), t, .9); /* the fifth is only there when she is well */ hum[3].g.setTargetAtTime(.0012 + .002 * w, t, .5); } };
   S.every(5, 17, t => { const d = S.spot(rnd(.25, .6), rnd(-.3, .5), .7, 3600); a.modes(d, t, [[880, .10, .030], [1730, .05, .016]], 1, rnd(.8, 1.3)); if (rnd() < .5) a.modes(d, t + rnd(.1, .3), [[880, .08, .018]], 1, rnd(.8, 1.3)); }); /* a pipe that has made up its mind */
   S.every(11, 31, t => { const d = S.spot(rnd(.3, .6), .5, .4, 2600); a.noise(d, t, rnd(.5, 1.1), { a: .1, r: .4, g: .035, F: [['bandpass', [2100, 3200, 2500], 1.2]] }); }); /* the kettle thinks about it */
@@ -38,7 +39,7 @@ export const evengine = { level: .62, make(S, a) {
 
 export const evhold = { level: .60, make(S, a) {
   const n = S.loop('pink', .055, [['lowpass', 190, .5]]), m = S.loop('pink', .016, [['bandpass', 460, .6]], 1, .2); S.wander(.25, [n.g, .02], [n.f, 30]); S.wander(.4, [m.g, .008], [m.f, 90]); S.osc(F[0], .006);
-  const tell = follow(S, .22, (s, i, g) => { const W = a.W, z = cl(((W.p?.z ?? HOLD.z) - HOLD.z + 27) / 27), w = worst(g); sits(a, S.spot(.20 + .42 * z * z, .05, .9, 420), s, i, 1, cl(i ? 0 : g.loud), 1);
+  const tell = follow(S, .22, (s, i, g) => { const W = a.W, HOLD = where(a, 'evhold', HL0), z = cl(((W.p?.z ?? HOLD.z) - HOLD.z + 27) / 27), w = worst(g); sits(a, S.spot(.20 + .42 * z * z, .05, .9, 420), s, i, 1, cl(i ? 0 : g.loud), 1);
     /* nine thousand chairs, and each of them gives a little. It runs through them from aft to forward */ const k = i === 0 ? cl(g.loud) : w * .5; if (k > .05) { const c = 3 + rnd(5) | 0, p = rnd(-.6, .6); for (let j = 0; j < c; j++) wood(a, S.spot(k * rnd(.10, .30), cl(p + rnd(-.4, .4), -.9, .9), .8, 2600), s + .03 + j * rnd(.02, .07), rnd(420, 980), .4); } });
   S.feed = tell; S.every(2.2, 7, t => FX.evsettle(a, S.spot(rnd(.25, .7), undefined, .9, 3000), t, rnd(.85, 1.2))); S.every(14, 38, t => creak(a, S.spot(rnd(.35, .7), undefined, 1.2, 1700), t, rnd(170, 330), 1.3)); S.every(26, 64, t => { const p = rnd(-.8, .8); for (let i = 0; i < 3; i++) FX.evsettle(a, S.spot(rnd(.3, .6), p, 1.2, 2200), t + i * rnd(.4, .8), 1 - i * .08); });
 } };
@@ -49,7 +50,7 @@ export const evhome = { level: .62, make(S, a) {
   via(S, lo, () => { const k = S.loop('pink', .012, [['bandpass', 1050, 1.6]], 1, .35); S.loop('brook', .020, [['bandpass', 520, .8]], .6, .35); S.wander(.7, [k.g, .008], [k.f, 160]); }); via(S, hi, () => { const g = S.loop('white', .0016, [['bandpass', 3400, 1.2]], 1, -.4); S.wander(.6, [g.g, .0014], [g.f, 700]); });
   /* the clock over the table goes in three too, and has never been wrong: that is how one knows */ let tick = null, snore = 0, sn = 20 + rnd(20), next = 0;
   const tell = follow(S, .20, (s, i, g) => { const w = worst(g); sits(a, S.spot(up > .5 ? .10 : .19, .05, .6, 260), s, i, 1, cl(i ? 0 : g.loud * .7), 1); if (up < .5 && w > .06) via(S, lo, () => { const k = i === 0 ? .5 + .5 * g.loud : .55; if (rnd() < .35 + .6 * w) FX.evcups(a, S.spot(w * k * rnd(.35, .75), rnd(-.5, .5), .5), s + .012, 1, { k: w * k }); }); });
-  S.feed = (t, W) => { tell(t, W); const y = (W.p?.y ?? 0) - HOME.y > 2.2 ? 1 : 0; if (y !== up) { const k = up === null ? .02 : .5; up = y; lo.gain.setTargetAtTime(y ? .16 : 1, t, k); hi.gain.setTargetAtTime(y, t, k); }
+  S.feed = (t, W) => { tell(t, W); const y = (W.p?.y ?? 0) - where(a, 'evhome', HO0).y > 2.2 ? 1 : 0; if (y !== up) { const k = up === null ? .02 : .5; up = y; lo.gain.setTargetAtTime(y ? .16 : 1, t, k); hi.gain.setTargetAtTime(y, t, k); }
     /* tick, tick, tock */ const n = Math.floor((W.t + .16) / (T / 3)); if (tick === null || n > tick + 2 || n < tick) tick = n; else if (n > tick) { tick = n; const s = t + n * T / 3 - W.t, i = (n % 3 + 3) % 3; if (s > t + .005 && S.to > 0) via(S, lo, () => { const d = S.spot(.42, -.35, .4, 5200); a.modes(d, s, i ? [[1650, .035, .050], [2980, .02, .022]] : [[1240, .05, .062], [2310, .03, .026]]); a.noise(d, s, .004, { g: .05, a: .0006, F: [['bandpass', 2600, 1.6]] }); }); }
     /* and behind one of the doors somebody is asleep, unless one can see that she is not */ if (t > next) { next = t + .5; sn -= .5; if (sn < 0) { snore = snore ? 0 : 1; sn = snore ? 30 + rnd(26) : 34 + rnd(50); } if (snore && t > (S.br ?? 0)) { const H = W.life?.find?.('Stein'); S.br = t + T * 2; if (!(H && H.shown && !H.hidden && W.show?.has?.(H.roomId) && !H.asleep)) via(S, lo, () => FX.evsnore(a, S.spot(rnd(.5, .75), -.55, .7, 620), t + .1, rnd(.95, 1.05))); } } };
   S.every(9, 26, t => via(S, hi, () => creak(a, S.spot(rnd(.4, .8), undefined, .5, 2300), t, rnd(210, 420)))); S.every(17, 44, t => via(S, hi, () => FX.evkey(a, S.spot(rnd(.10, .22), -.5, .4, 3000), t, .9))); /* the shutter of the lamp has never quite closed */

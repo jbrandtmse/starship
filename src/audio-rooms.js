@@ -4,6 +4,7 @@ import train from './audio-train.js';
 import beds from './audio-beds.js';
 import house from './audio-house.js';
 import { evhome, evhold, evengine } from './ev-sound.js';
+import { low } from './low-sound.js';
 
 // where: s scene, h how much of the ship's own hum comes through, v echo, w how much of it, m music
 export const PLACE = {
@@ -18,6 +19,7 @@ export const PLACE = {
   holo5: { s: 'beds', h: 0, v: 'open', w: .8, m: null },
   holo6: { s: 'house', h: 0, v: 'hall', w: 1, m: null },
   /* aboard the Eventually (ev-sound.js). Our own hum does not reach so far */ evhome: { s: 'evhome', h: 0, v: 'cabin', w: .8, m: null }, evhold: { s: 'evhold', h: 0, v: 'hall', w: .9, m: null }, evengine: { s: 'evengine', h: 0, v: 'room', w: .8, m: null },
+  /* a harbour, a long way off (low-sound.js) */ low: { s: 'low', h: 0, v: 'open', w: 1, m: null },
   ways: { s: 'ways', h: .85, v: 'close', w: 1.2, m: '' },
   shaft: { s: 'shaft', h: 1.2, v: 'hall', w: 1.5, m: '' },
   cor: { s: 'corridor', h: 1, v: 'room', w: .9, m: 'drift' }, lift: { s: 'lift', h: 1.1, v: 'close', w: 1, m: null }, space: { s: 'space', h: 0, v: 'vast', w: .7, m: null }, ride: { s: 'lift', h: .7, v: 'cabin', w: .8, m: 'orbit' } };
@@ -59,7 +61,7 @@ const bubble = (a, d, t, n, f0, f1, g, span) => { for (let i = 0; i < n; i++) { 
 const NIGHT = (S, a) => { const dark = () => (a.W?.night || 0) > .5, h = S.loop('white', 0, [['bandpass', 4650, 13]], 1, .3), k = S.loop('white', 0, [['bandpass', 3900, 16]], .93, -.4); let was = -1; S.feed = (t, W) => { const n = Math.max(0, (W.night || 0) * 1.6 - .6); if (Math.abs(n - was) < .01) return; was = n; h.g.setTargetAtTime(.026 * n, t, .8); k.g.setTargetAtTime(.018 * n, t, .8); };
   S.every(2.2, 6.5, t => { if (!dark()) return; const n = 5 + rnd(7) | 0, p = rnd(-.8, .2), f = rnd(2500, 3300), g = rnd(.35, 1); for (let i = 0; i < n; i++) { const d = S.spot(g * (.4 + .6 * Math.sin((i + .5) / n * 3.14)), Math.min(.9, p + i * .1), .5, 7000), q = t + i * rnd(.13, .17); a.tone(d, q, [f * (1 + i * .012), f * .92 * (1 + i * .012)], .022, { g: .042, a: .002 }); a.noise(d, q, .008, { g: .03, a: .001, F: [['bandpass', f * 1.5, 3]] }); } });
   S.every(17, 46, t => { if (dark()) BIRD[2](a, S.spot(rnd(.25, .5), undefined, 1.8, 1900), t); }); S.every(9, 27, t => { if (!dark()) return; const d = S.spot(rnd(.2, .5), -.5, .4, 3200); a.tone(d, t, [1900, 1700], .03, { g: .03, a: .002 }); a.noise(d, t + rnd(.1, .3), .02, { g: .05, F: [['bandpass', 1600, 2]] }); }); };
-export const SCENE = { train, beds, house, evhome, evhold, evengine,
+export const SCENE = { train, beds, house, evhome, evhold, evengine, low,
   // the ladder: a draught that comes from six decks down, a pipe that ticks as it cools, and now and then somebody whistling, slightly flat, who is never on the deck one looks at
   shaft: { level: 1, make(S, a) { const n = S.loop('pink', .11, [['bandpass', 240, .9]]); S.wander(.33, [n.g, .06], [n.f, 90]); const h = S.loop('white', .006, [['bandpass', 1900, 1.4]]); S.wander(.5, [h.g, .004]); S.every(4, 13, t => a.modes(S.spot(rnd(.2, .5), undefined, 1.6, 2600), t, [[640, .4, .05], [1490, .2, .03], [2900, .08, .015]], 1, rnd(.8, 1.25))); S.every(26, 70, t => { const d = S.spot(.5, rnd(-.3, .3), 2.4, 1500), N = [0, 2, 4, 2, 7, 5, 4]; let q = t; for (let i = 0, m = 4 + rnd(4) | 0; i < m; i++) { const f = 880 * Math.pow(2, (N[i % 7] - .28) / 12), l = rnd(.22, .5); a.tone(d, q, [f * .97, f, f], l, { a: .05, r: .1, g: .05, vib: [5.4, 11] }); q += l + .03; } }); } },
   // the hull itself: two strings a hair apart, the air plant behind the panels

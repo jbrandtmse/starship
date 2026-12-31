@@ -1,0 +1,14 @@
+// People out of doors (Low Harbour, src/lo-place.js, ABROAD), and aboard the Eventually: fifteen whom one knows, and a view of half a kilometre. In our own ship nobody is ever further away than a room is long; here they are.
+//   thin(q, on)   every frame, after they have moved. Whoever is not in the picture is not drawn, picture by picture (the visitor's, the water's, a glass's, the lamp's that throws the shadows); whoever is far away is drawn with the 2,600 triangles of a crowd (tools/crowd.mjs) in place of 27,500, out of the same points: nothing is loaded for it, and no shader is made. A shadow always is of the simple kind
+//   Nothing of this is left when they are back aboard (on = false).
+import * as THREE from 'three';
+import { LITE } from './device.js';
+const FAR = LITE ? 7.5 : 15, FACE = LITE ? 11 : 48 /* from here on nobody has eyelashes */, HALF = Math.tan(31 * Math.PI / 180), p = new THREE.Vector3(), HEAD = new THREE.Sphere(new THREE.Vector3(), .60) /* what sits on a head, or in a hand: in its own frame */;
+/* through a glass everybody is nearer */ const away = (q, cam) => p.setFromMatrixPosition(cam.matrixWorld).distanceTo(q.sph.center) * (cam.isPerspectiveCamera ? Math.tan(cam.fov * Math.PI / 360) / HALF : 1);
+const simple = g => { const f = g.userData.far; if (f) g.setDrawRange(f[0], f[1]); }, whole = g => { const f = g.userData.far; if (f) g.setDrawRange(0, f[0]); };
+export function thin(q, on, cam) {
+  if (!on) { if (!q.sph) return; for (const m of q.meshes) { m.frustumCulled = false; if (m.isSkinnedMesh) m.boundingSphere = m.geometry.boundingSphere; else delete m.boundingSphere; for (const k of ['onBeforeRender', 'onAfterRender', 'onBeforeShadow', 'onAfterShadow']) if (m[k].thin) delete m[k]; if (m.userData.dim) { m.visible = true; m.userData.dim = 0; } } if (q.hair?.isMesh) q.hair.castShadow = true; q.sph = null; q.thinned = 0; return; }
+  const s = q.sph ??= new THREE.Sphere(new THREE.Vector3(), 1.5); s.center.set(q.x, q.y + .95, q.z);
+  if (q.thinned !== q.meshes.length) { q.thinned = q.meshes.length; /* they may have put something on since */ for (const m of q.meshes) { m.frustumCulled = true; m.boundingSphere = m.isSkinnedMesh ? s : HEAD; if (!m.geometry.userData.far || m.onBeforeRender.thin) continue; const f = { onBeforeRender: (r, sc, c, g) => { if (away(q, c) > FAR) simple(g); }, onAfterRender: (r, sc, c, g) => whole(g), onBeforeShadow: (r, o, c, sc, g) => simple(g), onAfterShadow: (r, o, c, sc, g) => whole(g) }; for (const k in f) { f[k].thin = 1; m[k] = f[k]; } } if (LITE && q.hair?.isMesh) q.hair.castShadow = false; }
+  const dim = away(q, cam) > (q.dim ? FACE - 1 : FACE); if (dim !== !!q.dim) { q.dim = dim ? 1 : 0; for (const m of [q.brow, ...q.eyes]) if (dim ? m.visible : m.userData.dim) { m.visible = !dim; m.userData.dim = dim ? 1 : 0; } }
+}
