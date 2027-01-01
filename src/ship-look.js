@@ -11,8 +11,9 @@ import { AY, ZC } from './ship-form.js';
 const CUT = /* glsl */`uniform float uCut; uniform vec4 uCutF[2], uCutB[2];
 bool cutAway(vec3 p){ if (uCut < .5 || p.y < -.7 || p.y > 4.75) return false; if (length(p.xz - vec2(0., 56.)) < 57.9 && p.y < 2.7) return true; { vec2 d = p.xz - vec2(0., -10.38), q = pow(abs(d) / vec2(8.8, 8.4), vec2(2.35)); float k = pow(q.x + q.y, 1. / 2.35), r = length(d), R = r / max(k, 1e-3); if (k < .985 && p.y < 2.95 + 1.55 * pow(sin(clamp((R - r) / (R - 1.15), 0., 1.) * 1.5708), .85) + .14) return true; } if (p.y > 3.3) return false; // the bridge, up to its own ceiling
   for (int i = 0; i < 2; i++) { vec4 f = uCutF[i], b = uCutB[i]; vec2 q = p.xz - f.xy; q = vec2(q.x * f.z - q.y * f.w, q.x * f.w + q.y * f.z); if (q.x > b.x && q.x < b.y && q.y > b.z && q.y < b.w) return true; } return false; }`;
+export const SCARS = 6;
 export const LK = { // shared by every material out here
-  tEnv: { value: null }, tSky: { value: null }, tSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShT: { value: new THREE.Vector2() }, uSunD: SPACE.uSunD, uSunC: { value: new THREE.Color(3.95, 3.66, 3.25) }, uCut: { value: 0 }, uCutF: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uCutB: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uDrive: { value: 1 }, tName: { value: null }, uFl: { value: [] }, uFc: { value: [] }, uPxA: { value: .001 }, uNear: { value: 0 }, uBw: { value: 2048 }, uOff: { value: new THREE.Vector3() }, uClip: { value: 1e4 }, uAmb: { value: new THREE.Vector4(.05, .06, .08, .9) }, uAmK: { value: new THREE.Color(1, 1, 1) } /* what is left, on a night watch, of the light that was gathered by day (night-light.js) */, // from a room inside, the hull may stand a little to one side of its true place, and stop short
+  tEnv: { value: null }, tSky: { value: null }, tSh: { value: null }, uShM: { value: new THREE.Matrix4() }, uShT: { value: new THREE.Vector2() }, uSunD: SPACE.uSunD, uSunC: { value: new THREE.Color(3.95, 3.66, 3.25) }, uCut: { value: 0 }, uCutF: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uCutB: { value: [new THREE.Vector4(), new THREE.Vector4()] }, uDrive: { value: 1 }, tName: { value: null }, uFl: { value: [] }, uFc: { value: [] }, uPxA: { value: .001 }, uNear: { value: 0 }, uBw: { value: 2048 }, uOff: { value: new THREE.Vector3() }, uClip: { value: 1e4 }, uAmb: { value: new THREE.Vector4(.05, .06, .08, .9) }, uVeil: { value: new THREE.Vector4(0, 0, 0, 0) } /* in the ring (red-space.js): where she is, and how much of it lies between her and the sun */, uVeilQ: { value: new THREE.Matrix3() }, uVeilK: { value: 0 }, uAmK: { value: new THREE.Color(1, 1, 1) } /* what is left, on a night watch, of the light that was gathered by day (night-light.js) */, uScN: { value: 0 }, uScP: { value: Array.from({ length: SCARS }, () => new THREE.Vector4()) }, uScH: { value: Array.from({ length: SCARS }, () => new THREE.Vector4()) } /* where something has hit her (red-fire-marks.js): the place and how wide; how hot it still is, a number of its own, how much of it is left */, // from a room inside, the hull may stand a little to one side of its true place, and stop short
 };
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
@@ -22,9 +23,14 @@ export const LIT = /* glsl */`
 uniform vec3 uOff, uAmK;
 uniform samplerCube tEnv; uniform highp sampler2DShadow tSh; uniform mat4 uShM; uniform vec2 uShT; uniform vec3 uSunD, uSunC; uniform float uDrive;
 const float PI_ = 3.14159265;
+uniform vec4 uVeil; uniform mat3 uVeilQ; uniform float uVeilK;
+/* the shadows of a thousand stones: large soft ones, and small ones with an edge. They stand still in the ring, so on a ship at speed they run */
+float vh(vec3 p){ p = fract(p * vec3(.1031, .11369, .13787)); p += dot(p, p.yzx + 19.19); return fract((p.x + p.y) * p.z); }
+float vn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); vec2 o = vec2(1., 0.); return mix(mix(mix(vh(i), vh(i + o.xyy), f.x), mix(vh(i + o.yxy), vh(i + o.xxy), f.x), f.y), mix(mix(vh(i + o.yyx), vh(i + o.xyx), f.x), mix(vh(i + o.yxx), vh(i + 1.), f.x), f.y), f.z); }
+float veil(vec3 p){ if (uVeil.w < .01) return 1.; vec3 q = uVeilQ * (p - uSunD * dot(p, uSunD)) + uVeil.xyz; q -= (uVeilQ * uSunD) * dot(q, uVeilQ * uSunD); float k = vn(q * .0068) * .60 + vn(q * .021 + 7.) * .29 + vn(q * .08 + 3.) * .11, th = .50 - .13 * uVeilK; return mix(1., .07 + .93 * smoothstep(th + .055, th - .055, k), uVeil.w); }
 float sunAt(vec3 p, vec3 n){ // the filter leans with the surface, so a wide kernel does not shade the plate it lies on
   vec3 q = (uShM * vec4(p + n * .05, 1.)).xyz; if (any(greaterThan(abs(q - .5), vec3(.5)))) return 1.; vec3 r0 = vec3(uShM[0][0], uShM[1][0], uShM[2][0]), r1 = vec3(uShM[0][1], uShM[1][1], uShM[2][1]), r2 = vec3(uShM[0][2], uShM[1][2], uShM[2][2]); float nz = min(dot(n, r2) / dot(r2, r2), -.12 / length(r2)); vec2 sl = -vec2(dot(n, r0) / dot(r0, r0), dot(n, r1) / dot(r1, r1)) / nz, e = uShT; float bi = dot(abs(sl), e) * .75 + .00006, s = 0.;
-  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { float w = (2. - abs(float(x))) * (2. - abs(float(y))); vec2 o = vec2(x, y) * e; s += w * texture(tSh, vec3(q.xy + o, q.z + dot(o, sl) - bi)); } return s / 16.; }
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { float w = (2. - abs(float(x))) * (2. - abs(float(y))); vec2 o = vec2(x, y) * e; s += w * texture(tSh, vec3(q.xy + o, q.z + dot(o, sl) - bi)); } return s / 16. * veil(p); }
 vec3 envAt(vec3 r, float ro){ return textureLod(tEnv, r, ro * 5.2).rgb * uAmK; }
 // the surface under sun, planet, ring and the drive's own light
 vec3 lit(vec3 p, vec3 n, vec3 gn, vec3 v, vec3 alb, float ro, float me, vec4 sky, float occ, float sh){
@@ -66,6 +72,9 @@ ${NOISE}
 ${LIT}
 ${CUT}
 uniform vec4 uDo[ND]; uniform vec4 uDu[ND]; uniform vec4 uDv[ND]; uniform vec4 uDr[ND]; uniform vec4 uDc[ND]; uniform vec4 uFl[NF]; uniform vec4 uFc[NF];
+#ifndef MOVE
+uniform int uScN; uniform vec4 uScP[SCARS_], uScH[SCARS_];
+#endif
 void main(){
 #ifndef MOVE
   if (cutAway(vP)) discard;
@@ -110,13 +119,19 @@ void main(){
     float sg = a * 58. + abs(t) * 5. * sign(1.) , ce = ln(sg, .10, length(vec2(dFdx(sg), dFdy(sg)))) * (1. - ve), ch = hs(vec2(floor(sg), vi + seed)), nf = smoothstep(.7, .15, fw.x * 58.);
     float I = 3.7 * exp(-a * 5.5) + 1.25 * pow(max(1. - a, 0.), 1.5) + .06, pu = .70 + .30 * sin(a * 15. - uTime * 1.5 + hv * 6.283) * smoothstep(.03, .2, a), body = mix(1., .30, smoothstep(.15, 1., at_)); vec3 hot = mix(vec3(1., .40, .17), vec3(1., .155, .045), smoothstep(0., .22, a)); hot = mix(hot, vec3(1., .33, .07), smoothstep(.2, .8, a));
     float net = ve * (2.6 + 1.6 * hv) * pu + v2 * .55 + (.30 + .16 * (ch - .5) * nf) * body; net *= 1. - .55 * rib_; net *= 1. - .45 * ce; emi = hot * I * net * uDrive * smoothstep(1., .93, at_) + vec3(1., .62, .34) * ln(t * .5, .010, fw.y) * I * .9; alb = mix(vec3(.15, .095, .070), vec3(.05, .035, .03), ve); ro = .34 + .2 * ch; me = .5; n = normalize(n + tV * (fract(y + .5) - .5) * .22 * smoothstep(.6, .2, wy)); }
+#ifndef MOVE
+  /* burnt places: soot thrown outwards in tongues, tiles that are gone, and in the middle what the plates have melted to */
+  for (int i = 0; i < SCARS_; i++) { if (i >= uScN) break; vec3 o = vP - uScP[i].xyz; float d = length(o) / uScP[i].w; if (d > 1.6) continue; vec3 h = uScH[i].xyz, e1 = normalize(cross(gn, vec3(.13, .21, .97))), e2 = cross(gn, e1); float a = atan(dot(o, e1), dot(o, e2)), tg = gV2(vec2((a + 3.1416) * 5.1, h.y * 31.)) * .62 + gV2(vec2((a + 3.1416) * 15.9, h.y * 57.)) * .38, g1 = gV3(vP * .8 + h.y * 9.), g2 = gV3(vP * 3.1), k = smoothstep(1.05, .16, d / (.52 + .95 * tg) + (g1 - .5) * .35) * h.z, c = smoothstep(.27, .17, d + (g1 - .5) * .16 + (g2 - .5) * .06) * h.z, gone = m <= 2 ? step(hs(floor(T) + seed * 1.7 + 3.), .80 * smoothstep(.66, .26, d + (g1 - .5) * .5 + (g2 - .5) * .28)) * h.z : 0.;
+    alb = mix(alb, vec3(.020, .017, .015) * (.7 + .8 * g2), min(1., k * 1.05)); ro = mix(ro, .82, k); emi *= 1. - k; me *= 1. - k; occ *= 1. - .35 * k; alb = mix(alb, vec3(.030, .026, .022), gone); occ *= 1. - .5 * gone; if (c > 0.) { float r1 = abs(gV3(vP * 1.7 + 4.) * 2. - 1.); alb = mix(alb, mix(vec3(.10, .062, .040), vec3(.026, .022, .021), smoothstep(.05, .5, r1)), c); me = mix(me, .45, c); ro = mix(ro, .62, c); n = normalize(n + (vec3(g2, r1, g1) - .5) * .8 * c); }
+    float T_ = h.x * (c * (.75 + .5 * g2) + .55 * smoothstep(.55, .2, d) * smoothstep(.12, .0, abs(g1 - .5)) + .35 * gone * smoothstep(.5, .25, d)); emi += vec3(1., .07 + .55 * T_ * T_, .012 + .30 * T_ * T_ * T_ * T_) * pow(max(T_, 0.), 2.6) * 7.; }
+#endif
   float tN = dot(n, uSunD), sh = tN > 0. && dot(gn, uSunD) > -.05 ? sunAt(vP, gn) : 0.; vec4 sky = max(vB, 0.); ro = clamp(ro + min(.25, px * .02), .06, 1.);
   // keep far, small facets from sparkling: spread the highlight by how fast the normal turns
   vec3 dn = fwidth(gn); ro = sqrt(min(1., ro * ro + min(.18, dot(dn, dn) * .5)));
   vec3 c = lit(vP, n, gn, v, alb, ro, me, sky, occ, sh) + emi;
   for (int i = 0; i < NF; i++) { vec3 l = uFl[i].xyz - vP; float d2 = dot(l, l), r = uFl[i].w; if (d2 > r * r) continue; float w = 1. - d2 / (r * r); l /= sqrt(d2); c += alb * uFc[i].rgb * max(dot(n, l), 0.) * w * w / (1. + d2 * uFc[i].w) * occ; }
   gl_FragColor = vec4(c, 1.); ${SQUEEZE} }`;
-export const hullMat = (decals, floods, move) => { const nd = decals.length, nf = floods.length, v4 = (f, a) => a.map(f), D = decals; return new THREE.ShaderMaterial({ defines: { ...CAMD, ND: nd, NF: nf, ...(move ? { MOVE: 1 } : {}) }, uniforms: { ...LK, uTime: U.uTime, uHdr: U.uHdr, uAmb: LK.uAmb, uDo: { value: v4(d => new THREE.Vector4(...d.o, 0), D) }, uDu: { value: v4(d => new THREE.Vector4(...d.u, 0), D) }, uDv: { value: v4(d => new THREE.Vector4(...d.v, 0), D) }, uDr: { value: v4(d => new THREE.Vector4(...d.r), D) }, uDc: { value: v4(d => new THREE.Vector4(...d.n, d.c || 0), D) }, uFl: { value: floods.map(f => new THREE.Vector4(...f.p, f.r)) }, uFc: { value: floods.map(f => new THREE.Vector4(...f.c, f.a ?? .05)) } }, vertexShader: HV, fragmentShader: HF, toneMapped: false }); };
+export const hullMat = (decals, floods, move) => { const nd = decals.length, nf = floods.length, v4 = (f, a) => a.map(f), D = decals; return new THREE.ShaderMaterial({ defines: { ...CAMD, ND: nd, NF: nf, SCARS_: SCARS, ...(move ? { MOVE: 1 } : {}) }, uniforms: { ...LK, uTime: U.uTime, uHdr: U.uHdr, uAmb: LK.uAmb, uDo: { value: v4(d => new THREE.Vector4(...d.o, 0), D) }, uDu: { value: v4(d => new THREE.Vector4(...d.u, 0), D) }, uDv: { value: v4(d => new THREE.Vector4(...d.v, 0), D) }, uDr: { value: v4(d => new THREE.Vector4(...d.r), D) }, uDc: { value: v4(d => new THREE.Vector4(...d.n, d.c || 0), D) }, uFl: { value: floods.map(f => new THREE.Vector4(...f.p, f.r)) }, uFc: { value: floods.map(f => new THREE.Vector4(...f.c, f.a ?? .05)) } }, vertexShader: HV, fragmentShader: HF, toneMapped: false }); };
 
 /* ------------------------------------------------ small windows: a quad each, never thinner than a pixel, a room behind every one */
 export function windowMesh(win) {

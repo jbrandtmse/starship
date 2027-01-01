@@ -5,7 +5,7 @@ import { CFG, LITE } from './device.js';
 const v4s = n => Array.from({ length: n }, () => new THREE.Vector4());
 export const LN = LITE ? 4 : 8, TORN = LITE ? 2 : 4, RANGE = 8;
 export const U = {
-  uTime: { value: 0 }, uHdr: { value: 1 }, uAlert: { value: 0 }, uAlertC: { value: new THREE.Color(1, .12, .05) }, uPower: { value: 1 },
+  uTime: { value: 0 }, uHdr: { value: 1 }, uAlert: { value: 0 }, uRun: { value: new THREE.Vector4() } /* the red strips run towards a place: x and z of it, and how much (red-bridge-call.js) */, uAlertC: { value: new THREE.Color(1, .12, .05) }, uPower: { value: 1 },
   uLP: { value: v4s(LN) }, uLC: { value: v4s(LN) }, uLN: { value: 0 },
   /* torches: where and how far; which way and how wide (cosine of the edge); colour */ uTorN: { value: 0 }, uTorP: { value: v4s(TORN) }, uTorD: { value: v4s(TORN) }, uTorC: { value: v4s(TORN) },
   /* what hangs in the air (ship-light.js): how thick, from what height, over how many metres it thins out (below 0: it lies on the floor instead), how much of it moves; and its colour */ uAirK: { value: new THREE.Vector4(0, 2, .5, 0) }, uAirC: { value: new THREE.Color(.2, .19, .18) },

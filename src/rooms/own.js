@@ -3,6 +3,7 @@
 //   R.h.nook[id]     a place in the wall: { p, n: middle of its floor and which way it looks (room), w, h, d, i }
 //   perches, basket  where a cat would sit, and where she would not
 // What goes in the places is src/keep.js (what it is and how one comes by it) and src/keep-things.js (what it looks like).
+import * as STAR from '../red-keep.js';
 import * as THREE from 'three';
 import { G, V, PI, TAU, reseed, shp, rrect, grid } from '../kit.js';
 import { MAT } from '../materials.js';
@@ -62,6 +63,7 @@ const NOOKS = {
   tag: [4.36, .880, CUT.arch(.135, .205), .12, 0x4f7088, .006], // four days' work
   plate: [5.275, 1.205, CUT.soft(.150, .098, .020), .10, 0x8a5a3a, .006], // from somebody who counts
   standing: [6.56, 1.565, CUT.soft(.150, .128, .016), .11, 0x4a5a6e, .006], // from a town that has sat down
+  redstar: STAR.NOOK(CUT), // from the red alert
   cat: [1.62, .105, CUT.arch(.125, .135), .15, 0xbfb39a, .004], // nobody asked for this one either
 };
 const ORDER = Object.keys(NOOKS), LIP = .011;
@@ -169,7 +171,7 @@ function places(k, S) {
 const POINT = new Set(['captain', 'bird', 'pear', 'lake']), CUTTOP = (o, x) => { let y = 0; for (let i = 0; i < o.length; i++) { const a = o[i], b = o[(i + 1) % o.length]; if ((a[0] <= x) !== (b[0] <= x)) y = Math.max(y, mix(a[1], b[1], (x - a[0]) / (b[0] - a[0]))); } return y; };
 /* what stands ready in them. An empty jar says more than a sentence would */
 const felt = (k, w, d, c) => k.lathe([[1, 0], [1, .004], [.95, .0055], [.60, .0050], [.0001, .0036]], 'wool', 0, 0, 0, { c, s: [w / 2, 1, d / 2], seg: 40, us: 3, lm: false });
-const WAITS = {
+const WAITS = { redstar: STAR.WAIT,
   ring: k => { k.lathe([[.0001, 0], [.058, 0], [.060, .004], [.058, .011], [.0001, .011]], 'satin', 0, 0, 0, { seg: 72, c: 0x3b4046, lm: false }); for (const [a, w, v] of [[-.75, .16, .8], [-.52, .05, .6], [1.0, .09, .5]]) k.lathe([[.0471, .022], [.0473, .125]], 'glass', 0, .011, 0, { seg: 8, arc: w, a0: a, c: [v, v * 1.15, v * 1.2], lm: false }); k.at(0, .011, 0, 0, () => { if (!MAT.jar) { own('glass', 'jar'); MAT.jar.opacity = .24; } const gl = { seg: 48, c: [.42, .56, .60], lm: false }; k.lathe([[.0001, .003], [.040, .003], [.044, .0], [.047, .006], [.047, .128], [.041, .143], [.0385, .150], [.0385, .160]], 'jar', 0, 0, 0, gl); k.lathe([[.0385, .160], [.0395, .163], [.037, .163]], 'jar', 0, 0, 0, gl); for (const y of [.006, .143]) k.add(G.tor(y > .1 ? .0412 : .0468, .0011, 48, 6), 'glass', { rx: PI / 2, y, c: [.7, .85, .88], lm: false }); k.lathe([[.0001, .152], [.037, .152], [.037, .164], [.044, .165], [.045, .171], [.042, .177], [.014, .180], [.010, .186], [.0001, .187]], 'gilt', 0, 0, 0, { seg: 36 }); bead(k, .009, 'gilt', 0, .194, 0, { seg: 12, t: 8 }); }); },
   grass: k => { k.bx(.092, .014, .034, 'walnut', 0, 0, 0, { r: .003 }); for (const s of [-1, 1]) rod(k, [[s * .046, .012, 0], [s * .046, .335, 0]], .0022, 'gilt', { rad: 6 }); for (const y of [.018, .333]) rod(k, [[-.046, y, 0], [.046, y, 0]], .0022, 'gilt', { rad: 6 }); k.add(G.plane(.090, .312), 'glass', { y: .176, z: .0024, c: [.10, .11, .10] }); },
   link: k => { for (const s of [-1, 1]) { rod(k, [[s * .080, .010, 0], [s * .072, .052, .0], [s * .092, .078, 0]], .0045, 'gilt', { rad: 8, seg: 10 }); bead(k, .0062, 'gilt', s * .092, .079, 0); k.lathe([[.0001, 0], [.014, 0], [.014, .003], [.0001, .004]], 'gilt', s * .080, .030, 0, { seg: 14 }); } k.box(.19, .012, .05, 'walnut', 0, .026, 0, { r: .003 }); },

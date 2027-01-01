@@ -53,6 +53,7 @@ export function buildHull() {
   windows(win, UP, DN, info);
   M.mirror(...M.half); for (const w of win.slice()) win.push({ ...w, p: [-w.p[0], w.p[1], w.p[2]], n: [-w.n[0], w.n[1], w.n[2]], seed: (w.seed * 1.7 + .31) % 1 }); for (const l of lights.slice()) lights.push({ ...l, p: [-l.p[0], l.p[1], l.p[2]], tone: l.side ? TEAL : l.tone });
   foredeck(M, lamp, info); bridge(M, lamp); collar(M, lamp); petals(M, lamp); single(M, win, lamp, stand, info, UP); dome(M, lamp, info, panes); bay(M, lamp, info, floods, stand); washes(floods, lamp, M);
+  ports(M, win, lamp); for (let i = 0; i < SPARE; i++) floods.push({ p: [0, -9e3, 0], c: [0, 0, 0], r: .001, a: 1 }); // lamps that are out, for whatever light falls on her in the red alert (red-fire-light.js)
   return { M, win, lights, floods, panes, info };
 }
 
@@ -103,6 +104,14 @@ function cleftWalls(M, win, lamp) {
   for (let j = 0; j <= 12; j++) { const a = j * (g1 - g0) / 12, c = cleft(a), t = [-c[3], 0, c[2]], o = [-c[2], 0, -c[3]], big = j % 3 === 0; M.sweep([[-.16, -.5], [-.12, big ? .55 : .15], [.12, big ? .55 : .15], [.16, -.5]].map(p => [p[0], p[1]]), Array.from({ length: 9 }, (_, i) => { const f = mix(f0 - .01, f1 + .01, i / 8), p = wallY(a, f, 0); return [p, t, o]; }), big ? CER : STEEL, { in: 1, tone: 134 }); }
   for (let j = 0; j <= 4; j++) { const f = mix(f0, f1, j / 4); M.sweep([[-.35, -.12], [.06, -.12], [.06, .12], [-.35, .12]], Array.from({ length: 24 }, (_, i) => { const a = mix(g0, g1, i / 23), c = cleft(a), p = wallY(a, f, 0); return [p, [-c[2], 0, -c[3]], [0, 1, 0]]; }), j % 4 ? STEEL : BRASS); }
   for (let a = 40; a < n - 12; a += 24) { const p = wallY(a, .5, -.1); lamp(p, AMBER, .14, { side: 1, k: 1 }); }
+}
+
+/* -------------------------------------------------- the mouths of the four torpedo tubes, in the wall at the root of the fork, under the lounge: two over two, as the bay has them (rooms/torpedo.js), with the slit between that its people look out of. Built last of all, so that nothing else on her moves */
+export const SPARE = 4, PORTS = [[-2.15, -24.35], [2.15, -24.35], [-2.15, -21.75], [2.15, -21.75]].map(([x, y]) => { const s = Math.abs(x), [, z] = cleft(s), yt = top(s + .3, z) + .05, yb = bot(s + .3, z) - .05; return [x, y, wallY(s, (y - yb) / (yt - yb))[2]]; });
+function ports(M, win, lamp) {
+  const face = (p, fn) => M.frame(p, [1, 0, 0], [0, 0, -1], [0, 1, 0], fn);
+  for (const p of PORTS) { face(p, () => { M.lathe([[1.27, -.9], [1.22, .20], [1.08, .34]], 0, 0, 0, GREY, { seg: 36, tone: 116 }); M.lathe([[1.06, .30], [1.06, .98], [.98, 1.08], [.86, 1.08], [.80, 1.0]], 0, 0, 0, BRASS, { seg: 36 }); M.lathe([[.80, 1.0], [.73, .34]], 0, 0, 0, STEEL, { seg: 28, seed: 3 }); M.lathe([[.75, .36], [0, .35]], 0, 0, 0, BLACK, { seg: 28, seed: 3 }); for (let i = 0; i < 12; i++) { const a = (i + .5) * TAU / 12, c = Math.cos(a), s = Math.sin(a); M.frame([c * 1.15, .24, s * 1.15], [c, 0, s], [0, 1, 0], [-s, 0, c], () => M.box(.26, i % 2 ? .30 : .46, .13, 0, 0, 0, i % 2 ? CER : TERRA, { b: .02, seed: 5 })); } }); lamp([p[0], p[1] + 1.30, p[2] - .55], AMBER, .07, { k: 1 }); }
+  const z = PORTS[0][2] - .02, y = -23.05; face([0, y, z], () => { for (const s of [-1, 1]) { M.box(2.62, .20, .16, 0, 0, s * .44, GREY, { b: .04 }); M.box(.16, .20, .72, s * 1.23, 0, 0, GREY, { b: .04 }); M.box(2.3, .24, .05, 0, 0, s * .345, BRASS, { b: .01 }); } }); win.push({ p: [0, y, z - .14], n: [0, 0, -1], w: 2.2, h: .64, seed: .23, lit: 1, group: .4, kind: 1 });
 }
 
 /* -------------------------------------------------- belly: a long keel fairing with sensor domes */

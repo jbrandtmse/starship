@@ -6,7 +6,7 @@ The ship is an original design: her hull, rooms, uniforms, markings, console gra
 
 ## Run it
 
-**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 26 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
+**[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 27 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
 
 Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-contained file: nothing to install, and it works offline. It has been tested in Chrome on a Mac and on Android, and in Safari on simulated iPhones, but not yet on a real iPhone or iPad, or in Firefox.
 
@@ -151,6 +151,16 @@ The *Eventually* goes on to Low Harbour in the morning. It takes her three days:
 Nothing can go wrong. If you do nothing at all, somebody else does it, and tells you about it. Allow three quarters of an hour for the whole of it, or do it in pieces: Chief Bram will fetch you home from anywhere (B, or ask on her doormat), puts you back where you were, and if you close the page on the way it goes on from there.
 
 To begin with the journey, add `?harbour` to the address; with `?harbour=port` you are at the quay.
+
+### The red alert
+
+One day, wherever you are aboard, the lamps go red. This is not a drill. The captain is down at the camp, and she has left word that you are to have the chair.
+
+What follows is a film of about five and a half minutes, with music, and you are sitting in the middle of it. In front of the glass the stars begin to bend, and something unfolds that says one word over and over: *Qwen*. It is a bird of prey, there is nobody aboard it, and it opens fire on the camp. The ship puts herself in between, and from there it goes on: her shields, her beams, the black torpedoes that Danladi has dusted for six years, and a chase through the rings among pieces of ice as large as houses.
+
+You can lean back and watch. At five moments you may give the word yourself (Space, or the round button); if you do not, Commander Okafor does it for you. From the chair you can look about by dragging, or with the arrow keys. *Leave it to them* in the corner, or Esc, lets you out at any time. If your device is set to reduce motion, there are no large flashes and nothing shakes.
+
+It leaves its traces for some days, and something of it may end up on your cabin wall. It comes by itself when you have been about the ship for a while. After that you can have it told again from the captain's chair. To be called up at once, add `?redalert` to the address; with `?redalert=now` you are in the chair already.
 
 ### The ship's cat
 

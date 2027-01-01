@@ -9,6 +9,7 @@
 //     shade   the soft shadow under it: [wide, deep, how dark], or none for what hangs
 //     hand    how it lies in the hand, if not as it stands: [x, y, z, tipped, turned]; scale: smaller, for what is too large for one hand
 //   HOLD        ways to have a thing in one's hand (the words of ITEMS in hands.js)
+import { THING as STAR } from './red-keep.js';
 import * as THREE from 'three';
 import { G, V, PI, TAU, shp, grid } from './kit.js';
 import { MAT } from './materials.js';
@@ -83,6 +84,7 @@ const body = (k, nu, nv, f, mat, o) => k.add(grid(nu, nv, (u, v) => { const a = 
 const ring_ = (k, pts, r, mat, o) => rod(k, pts, r, mat, { closed: true, rad: 7, ...o });
 
 export const THINGS = {
+  redstar: STAR,
   /* a splinter of four billion years, in the jar that was waiting for it (own.js) */
   ring: { look: [.050, .085], hold: 'palm', y: .017, shade: null, make(k, h) { h.g = k.part(() => { k.at(0, .026, 0, .5, () => k.add(shard(5, 15), ice(), { s: [.026, .030, .021], c: 0xe8f4f8, lm: false }), 1, .35, .5); k.at(0, .024, 0, 1.3, () => k.add(shard(9, 13, .5, .8), 'matte', { s: [.012, .016, .010], c: 0xf4fafc, lm: false }), 1, .3, .4); k.at(.022, .010, .010, 2, () => k.add(shard(7, 12), ice(), { s: [.011, .010, .009], c: 0xe2f0f6, lm: false })); k.at(-.021, .008, -.004, 4, () => k.add(shard(11, 12), ice(), { s: [.009, .0085, .010], c: 0xe2f0f6, lm: false })); const r = rng(3); for (let i = 0; i < 26; i++) { const a = r(TAU), q = Math.sqrt(r()) * .036; bead(k, r(.0006, .0016), 'matte', Math.sin(a) * q, .0008, Math.cos(a) * q, { c: i % 4 ? 0xf6fbfd : 0x8a7a68, seg: 5, t: 3 }); } }); } },
 

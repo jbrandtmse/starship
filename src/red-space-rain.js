@@ -1,0 +1,35 @@
+// What is left of it comes down: pieces of the enemy fall into the air of the world below as shooting stars, by twos and threes at first, then many, for three minutes. One sees it from every window that looks down on the world; and whoever is at the camp that evening sees it over the lake, now and then still, until the night is over.
+//   const N = starRain(W)
+//   N.go(v, from)     v: how much (0: none). from: seconds since it began, if it has been going on for a while.   N.at   those seconds, or -1
+//   N.off()           none at all, at once.   N.keep()   note that it fell today (W.store 'redrain'), for the evening at the camp
+// Nothing is reckoned for one of them but its number: when it falls, where, how fast, whether it breaks into three, all comes out of that and of how often its turn has come (vertex shader). So it costs one call, and nothing when none is falling.
+import * as THREE from 'three';
+import { U, SQUEEZE } from './core.js';
+import { LITE } from './device.js';
+import { SPACE } from './sky.js';
+import { seeded } from './red-space-ring.js';
+export const RAIN = 190, EVENING = 9; // seconds; ship's hours
+export function starRain(W) {
+  const N = { at: -1, v: 0, me: null }, u = { ...U, uC: SPACE.uPc, uT: { value: 0 }, uAmt: { value: 0 }, uGround: { value: 0 }, uPxl: { value: .001 }, uLeft: { value: 0 } }; let on = false; const kept = W.store.get('redrain'); N.fell = Number.isFinite(kept?.at) ? kept.at : -1e9;
+  const make = () => { if (N.me) return; const n = (LITE ? 42 : 96) * 3, r = seeded(63), A = new Float32Array(n * 4); for (let i = 0; i < n; i += 3) { const a = r(), b = r(), c = r(); for (let j = 0; j < 3; j++) A.set([a, b, c, j], (i + j) * 4); } const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([-1, 0, 0, 1, 0, 0, -1, 1, 0, 1, 1, 0], 3)); g.setIndex([0, 1, 2, 2, 1, 3]); g.setAttribute('aA', new THREE.InstancedBufferAttribute(A, 4)); g.instanceCount = n;
+    N.me = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, blending: THREE.AdditiveBlending, uniforms: u, vertexShader: /* glsl */`
+      attribute vec4 aA; uniform vec3 uC; uniform float uT, uAmt, uGround, uPxl, uLeft; varying vec4 vP, vC; varying vec3 vL;
+      float h1(float n){ return fract(sin(n * 12.9898) * 43758.5453); } float ease(float x){ return 1. - pow(1. - clamp(x, 0., 1.), 1.6); }
+      void main(){ gl_Position = vec4(2., 2., 2., 1.); float P = 5.2 + 5.5 * aA.x, ph = uT / P + aA.y, n = floor(ph), f = fract(ph) * P, s = aA.z * 91. + n * 7.31, t0 = (n - aA.y) * P, r0 = h1(s), r1 = h1(s + 1.), r2 = h1(s + 2.), r3 = h1(s + 3.), r4 = h1(s + 4.), j = aA.w;
+        /* how many: a few, then many, then a few */ float rate = uAmt * (.09 * step(1.5, t0) + .91 * smoothstep(20., 70., t0) * (1. - smoothstep(112., ${RAIN.toFixed(0)}., t0))) * step(t0, ${(RAIN - 3).toFixed(0)}.); rate = max(rate, uLeft); if (r0 > rate || t0 < 0. && uLeft <= 0.) return; float big = step(.72, r4); if (j > .5 && big < .5) return; /* only the large ones break up */
+        float L = mix(1.3, 3.2, r3) * (1. + big * .7) * (1. + uGround * .4) * (1. - j * .13); if (f > L + 1.6) return; float x = position.y, br = big * smoothstep(.30, 1., x) * (j - 1.) ;
+        vec3 a, d; float len; if (uGround < .5) { vec3 c = -normalize(uC), ah = normalize(vec3(0., 0., -1.) + c * c.z), ri = cross(ah, c); float th = mix(.36, .80, sqrt(r1)), az = (r2 - .5) * 2.6; vec3 m = c * cos(th) + (ah * cos(az) + ri * sin(az)) * sin(th); d = normalize(-ri * .86 + ah * .30 - m * dot(-ri * .86 + ah * .30, m)); len = mix(.060, .170, r3); a = uC + m * (1.050 + .055 * h1(s + 5.)); }
+        else { float el = mix(.24, 1.25, r1), az = r2 * 6.2832; a = vec3(sin(az) * cos(el), sin(el), -cos(az) * cos(el)); vec3 R = normalize(vec3(.55, .78, .30)); d = normalize(a - R * dot(a, R) + 1e-3); len = mix(.14, .52, r3); }
+        /* the way of it: x runs from where it began to where it is now, and a little further, for its own light */ float now = ease(f / L), e = mix(0., now, x), wd; vec3 side = normalize(cross(d, a)); vec3 q = a + d * len * e + side * br * len * .055 * e; if (uGround < .5) q -= normalize(a - uC) * (.042 + .045 * h1(s + 5.)) * e * (.75 + .25 * e); else q = normalize(q);
+        vec4 v = mat4(mat3(viewMatrix)) * vec4(q, 1.), v2 = mat4(mat3(viewMatrix)) * vec4(q + d * .001, 1.); if (v.z > -.01) return; vec2 g = normalize(v2.xy / -v2.z - v.xy / -v.z + 1e-7), o = vec2(-g.y, g.x); float px = uPxl * -v.z, W_ = px * (5. + 5. * big); v.xy += o * position.x * W_ + g * W_ * (x * 2. - 1.); 
+        float m2 = len * now / max(px, 1e-6); /* how long it is on the screen */ vP = vec4(position.x * W_ / px, x * (m2 + 2. * W_ / px) - W_ / px, m2, W_ / px); vL = vec3(L, f, now); float fl = (.55 + .45 * sin(3.14 * min(f / L, 1.))) * (1. + .9 * step(.80, h1(floor(f * 9.) + s))) * (1. - smoothstep(.82, 1.0, f / L)); vC = vec4(mix(vec3(1., .60, .28), vec3(.74, .56, 1.), step(.55, r2)), fl * (.55 + .75 * big) * (j < .5 ? 1. : .6)); gl_Position = projectionMatrix * v; gl_Position.z = gl_Position.w * .999999; }`, fragmentShader: `precision highp float; uniform float uHdr; varying vec4 vP, vC; varying vec3 vL; void main(){ float y = vP.x, l = vP.z - vP.y, s = clamp(vP.y / max(vP.z, 1.), 0., 1.) * vL.z, t = vL.y - vL.x * (1. - pow(1. - min(s, .9999), .625)); float head = exp(-(l * l + y * y) / 2.4) * 5. + exp(-(l * l * .35 + y * y) / 11.) * .22, w = .75 + .10 * max(t, 0.) , tr = l > 0. ? exp(-y * y / (w * w * 1.6)) * exp(-max(t, 0.) * 1.35) * step(0., vP.y) : 0.; vec3 c = vec3(1., .93, .84) * head * vC.w + vC.rgb * tr * (.16 + .75 * exp(-max(t, 0.) * 4.)) * 1.6; gl_FragColor = vec4(c, 1.); ${SQUEEZE} }` })); N.me.frustumCulled = false; N.me.renderOrder = 904; N.me.visible = false; N.me.name = 'shooting stars'; W.scene.add(N.me); };
+  N.make = function* () { make(); yield 0; };
+  const tick = (t, dt) => { if (N.at >= 0 && (N.at += dt) > RAIN + 4) { N.at = -1; N.v = 0; }
+    const R = W.room, camp = R?.id === 'planet' && !W.flight?.on, eve = camp && (W.night || 0) > .3 && W.clock.at - N.fell < EVENING && W.clock.at >= N.fell, see = camp ? eve : N.at >= 0 && !!W.sky?.visible; if (!see && N.at < 0) { if (N.me) N.me.visible = false; if (!camp && W.clock.at - N.fell > EVENING) { on = false; W.updates.splice(W.updates.indexOf(tick), 1); } return; } if (!see) { if (N.me) N.me.visible = false; return; }
+    if (!N.me) make(); N.me.visible = true; u.uGround.value = camp ? 1 : 0; u.uT.value = N.at >= 0 ? N.at : 300 + (t % 5000); u.uAmt.value = N.v; u.uLeft.value = camp ? .10 * Math.min(1, ((W.night || 0) - .3) * 2) : 0; u.uPxl.value = Math.tan(W.cam.fov * Math.PI / 360) / (W.post?.h || 900) * 2; };
+  const run = () => { if (!on) { on = true; W.updates.push(tick); } };
+  N.go = (v, from = 0) => { N.v = v; N.at = v ? from : -1; if (v) run(); else if (N.me) N.me.visible = false; };
+  N.off = () => { N.at = -1; N.v = 0; if (N.me) N.me.visible = false; };
+  N.keep = () => { N.fell = W.clock.at; W.store.set('redrain', { at: N.fell }); run(); };
+  if (W.clock && W.clock.at - N.fell < EVENING) run(); return N;
+}

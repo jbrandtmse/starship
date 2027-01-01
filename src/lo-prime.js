@@ -14,7 +14,7 @@ export function* prime(W, what, ms = 4) {
         r.setRenderTarget(t);
         do { const o = leaves[n++], c = o.frustumCulled, up = []; for (let p = o; p && p !== W.scene; p = p.parent) { up.push([p, p.visible]); p.visible = true; } o.frustumCulled = false; if (up.at(-1)?.[0].parent === W.scene) { cam.position.copy(W.cam.position); cam.quaternion.copy(W.cam.quaternion); r.render(W.scene, cam); } o.frustumCulled = c; for (const [p, v] of up) p.visible = v; } while (n < leaves.length && performance.now() - t0 < ms);
       } finally { r.setRenderTarget(old); W.scene.children.forEach((o, i) => { if (i < top.length) o.visible = top[i]; }); leaves.forEach((o, i) => { o.visible = vis[i]; }); W.shadows.l.forEach((l, i) => { l.shadow.needsUpdate = due[i]; }); }
-      yield 0;
+      yield performance.now() - t0 > 45 ? .4 : 0; /* some drivers only make a shader when something is drawn with it, and nothing helps against that: then at least not two of them running */
     }
   } catch (e) { console.warn('lo-prime', e); } finally { t.dispose(); }
   return n;

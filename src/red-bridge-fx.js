@@ -1,0 +1,15 @@
+// The small sounds of the bridge and the corridors during the red alert: what spits, falls, boils and rolls. The music, the shots and the ship herself are red-sound*.js.
+import { FX } from './audio-fx.js';
+import { rnd } from './audio-synth.js';
+/* a panel spits: a crack, and then a handful of hot things that land */
+FX.redspark = (a, d, t, p) => { a.noise(d, t, .012, { g: .75, a: .0005, F: [['highpass', 1500 * p, .6]] }); a.tone(d, t, [900 * p, 160 * p], .05, { type: 'sawtooth', g: .20, a: .001, lp: 3200 }); a.noise(d, t + .01, .34, { a: .004, r: .2, g: .26, am: [[70, 120, 48], .9], F: [['bandpass', [5200 * p, 2600 * p], .9]] }); for (let i = 0; i < 9; i++) { const q = t + .12 + rnd(.75) * rnd(.3, 1), f = rnd(3200, 7200) * p; a.tone(d, q, f, rnd(.012, .04), { g: rnd(.01, .045), a: .0008 }); } };
+/* the cover drops open, and a cable comes down as far as it can */
+FX.redcable = (a, d, t, p) => { a.modes(d, t, [[540 * p, .3, .22], [1310 * p, .2, .14], [2480 * p, .1, .08]]); a.noise(d, t, .03, { g: .4, a: .001, F: [['bandpass', 1500, .8]] }); a.noise(d, t + .05, .34, { a: .05, r: .1, g: .20, F: [['bandpass', [900 * p, 2300 * p], 1]] }); a.tone(d, t + .40, [130 * p, 88 * p], .16, { g: .34, a: .002 }); a.noise(d, t + .40, .06, { g: .26, F: [['lowpass', 900, .6]] }); for (const q of [.62, .80, .95]) a.noise(d, t + q, .04, { g: .10 * (1.2 - q), F: [['bandpass', 1200 * p, 1.2]] }); };
+/* clay, earth, and one leaf */
+FX.redpot = (a, d, t, p) => { a.tone(d, t, [170 * p, 90 * p], .14, { g: .42, a: .001 }); a.modes(d, t, [[610 * p, .12, .20], [1130 * p, .08, .14], [2050 * p, .05, .08]]); a.noise(d, t, .05, { g: .5, a: .001, F: [['bandpass', 1500, .7]] }); a.noise(d, t + .04, .55, { a: .02, r: .4, g: .15, am: [[40, 22], .8], F: [['bandpass', [2300, 900], .7]] }); };
+/* the lid of the coffee machine: it has been asked to hold as well */
+FX.redkettle = (a, d, t, p) => { a.modes(d, t, [[920 * p, .5, .16], [2210 * p, .3, .12], [3900 * p, .2, .06]]); a.noise(d, t + .02, 2.6, { a: .06, r: 1.1, g: .24, am: [[19, 31, 23], .5], F: [['highpass', 1500, .5], ['peaking', [2900 * p, 4400 * p, 3300 * p], 3, 10]] }); for (let i = 0; i < 12; i++) a.modes(d, t + .1 + i * .13 + rnd(.03), [[rnd(880, 1000) * p, .06, .05], [2210 * p, .05, .03]]); };
+/* the high one. It has been two minutes away since the ship was launched */
+FX.redlunch = (a, d, t, p) => { for (const [k, f] of [[0, 1174.7], [.34, 1396.9], [.68, 1864.7]] /* in B flat, like everything aboard, and like the low one (red-sound-small.js) */) { a.modes(d, t + k, [[f, 2.2, .16], [f * 1.003, 2.0, .09], [f * 2.76, .8, .05], [f * 5.4, .25, .02]], 1, p); a.noise(d, t + k, .008, { g: .10, a: .0008, F: [['highpass', 4000, .5]] }); } };
+/* boots, a good many, round the bend of a corridor */
+FX.redboots = (a, d, t, p) => { for (let i = 0; i < 16; i++) { const q = t + i * .155 + rnd(.05), u = i / 16, g = Math.sin(u * Math.PI) * .20; for (const l of [0, rnd(.05, .09)]) { a.tone(a.pan(-.7 + 1.4 * u, d), q + l, [120 * p, 70 * p], .07, { g, a: .003 }); a.noise(a.pan(-.7 + 1.4 * u, d), q + l, .03, { g: g * .7, F: [['lowpass', 900, .6]] }); } } };
