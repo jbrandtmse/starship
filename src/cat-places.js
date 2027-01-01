@@ -4,6 +4,7 @@ export const PLACES = {
   bridge: [{ at: [0, .12, -8.44], yaw: 2.9, pose: 'loaf', up: [1.45, -.54, -8.3] /* the captain's chair */ }, { at: [0, .33, -6.05], yaw: .25, pose: 'loaf', up: [-.13, -.54, -5.3] /* on the plotting table, under the planet */ }],
   study: [{ at: [.58, .78, -5.26], yaw: .5, pose: 'loaf', up: [.71, 0, -5.62] }, { at: [1.98, .46, -1.67], yaw: -1.2, pose: 'curl', up: [1.7, 0, -1.95] }],
   observation: [{ at: [.55, .75, -4.42], yaw: .2, pose: 'loaf', up: [.95, 0, -4.43] }, { at: [-.42, .47, -8.7], yaw: 2.6, pose: 'sit', up: [-.42, 0, -8.36] }],
+  side: [{ at: [-2.425, .128, -1.02], yaw: 1.57, pose: 'curl', up: [-1.95, 0, -1.02] /* there is one pigeon-hole that is not for visitors */ }, { at: [2.37, .515, -1.94], yaw: -1.5, pose: 'loaf', up: [1.85, 0, -1.94] }],
   captain: [{ at: [2.78, .58, -5.47], yaw: -.6, pose: 'curl', up: [2.78, 0, -4.8] }, { at: [4.05, .92, -.60], yaw: -2.4, pose: 'sit', up: [3.8, 0, -.85] }, { at: [-2.83, .45, -3.67], yaw: 1.2, pose: 'side', up: [-2.65, 0, -3.3] }],
   cabin: [{ at: [.96, .68, -5.40], yaw: -.5, pose: 'loaf', up: [.96, 0, -4.38] }],
   bunks: [{ at: [-.04, .49, -5.72], yaw: .15, pose: 'sit', up: [-.04, 0, -5.36] }],

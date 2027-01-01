@@ -410,13 +410,15 @@ export const DONE = { Amankwah: ['Go and look at something. I shall still be her
 export const SHIP = {
   before: [{ q: 'What do you know about the Eventually?', a: 'She is a freighter of some ninety metres, with seven people and one kitchen. Her flags do not mean anything. I find that restful. ... Have you had something to eat?' },
     { q: 'What about the chair they have for us?', a: 'It is one chair. ... I have been thinking about the ocean. Did you know that it has got a new sound in it, since Tuesday? I could play it to you.' },
-    { q: 'You changed the subject.', a: 'Did I? ... Yes. I did. It was a good subject. I have several more. There is one about bread.' }],
+    { q: 'You changed the subject.', a: 'Did I? ... Yes. I did. It was a good subject. I have several more. There is one about bread.' },
+    { q: 'Is that gangway safe?', a: 'It is held together by the opinion of a lady of eighty-one. I have been looking at it from outside for an hour. I would trust it with anybody.' }],
   after: [{ q: 'What do you think about the Eventually?', a: 'I can see her kitchen window from most of my own. They have had eleven years of a thing that they need not have kept. They dusted it. I have looked up what one says to people like that. I have not found it yet.' },
-    { q: 'And the chair?', a: 'I know where it is. I always know where it is now. I look in on it rather more often than I need to.' }],
+    { q: 'And the chair?', a: 'I know where it is. I always know where it is now. I look in on it rather more often than I need to.' },
+    { q: 'What is the gangway made of?', a: 'I have counted forty-one pieces. Eleven of them have been sat on, nine have been slept under, and one has been to a great many circuses. ... I had not known that one could make a corridor out of that.' }],
   gone: [{ q: 'Where is the Eventually now?', a: 'Eleven degrees to port of nothing in particular, and in no hurry. I leave a window lit on that side. It costs very little.' }],
   found: 'freighter' };
 
-/* what our own people say about it: added to their blocks (life-words.js). {alongside} once, as soon as they have heard that she is there; {here} only while she is; {freighter} once, when she has gone; {=freighter} for as long as one likes; {evchair} the chair stands in the Core; {evgalley} {evlounge} {evnap} {evwarm} {evdrive} {evlift} {evbridge} one of them has been there; {evsupper} {evengine} those parts of a day have been done; {lately} she has not been gone for two days */
+/* what our own people say about it: added to their blocks (life-words.js). {alongside} once, as soon as they have heard that she is there; {here} only while she is; {freighter} once, when she has gone; {=freighter} for as long as one likes; {evchair} the chair stands in the Core; {evgalley} {evlounge} {evnap} {evwarm} {evdrive} {evlift} {evbridge} one of them has been there; {evsupper} {evengine} those parts of a day have been done; {evfoot} somebody has walked across; {lately} she has not been gone for two days */
 export const CREW = `
 + Varga
 .{alongside here} She asked for permission to come alongside, and then she apologised for being early. She was eleven years late. I liked her at once.
@@ -424,15 +426,19 @@ export const CREW = `
 .{=freighter evchair} I went down and looked at that chair. I did not sit on it. I stood behind it for a while, with my hand on the back.
 + Okafor
 .{alongside here} There is a ship to starboard, and I have no form for her. I asked what her business was. She said “tea”. I have put tea.
+.{evfoot here} I went over that thing myself, to see whether it was safe. It is not safe. It is very nice. I have put “nice”.
 .{freighter} The log has the time at which she left. I have had to put a range.
 + Tanaka
 .{alongside here} Do you know what she does, flat out? Do NOT laugh. I could walk it. I could walk it backwards, and wave.
+.{evfoot here} I let go in the middle and spun. ELEVEN times. Then there was a very old lady looking at me. She said, “Other way, now, or you will come undone.”
 .{freighter} They let me hold their wheel. It has a knitted cover on it. I have not been able to feel the same about ours.
 + Petrova
 .{alongside here} She keeps station by leaning. I have measured it. She leans, and we are there. It is not navigation. It is manners.
+.{evfoot here} There are three metres in there that are on nobody’s chart. I have drawn them in. I have not coloured them.
 .{freighter} I plotted her course for home. It has a bend in it for which there is no reason at all. It goes past our window.
 + Silva
 .{alongside here} She has a bell with a sock on it. I can hear it from here. It says “hm”.
+.{evfoot here} If one puts an ear to the round door, one can hear it breathe. ... It is only cloth. I know that it is only cloth.
 .{freighter} I can still hear them, very faintly. Somebody is laughing, and somebody is putting plates away. I have not logged it. It is not a signal.
 + Aln
 .{alongside here} They shook my hand. Then they looked at their own, and then they shook it again. I was not offended. I was knitted for.
@@ -446,6 +452,7 @@ export const CREW = `
 .{freighter evbridge} The cloth on the old lamp had been folded in three. I left it so for a whole night. Then I folded it in four. I have been sorry ever since.
 + Sato
 .{alongside here} I offered them cabins. The small one asked how many people slept in each. I said one. She was so sorry for us.
+.{evfoot here} They let me look at the hoops. One of them is off a bicycle. I asked which of them was holding it up. She said, “All of them. That is how one does it.”
 .{freighter} They stripped the beds that they had not slept in. I do not know what to do about that. I have written to thank them.
 + Haddad
 .{alongside here} One of them is taller than any of our doors, and she caught a glass behind her back. I have asked her to teach me. She said, “Teach you what?”
@@ -467,6 +474,7 @@ export const CREW = `
 .{freighter} They gave me an onion that has been round eleven suns. I have planted it. It is taking its time.
 + Bram
 .{alongside here} Seven patterns, and every one of them comes through with a bit of fluff on it. I don’t mind telling you, that’s the nicest dais I’ve ever swept.
+.{evfoot here} I hear that one can walk across now. Through a TABLECLOTH. Forty years in transporters, and I have lost a customer to a tablecloth.
 .{freighter} They left their mat. The one for their kitchen floor. They said I’d want it, for the next time. ... For the next time, they said.
 + Olsen
 .{alongside here} I counted their socks. Fourteen, all hand-made, and not a hole that was not mended. I had to go and sit down.

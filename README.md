@@ -36,7 +36,7 @@ If it runs slowly, add `?q=med` or `?q=low` to the end of the address (`uss-clau
 
 | Deck | Compartments |
 | --- | --- |
-| 1 Command | Bridge, Captain's Study, Observation Room |
+| 1 Command | Bridge, Captain's Study, Observation Room, Side Door |
 | 2 Residence | Captain's Quarters, Officer's Cabin, Crew Cabin, Your Cabin, Gymnasium |
 | 3 Science | Science Laboratory, Sickbay, Conservatory, Star Chart |
 | 4 Commons | Transporter Room, The Long View (forward lounge), Galley, Elsewhere (the room that can be anywhere) |
@@ -117,7 +117,7 @@ Every night you have had stays in the night book beside the chair. Ask the capta
 
 The small ship that blinked back on the night watch comes alongside, slowly, in broad daylight. She is called the *Eventually*. Seven people, one kitchen, nine thousand chairs and nobody to sit on them; and she has a delivery for us, eleven years late, because it said "no hurry" on the slip.
 
-Watch her come from the bridge or the Observation Room. Then go across: Chief Bram will put you down on her kitchen floor, which is the only part of her that he trusts. Take your boots off. There is tea.
+Watch her come from the bridge or the Observation Room. Then go across, on foot or by transporter: Chief Bram will put you down on her kitchen floor, which is the only part of her that he trusts. Take your boots off. There is tea.
 
 | Where | What there is |
 | --- | --- |
@@ -129,6 +129,21 @@ Watch her come from the bridge or the Observation Room. Then go across: Chief Br
 There is something to be done in each of them, in nearly any order, and for whoever stays there is an evening. Allow half an hour for all of it; or go home whenever you like (B), and nobody will mind: they are in no hurry. Her people come across to us as well. One of them would like to know who lives in the lift.
 
 She is really out there. Fly round her in the shuttle, or look for her on a walk outside. And if you order the drive engaged while she lies alongside, we move and she does not, and she has to come after us.
+
+#### The gangway
+
+Or walk. For as long as she lies alongside there is a gangway between the two ships: 52 metres of cloth, sewn together from everything that seven people could spare. Two tents, a circus, somebody's curtains, eleven years of tablecloths. Our end of it is on deck 1, behind a door that had said STORES for as long as anybody could remember.
+
+| On the way | What there is |
+| --- | --- |
+| The Side Door | A room with a round door that rolls. It only opens when the door to the corridor is shut; the other way round as well |
+| The cloth | It breathes, and the sun comes through it. The last stretch is steep: everything aboard her is uphill |
+| The middle | A few metres where neither ship's gravity reaches. Walk off the end of the carpet. Push off with Space, or let go of everything and stay there for a while |
+| Her side door | Nobody has ever knocked at it. You could |
+
+Her people use it as well. If you meet Madame Roux with a needle, she may want something out of your pocket.
+
+If you watch from the Observation Room or the bridge when she has come, you can see it being put out. Add `?gangway` to the address to begin at the Side Door.
 
 She comes by herself once you have had a night watch, or have been about the ship for a while, and again every ten days or so. To send for her, ask from the captain's chair ("Ask whether anybody is about"); or add `?freighter` to the address, or `?freighter=here` if you are the one in a hurry.
 
@@ -183,7 +198,7 @@ On a phone there is a second round button for the stare, and "Your own eyes" is 
 
 ### Behind the walls
 
-There is a cat flap in your cabin, and nobody can tell you who put it on the drawings. There is one in every other compartment too, if you look low enough. You would not fit. She would, and there are days when she will let you look out through her. What is in there is for you to find; start with the bottles, look out of the gratings now and then, and when you think that you are at the bottom, go down.
+There is a cat flap in your cabin, and nobody can tell you who put it on the drawings. There is one in nearly every other compartment too, if you look low enough. You would not fit. She would, and there are days when she will let you look out through her. What is in there is for you to find; start with the bottles, look out of the gratings now and then, and when you think that you are at the bottom, go down.
 
 ### Gravity off
 

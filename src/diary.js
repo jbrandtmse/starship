@@ -10,7 +10,7 @@
 import { QS } from './device.js';
 export function diary(W) {
   const C = W.clock, had = W.store.get('diary'), last = {}; for (const id of ['party', 'concert', 'watch', 'work', 'visit', 'red']) if (had && typeof had === 'object' && Number.isFinite(had[id]) && had[id] >= 0 && had[id] < 1e6) last[id] = had[id];
-  const asked = ['birthday', 'concert', 'nightwatch', 'work', 'freighter', 'harbour', 'redalert'].find(k => QS.has(k)), only = { birthday: 'party', concert: 'concert', nightwatch: 'watch', work: 'work', freighter: 'visit', harbour: 'visit', redalert: 'red' }[asked] || null; let first = null, till = -1;
+  const asked = ['birthday', 'concert', 'nightwatch', 'work', 'freighter', 'gangway', 'harbour', 'redalert'].find(k => QS.has(k)), only = { birthday: 'party', concert: 'concert', nightwatch: 'watch', work: 'work', freighter: 'visit', harbour: 'visit', gangway: 'visit', redalert: 'red' }[asked] || null; let first = null, till = -1;
   const D = W.diary = { on: null, last, only,
     set(id, v) { if (v) { if (D.on && D.on !== id) return false; D.on = id; return true; } if (D.on === id) { D.on = null; last[id] = +C.at.toFixed(2); W.store.set('diary', last); } return true; },
     free: id => !!((!D.on || D.on === id) && W.started && W.room && !W.room.world && !W.room.outdoors && !['eva', 'airlock', 'ways', 'shaft'].includes(W.room.id) && !W.ride && !W.float && !W.modal && !W.quiet && !W.shot && !W.alert && !W.intro?.active && !W.suited && !W.paws?.on && !W.flight?.on && !W.dive?.on && !W.warming && W.gravity?.state === 'on' && !W.trouble?.now && !W.story?.carry?.() && !W.story?.due && !W.holo?.busy && !W.beaming?.() && !W.liftDead),

@@ -72,6 +72,7 @@ export const CUPS = { label: 'Put a hand there', at: 'It has got as far as the e
 export const TEA = {
   goal: { shoes: ['Take your boots off', 'By the row. There is a gap'], mug: ['Take the eighth mug', 'Over the worktop. It has no name on it'], sit: ['Sit down', 'Any chair that is free'], slip: ['Read the slip', 'It is eleven years old'], drink: ['Drink your tea', 'There is no hurry'] },
   shoes: 'Shoes.', shoes2: ['Shoes. By the row. There is a gap.', 'She means the boots. She means you. It is all right. She says it to everybody. She said it to the man from the insurance.'], shoes3: 'Give them here. ... There. Now you live here, for as long as it lasts.',
+  slippers: { first: [['Amankwah', 'Shoes. ... Those are slippers.'], ['Roux', 'They are good ones. Somebody has thought about those.'], ['Amankwah', 'They came over in their SLIPPERS. ... Then you live here already.']], again: [['Amankwah', 'Shoes. ... No. Of course not. Come in.']] },
   feet: [['Roux', 'Cold feet. I can hear it.'], ['Amankwah', 'That is better. Now one knows where you are.']],
   mug: [['Amankwah', 'The eighth. It is for whoever comes.'], ['Blount', 'It has been a while.'], ['Amankwah', 'It has been washed every Sunday.'], ['Blount', 'Three hundred and twelve Sundays. ... One we forgot.']], mug2: 'The hook at the end. It is not a trap. It is a mug.', mug3: 'I shall do it. There. It was only shy.', pour: 'Say when. ... You do not have to. I know when.', sit: 'Sit. Anywhere that is not a plate.', sit2: 'Whichever is free. They do not mind. They are chairs.',
   chair: {
