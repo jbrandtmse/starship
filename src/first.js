@@ -88,7 +88,7 @@ export function first(W) {
 
   F.due = fresh || !!forced; /* then nobody hangs a list of keys beside her (main.js): she has them shown one at a time, when they are wanted */ const arr = B.arrive; if (fresh || forced && !PLACES[forced]) B.arrive = [0, -1.95, 0]; /* close enough to her to be looked at */ let begun = 0, px = 0, pz = 0; W.updates.push((t, dt) => {
     /* she is there from the first picture on */ if (!begun && (fresh || forced) && C.ready && M.where && (W.started || W.intro?.active) && W.room === B) { begun = 1; if (!PLACES[forced]) perch(); wait = .01; }
-    if (begun && !F.on && wait >= 0 && W.started && !W.intro?.active && W.room) { wait = -1; B.arrive = arr; F.start(PLACES[forced] ? { way: forced } : { hello: 1 }); }
+    if (begun && !F.on && wait >= 0 && W.started && !W.intro?.active && W.room) { wait = -1; F.met = 1; B.arrive = arr; F.start(PLACES[forced] ? { way: forced } : { hello: 1 }); }
     if (!F.on) return; if (M.S) { M.S.next = 1e9; M.S.greet = 1; } went += H(W.p.x - px, W.p.z - pz) < 1 ? H(W.p.x - px, W.p.z - pz) : 0; px = W.p.x; pz = W.p.z; if (now && (DONE[now]() || W.t > gone || W.modal)) hide(); X?.tick(dt); marks(); });
   if (DBG) F.L = L; return F;
 }
