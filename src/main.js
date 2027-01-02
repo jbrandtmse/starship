@@ -21,6 +21,7 @@ import { catMind } from './cat-mind.js';
 import { worlds, LATE } from './worlds.js';
 import { visit } from './ev.js';
 import { red } from './red.js';
+import { first } from './first.js';
 import { shipTime } from './ship-time.js';
 import { words } from './life-memory.js';
 import { shipLight } from './ship-light.js';
@@ -32,6 +33,7 @@ import { concert } from './concert.js';
 import { nightwatch } from './nightwatch.js';
 import { work } from './work.js';
 import { found } from './found.js';
+import { chartMap } from './chart-map.js';
 import { photo } from './photo.js';
 import { low } from './low.js';
 import { paws, nosed } from './paws.js';
@@ -39,7 +41,7 @@ import { ways } from './ways.js';
 import { Headroom, follow, settle } from './headroom.js';
 
 const $ = i => document.getElementById(i), DBG = QS.has('debug'), cl = THREE.MathUtils.clamp, DATA = window.__DATA || {};
-const step = (p, t) => new Promise(r => { const b = $('bar'); if (b) { b.firstChild.style.width = p + '%'; $('lt').textContent = t; } setTimeout(r, 12); });
+const step = (p, t) => new Promise(r => { window.__door?.step(p, t); setTimeout(r, 12); }); // the front door (door.js) shows it
 const again = f => LATE && window.__sc?.rooms?.[f.split('.')[0]]?.later;
 export const bytes = f => { const s = atob(DATA[f]), a = new Uint8Array(s.length); if (!again(f)) delete DATA[f]; /* each file is needed once, except by a world that comes and goes */ for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; };
 export const gunzip = async f => new Uint8Array(await new Response(new Blob([bytes(f)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
@@ -131,7 +133,7 @@ async function boot() {
   W.menu = (title, sub, items) => { const p = openPanel(title, sub), d = document.createElement('div'); d.className = 'opt'; for (const q of items) { const b = document.createElement('button'); b.textContent = curl(q.t); if (q.s) { const s = document.createElement('small'); s.textContent = curl(q.s); b.append(s); } b.onclick = () => { W.closePanel(); q.act?.(); /* 'not now' has nothing to do */ }; d.append(b); } p.append(d); d.firstChild?.focus(); };
   W.snd = new Sound(W); W.sfx = (n, v = 1, o) => W.snd.play(n, v, o); W.seen = new Set();
   const TOUR = LIST.filter(r => !r.corridor && !r.lift && !r.quiet); const tour = () => W.found?.bar(); // what has been found, and where one has been (found.js)
-  W.map = () => { if (W.ride) { W.say(null, W.ride.label ? `Finish here first. ${W.ride.label}: press ${touch ? 'the round button' : 'Space'}.` : 'One moment.'); return; } const p = openPanel('Ship map', 'Choose a compartment to go straight there. A dot marks the ones you have visited.'); for (let d = 1; d <= 6; d++) { const rs = TOUR.filter(r => r.deck === d && !r.world); if (!rs.length) continue; const e = document.createElement('div'), l = document.createElement('span'), q = document.createElement('div'); e.className = 'deck'; q.className = 'rooms'; l.textContent = `Deck ${d} ${['Command', 'Residence', 'Science', 'Commons', 'Security', 'Engineering'][d - 1]}`; for (const r of rs) { const b = document.createElement('button'); b.textContent = r.name; if (W.seen.has(r.id)) b.classList.add('seen'); if (W.room?.id === r.id) b.classList.add('here'); if (W.story?.room() === r.id) { b.classList.add('next'); b.title = 'The story goes on here'; } if (W.trouble?.room() === r.id) { b.classList.add('call'); b.title = 'You are needed here'; } b.onclick = () => { W.closePanel(); W.fade(() => W.go(r.id, ...(r.arrive || [0, -1.3, 0]))); }; q.append(b); } e.append(l, q); p.append(e); } W.ev?.onMap?.(p); /* and whoever is alongside (ev.js) */ };
+  chartMap(W, TOUR); // the map, which everybody has drawn (chart-map.js): W.map(), W.chart
   let fadeT = null; const fades = []; W.fading = () => !!fadeT; W.fade = (fn, sec = .35) => { if (fadeT) { fades.push([fn, sec]); return; } fadeT = { p: 0, fn, sec }; }; // a fade asked for during another waits its turn
   const hot = W.hot = []; // lights sorted for this frame
   const lights = () => { hot.length = 0; for (const l of W.lights) { if (!l.on || l.k <= .001 || (l.R && !show.has(l.R.id))) continue; const d = l.p.distanceTo(cam.position); if (d < l.r + 24) hot.push([d - l.k, l]); } hot.sort((a, b) => a[0] - b[0]); const n = Math.min(LN, hot.length); for (let i = 0; i < n; i++) { const l = hot[i][1]; U.uLP.value[i].set(l.p.x, l.p.y, l.p.z, l.r); U.uLC.value[i].set(l.c.r * l.k, l.c.g * l.k, l.c.b * l.k, 0); } U.uLN.value = n; };
@@ -139,7 +141,7 @@ async function boot() {
   /* input */
   const K = new Set(); let started = false, drag = null, userPitch = 0, help = true, idle = 0, lookY = 0; W.keys = K; const MOVE = { ArrowUp: 'f', KeyW: 'f', ArrowDown: 'b', KeyS: 'b', ArrowLeft: 'l', ArrowRight: 'r', KeyA: 'sl', KeyD: 'sr', KeyQ: 'l', KeyE: 'r', KeyR: 'u', PageUp: 'u', KeyF: 'd', PageDown: 'd' };
   const start = W.start = () => { if (started) return; started = true; W.started = 1; document.documentElement.classList.add('on'); const T = $('title'); if (T) { T.style.opacity = 0; T.inert = true; setTimeout(() => T.remove(), 1000); } W.snd?.start(); canvas.focus(); if (W.intro) W.intro.go(); else landed(); };
-  const landed = W.landed = () => { zone = ''; $('hud').style.opacity = 1; $('help').style.opacity = 1; setTimeout(() => { if (help) { $('help').style.opacity = 0; help = false; } }, 14000); };
+  const landed = W.landed = () => { zone = ''; $('hud').style.opacity = 1; if (W.first?.due) { help = false; return; } $('help').style.opacity = 1; setTimeout(() => { if (help) { $('help').style.opacity = 0; help = false; } }, 14000); };
   const down = W.press = c => { if (W.photo?.on) return W.photo.key(c); /* the keys are the camera's (photo.js) */ if (W.modal) { if (c === 'Escape' || c === 'KeyM' || c === 'KeyJ' || c === 'KeyN') { W.closePanel(); return true; } return false; } if (MOVE[c] || c === 'Space' || c === 'Enter') { if (!started) { start(); return true; } if (W.intro?.flying) { W.intro.skip(); return true; } if (c === 'Space' || c === 'Enter') interact(); else K.add(MOVE[c]); return true; } if (c.startsWith('Shift')) K.add('run'); if (!started) return; if (c === 'KeyM') W.map(); if (c === 'KeyJ') W.story?.open(); if (c === 'KeyN') W.found?.open(); if (c === 'Escape' && W.sit) W.stand(); if (c === 'KeyH') { help = !help; $('help').style.opacity = +help; } W.onKey?.(c); };
   addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.target.tagName === 'BUTTON' && (e.code === 'Space' || e.code === 'Enter')) return; if (e.repeat) { if (MOVE[e.code] || e.code === 'Space') e.preventDefault(); return; } if (down(e.code)) e.preventDefault(); }); addEventListener('keyup', e => { K.delete(MOVE[e.code]); if (e.code.startsWith('Shift')) K.delete('run'); }); addEventListener('blur', () => { K.clear(); drag = null; });
   $('go')?.addEventListener('click', start); $('bmap').onclick = () => W.modal ? W.closePanel() : W.map(); $('bsnd').onclick = () => { const on = W.snd?.toggle(), b = $('bsnd'); b.classList.toggle('off', on === false); b.lastElementChild.textContent = on === false ? 'Muted' : 'Sound'; b.setAttribute('aria-pressed', on === false); canvas.focus(); }; $('use').addEventListener('pointerdown', e => { e.preventDefault(); interact(); });
@@ -208,7 +210,7 @@ async function boot() {
   for (const R of Object.values(W.rooms)) { const cr = typeof R.crew === 'function' ? R.crew(R) : R.crew || []; R.people = cr.map(o => { const q = W.crew(R, o); if (!q.look) q.look = () => { const P = who_(), d = Math.hypot(P.x - q.x, P.z - q.z); return W.t - (q.meet ?? -99) < 7 || (d < 2.6 && (W.t + q.ph) % 11 < 6) ? cam.position : q.gazeAt || null; }; return q; }); if (!R.stub) enliven(R); }
   W.updates.push((t, dt) => { for (const q of W.people) { const v = show.has(q.roomId) && !q.hidden; q.show(v); if (q.pass > 0) q.pass -= dt; if (v) try { q.think?.(q, dt, t); q.update(dt); } catch (e) { if (!W.life?.move) throw e; W.life.move.fault(q, e); } /* one person's mistake never stops the picture (life-move.js) */ thin(q, v && (ABROAD.includes(q.roomId) || !!W.rooms[q.roomId]?.aside || W.red?.phase === 'film' /* seen from outside they are a dot behind the glass */), cam); } });
   if (QS.has('line')) { const R = W.room = W.rooms[QS.get('line') || 'bridge']; castIds().forEach((id, i) => W.crew(R, { who: id, dept: ['command', 'engineering', 'science', 'medical', 'security', 'flight'][i % 6], at: [(i % 9 - 4) * .74, -9.4 - (i > 8 ? 1.3 : 0)], up: -.54, face: 0, look: () => W.cam.position })); }
-  shipTime(W); gravity(W); installStare(W); story(W); catMind(W); life(W); diary(W) /* who has the evening */; trouble(W); words(W) /* what they say, and what they remember */; party(W); concert(W); nightwatch(W); work(W); visit(W); red(W); low(W); ways(W); paws(W); found(W); photo(W); shipLight(W) /* last: it lays the night, and what power there is, over what everybody else has done */; tour();
+  shipTime(W); gravity(W); installStare(W); story(W); catMind(W); life(W); diary(W) /* who has the evening */; trouble(W); words(W) /* what they say, and what they remember */; party(W); concert(W); nightwatch(W); work(W); visit(W); red(W); low(W); ways(W); paws(W); found(W); photo(W); first(W) /* whoever has never been here (first.js) */; shipLight(W) /* last: it lays the night, and what power there is, over what everybody else has done */; tour();
   await step(94, 'Clearing the deck'); W.go(only ? list[0].id : 'bridge', 0, -1.3); for (const f of [() => { for (const Q of Object.values(W.rooms)) Q.group.visible = true; }]) f(); { const t = performance.now(); W.warmHands(); W.msHands = Math.round(performance.now() - t); } try { await renderer.compileAsync(scene, cam); } catch (e) { console.warn('not everything could be made ready:', e); } await caughtUp();
   if (W.cat?.body) { await step(95, 'Looking for the cat'); while (!W.cat.body.prepare(24)) await new Promise(r => setTimeout(r, 0)); } // she would take a tenth of a second at a bad moment
   // one real frame in each place that is mostly plants, water or weather, whose parts are only set out when someone arrives: whatever the graphics driver still has to prepare is prepared here, not while they look on

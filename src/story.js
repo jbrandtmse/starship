@@ -67,6 +67,7 @@ const GOSSIP = [
   ['Lt. Cmdr. Jun Nakamura', 'end', '', 'The Corona has gone up a third. By itself. I have decided not to look into it.'],
 ];
 
+export const SPOT = [[-9, -46], [1, -35], [12, -50]]; // where the low, the middle and the high note rise in the lake (and in first.js)
 export function story(W) {
   const R = W.rooms, B = R.bridge, S = W.story = { step: 'listen', told: {} }, K = W.keys;
   /* ---- kept between visits ---- */
@@ -132,7 +133,7 @@ export function story(W) {
     for (const g of GOSSIP) { const [name, a, b, text] = g; if (name !== q.name || S.told[name + a] || n < (a === 'end' ? END : AT[a]) || b && n >= (b === 'end' ? END : AT[b])) continue; S.told[name + a] = 1; save(); W.heed(q, 1); W.lookAt(() => q.headPos(V()), 9); W.sfx('hail', .3, { at: q }); say(q, text); return true; } return false; };
 
   /* ---- 7 to 9: the lake ---- */
-  const P = R.planet, lake = P?.lake, SPOT = [[-9, -46], [1, -35], [12, -50]] /* where the low, the middle and the high note rise */, reyes = 'Dr. Noelani Reyes'; let postAt = null, sing = 6, play = null, fin = null;
+  const P = R.planet, lake = P?.lake, reyes = 'Dr. Noelani Reyes'; let postAt = null, sing = 6, play = null, fin = null;
   const pulse = (n, x, z, k = 1) => lake?.pulse?.(x ?? SPOT[n][0], z ?? SPOT[n][1], n, k);
   const line = [], after = (sec, fn) => line.push([W.t + sec, fn]); W.updates.push(t => { for (let j = line.length; j--;) if (t >= line[j][0]) line.splice(j, 1)[0][1](); });
   const song = (notes, v = 1, vis) => { notes.forEach((n, j) => after(j * 1.05, () => { W.sfx('lake', v, { n }); if (vis && W.room === P) { pulse(n); keyLit[n] = 1; } })); return notes.length * 1050; }, keyLit = [0, 0, 0], keyDown = [0, 0, 0];
@@ -171,7 +172,7 @@ export function story(W) {
   let hail = 6.5, room = null, lastSeen = W.seen.size, told = null; W.updates.push((t, dt) => { { const m = met(); if (m !== told) { told = m; goal(0); } }
     if (W.room !== room) { const from = room; room = W.room; if (from && S.due) then(); if (W.started || DBG) goal(room && S.room() === room.id && from ? 1 : 0); if (room === P && P) { sing = 5; } } if (W.seen.size !== lastSeen) { lastSeen = W.seen.size; save(); }
     if (lit > 0) lit -= dt; el.style.opacity = W.modal || fin || W.intro?.active || W.ride && !W.ride.log ? 0 : lit > 0 ? 1 : .7; marks();
-    if (on('listen') && room === B && W.started && !W.intro?.active && hail > 0 && !W.modal && !W.trouble?.now && !S.due && !W.peering?.() && !who(ENS).tr && !W.red?.chair() && !(W.t - W.red?.ended < 240) /* nor straight after it */ && !W.nightwatch?.on /* it can wait until the captain has said what she has to say, and somebody else has had the bridge */ && W.t > (W.life?.quiet || 0) + .6 /* she may have come running, and has said so */ && (hail -= dt) <= 0) { say(who('Ensign Marisol Silva'), 'When you have a minute, would you come and put an ear to this? It is the lake. I think it is talking, and I think it is not talking to me.'); W.sfx('hail', .35); goal(1); }
+    if (on('listen') && room === B && W.started && !W.intro?.active && hail > 0 && !W.modal && !W.trouble?.now && !S.due && !W.peering?.() && !who(ENS).tr && !W.first?.on && !W.red?.chair() && !(W.t - W.red?.ended < 240) /* nor straight after it */ && !W.nightwatch?.on /* it can wait until the captain has said what she has to say, and somebody else has had the bridge */ && W.t > (W.life?.quiet || 0) + .6 /* she may have come running, and has said so */ && (hail -= dt) <= 0) { say(who('Ensign Marisol Silva'), 'When you have a minute, would you come and put an ear to this? It is the lake. I think it is talking, and I think it is not talking to me.'); W.sfx('hail', .35); goal(1); }
     /* the stone in your arms: put down for anything that needs a hand, and picked up again */
     const beatT = t % 9; beat = Math.exp(-Math.pow((beatT - .30) * 5.5, 2)) + .7 * Math.exp(-Math.pow((beatT - .78) * 5, 2)); BEAT.value = .16 + .05 * Math.sin(t * .7) + 1.25 * beat + (fin ? 1.2 : 0);
     const can = carry() && room && !W.ride && !W.sit && !W.suited && !W.modal && !W.shot && !W.peering?.() && !W.beaming?.() && (W.handsFree?.() ?? !W.busy()); idle = can ? idle + dt : 0; if (idle > .45) W.take('stone', { sec: 1e9 }); const H = W.held?.(); held = H && H.name === 'stone' ? H.it : null; const src = held?.g.visible ? held.g.position : onBench?.visible && room === R.lab ? onBench.getWorldPosition(way) : sunk?.visible && room === P ? sunk.getWorldPosition(way) : lid && room === R.cargo ? inBox.getWorldPosition(way) : null; if (src) { glow.p.copy(src); glow.p.y += .13; glow.k = (.12 + .42 * beat) * (fin ? 2.2 : 1); } else glow.k = 0; if (held && beatT < dt * 1.5) W.sfx('heart', .4);

@@ -3,8 +3,9 @@
 //   W.photo.can()    could one, just now?      W.photo.open()   yes, or as soon as a fade or a beam is over      W.photo.close()
 //   W.photo.take()   the picture: { blob, w, h, ms }      W.photo.key(code)   the keys, while it is on
 // The camera belongs to the visitor's own eye at all times but one: while a frame is drawn (draw). So whatever was going on finds everything where it left it, and leaving is nothing more than letting go.
-// Files: photo-still.js time, photo-eye.js where the camera can go, photo-lens.js the picture, photo-ui.js what one sees of it, photo-you.js who is in it, photo-keep.js the string of pictures in the cabin.
+// Files: photo-still.js time, photo-eye.js where the camera can go, photo-lens.js the picture, photo-ui.js what one sees of it, photo-you.js who is in it, photo-keep.js the string of pictures in the cabin, photo-send.js the postcard.
 import * as THREE from 'three';
+import { sending } from './photo-send.js';
 import { Still, later } from './photo-still.js';
 import { Eye } from './photo-eye.js';
 import { Lens, LOOKS } from './photo-lens.js';
@@ -86,11 +87,12 @@ export function photo(W) {
   S.take = async () => {
     if (!S.on || L.busy || shot) return null; if (!S.still) S.run(0); const c = called(), k = o.crop; shot = { ...c, file: `uss-claude-${c.slug}-day-${c.day}.jpg` }; T.sfx('switch', .9); U.blink(); U.develop(.02);
     /* the picture one has just seen, for the print to begin with */ { const cv = W.renderer.domElement, s = document.createElement('canvas'), w = Math.round(cv.width * k[0]), h = Math.round(cv.height * k[1]), z = Math.min(1, 900 / Math.max(w, h)); s.width = Math.round(w * z); s.height = Math.round(h * z); first = 1; o.now = 1; S.draw(0, 0); o.now = 0; s.getContext('2d').drawImage(cv, (cv.width - w) / 2, (cv.height - h) / 2, w, h, 0, 0, s.width, s.height); small = s; }
+    let laid = 0; const lay = () => { if (shot && !laid) { laid = 1; U.print({ small, asp: small.width / small.height, place: c.name, when: `Day ${c.day}, ${c.at}` }); } };
     try {
-      later(() => { if (shot) U.print({ small, asp: small.width / small.height, place: c.name, when: `Day ${c.day}, ${c.at}` }); }, 240); const cv = await L.shoot(E, o, v => U.develop(v)); shot.w = cv.width; shot.h = cv.height; shot.ms = L.took.ms; const t = performance.now(); shot.blob = await new Promise((r, j) => cv.toBlob(q => q ? r(q) : j(new Error('no picture came out')), 'image/jpeg', .93)); shot.pack = Math.round(performance.now() - t);
+      later(lay, 240); const cv = await L.shoot(E, o, v => U.develop(v)); shot.w = cv.width; shot.h = cv.height; shot.ms = L.took.ms; const t = performance.now(); shot.blob = await new Promise((r, j) => cv.toBlob(q => q ? r(q) : j(new Error('no picture came out')), 'image/jpeg', .93)); shot.pack = Math.round(performance.now() - t);
       { const z = Math.min(1, 640 / Math.max(cv.width, cv.height)), s = document.createElement('canvas'); s.width = Math.max(1, Math.round(cv.width * z)); s.height = Math.max(1, Math.round(cv.height * z)); const g = s.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(cv, 0, 0, s.width, s.height); shot.small = s; } cv.width = cv.height = 1;
     } catch (e) { console.warn('photo:', e); shot = null; U.develop(0); if (document.documentElement.classList.contains('prints')) U.gone('down'); U.say('That one did not come out. Try again.', 4); L.home(); return null; }
-    L.home(); U.develop(0); shot.url = URL.createObjectURL(shot.blob); S.last = { w: shot.w, h: shot.h, bytes: shot.blob.size, ms: shot.ms, pack: shot.pack, tiles: L.took.tiles, each: L.took.each, blob: shot.blob, file: shot.file }; const wait = Math.max(0, 420 - (performance.now() - (U.at || 0))); await new Promise(r => later(r, wait)); if (!shot) return S.last; T.sfx('page', .4); if ([...who.seen.keys()].some(q => q.shown && !q.hidden)) W.found?.note?.('photo-back'); U.ready(shot.url, 'It is on this device and nowhere else. Nothing is ever sent anywhere.'); return S.last;
+    lay(); /* a small picture can be done before that timer: then there was no paper yet to put it on */ L.home(); U.develop(0); shot.url = URL.createObjectURL(shot.blob); S.last = { w: shot.w, h: shot.h, bytes: shot.blob.size, ms: shot.ms, pack: shot.pack, tiles: L.took.tiles, each: L.took.each, blob: shot.blob, file: shot.file }; const wait = Math.max(0, 420 - (performance.now() - (U.at || 0))); await new Promise(r => later(r, wait)); if (!shot) return S.last; T.sfx('page', .4); if ([...who.seen.keys()].some(q => q.shown && !q.hidden)) W.found?.note?.('photo-back'); U.ready(shot.url, 'It is on this device and nowhere else, unless you send it.'); return S.last;
   };
   const drop = () => { if (shot?.url) { const u = shot.url; later(() => URL.revokeObjectURL(u), 4000); } shot = null; small = null; };
   S.printed = async id => { if (!shot?.blob) return;
@@ -117,5 +119,5 @@ export function photo(W) {
   addEventListener('resize', () => { if (S.on) { crop(); first = 1; } }); document.addEventListener('visibilitychange', () => { if (S.on) { if (document.hidden && !S.still) S.run(0); first = 1; } });
   const old = W.onKey; W.onKey = c => { if (c === 'KeyP') { pressed = globalThis.event; S.open(); return; } old?.(c); };
   const btn = button(() => { document.getElementById('c').focus({ preventScroll: true }); S.open(); });
-  const t0 = performance.now(); S.gallery = gallery(W, S); L.warm(); S.ms = Math.round(performance.now() - t0); return S;
+  sending(W, S); const t0 = performance.now(); S.gallery = gallery(W, S); L.warm(); S.ms = Math.round(performance.now() - t0); return S;
 }

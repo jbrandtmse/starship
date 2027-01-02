@@ -1,6 +1,23 @@
 # USS Claude
 
-A 3D starship you can walk around in your browser. She is an exploration vessel in orbit over an ocean world, and her crew are on duty.
+[![A long white starship with a tail of copper petals, in orbit over an ocean world](assets/share/card.jpg)](https://jbrandtmse.github.io/starship/)
+
+A starship you can walk around, in your browser. She is in orbit over a world that is nearly all sea. Her crew are on duty, every deck is open, the lake down there has started to sing, and the cat can hear you think.
+
+**[Come aboard](https://jbrandtmse.github.io/starship/)**. Nothing to install, nothing to sign, and nothing to pay. Nothing about you leaves your browser.
+
+| | | |
+| --- | --- | --- |
+| [![The bridge, with the planet in front of it](assets/share/bridge.jpg)](https://jbrandtmse.github.io/starship/uss-claude.html) | [![A tunnel sewn from circus canvas, curtains and tablecloths, leading to another ship](assets/share/gangway.jpg)](https://jbrandtmse.github.io/starship/uss-claude.html?gangway) | [![A garden under glass, with a waterfall and a bench](assets/share/garden.jpg)](https://jbrandtmse.github.io/starship/uss-claude.html) |
+| The bridge. Somebody would like you to listen to something | A way across to the slow freighter, sewn from everything that seven people could spare | The Conservatory, deck 3. Bring nothing |
+
+Five things to try, each of which begins by itself:
+
+- **[The red alert](https://jbrandtmse.github.io/starship/uss-claude.html?redalert=now)**: a film, with you in the captain's chair
+- **[The gangway](https://jbrandtmse.github.io/starship/uss-claude.html?gangway)**: 52 metres of circus canvas, curtains and tablecloths, with no gravity in the middle. Somebody is stuck there
+- **[The slow freighter](https://jbrandtmse.github.io/starship/uss-claude.html?freighter=here)**: seven people, one kitchen, nine thousand chairs and nobody to sit on them
+- **[Low Harbour](https://jbrandtmse.github.io/starship/uss-claude.html?harbour=port)**: the town that the chairs are for
+- **[A night watch](https://jbrandtmse.github.io/starship/uss-claude.html?nightwatch)**: nothing goes wrong, and somebody has to be there for it
 
 The ship is an original design: her hull, rooms, uniforms, markings, console graphics, crew, music and sounds were all made for her.
 
@@ -8,7 +25,7 @@ The ship is an original design: her hull, rooms, uniforms, markings, console gra
 
 **[Come aboard in your browser](https://jbrandtmse.github.io/starship/)**. The page is about 27 MB, and the first visit takes longest, while the graphics are being prepared; after that it opens much faster.
 
-Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-contained file: nothing to install, and it works offline. It has been tested in Chrome on a Mac and on Android, and in Safari on simulated iPhones, but not yet on a real iPhone or iPad, or in Firefox.
+While it comes down the line you can see how much is left. Or download [`uss-claude.html`](uss-claude.html) and open it. It is one self-contained file: nothing to install, and it works offline. It has been tested in Chrome on a Mac and on Android, and in Safari on simulated iPhones, but not yet on a real iPhone or iPad, or in Firefox.
 
 | Key | Action |
 | --- | --- |
@@ -44,6 +61,25 @@ If it runs slowly, add `?q=med` or `?q=low` to the end of the address (`uss-clau
 | 6 Engineering | Cargo Bay, Main Engineering, Shuttle Bay |
 
 The lift is halfway along every corridor, and beside it there is a hatch with a ladder behind it. The transporter on deck 4 goes to the survey camp on Marrow's Rest; the beacon there (or the B key) brings you back.
+
+### The first day
+
+Whoever is new is met on the bridge. The ship's cat is sitting on the rail, she is telepathic, and she has been thinking at you for some time. She has one question: what would you like to be able to tell somebody tomorrow?
+
+| If you say | She takes you |
+| --- | --- |
+| That I saw something beautiful | to the big window, and then down to the lake by night, where something answers |
+| That I flew | to Main Engineering, where there is a brass switch that she does not approve of; then into the ring with the shuttle; and then the ship goes to red alert |
+| Something that they will not believe | to a shelf of other people's slippers, then behind her own eyes, then to a room that can be anywhere |
+| I would rather look round by myself | nowhere. She does not mind. There is a map |
+
+She goes first, holds the lift, sits down when you fall behind, and waits. Each way takes about ten minutes, and all of them end at the same door, which is yours. To stop, press the reminder on the screen and say so; and whoever wants another way later only has to ask her ("Show me round").
+
+To begin it whenever you like, add `?firstday` to the address; `?firstday=quiet`, `?firstday=fast` and `?firstday=odd` go straight off.
+
+### The map
+
+The map (M) is a sheet of paper. Everybody has drawn the room they work in, each with what they had in their pocket, and with a word beside it. Where you have not been there is only a name in pencil; once you have, the drawing draws itself in the next time you look. Nobody has drawn your cabin: you can do that yourself. It is a map all the same. Press a name and you are there.
 
 ### Three Low Notes
 
@@ -91,7 +127,7 @@ To go straight to one, add `?work=galley`, `?work=engine`, `?work=sick` or `?wor
 
 Press P, or the small camera in the bar, wherever you are: at the bar, on the hull, under the lake, in the middle of a concert. Everything stands still and the words go away. Drag to look, W A S D to go, E and Q up and down; on a phone the arrows, and two fingers for nearer and for tilt. Touch something to have it sharp and the rest soft. Hold the hourglass, or T, to let a moment pass. You can be in it yourself, after a fashion. If you look at somebody for long enough, they may look back.
 
-Save the print, or hang it on the string in your cabin on deck 2, where the last six stay. Pictures are kept in your own browser and are never sent anywhere.
+Save the print, or hang it on the string in your cabin on deck 2, where the last six stay. Pictures are kept in your own browser and go nowhere by themselves. **Send** makes a postcard of it, with our stamp and the way to the ship on it, and hands it to whatever your device sends things with.
 
 ### Small things
 
